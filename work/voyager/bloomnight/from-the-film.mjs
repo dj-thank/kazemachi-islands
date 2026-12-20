@@ -32,6 +32,12 @@ export const reelStops=[
 export const fromFilm=key=>reelStops.find(s=>s.id===key)||null
 export function invitation(){
  try{const u=new URL(location.href)
+ if(!u.hash&&u.searchParams.get('visit')==='whale'){
+  return {entry:'whale',timestamp:'✧',ja:'空の郵便船、星鯨号が寄港中。',en:'The Star Whale is in port.',hint:'六分ごとに次の街へ。鯨のボタンで灯りを贈ろう。',help:'A new port every six minutes. Tap the whale to send a light.'}
+ }
+ if(!u.hash&&u.searchParams.get('visit')==='wardrobe'){
+  return {entry:'wardrobe',timestamp:'✧',ja:'旅の一歩は、風待ち衣装室から。',en:'Your journey starts in the wardrobe.',hint:'旅人を選ぶか、自分の GLB や VRM を持ち込めます。',help:'Choose a traveller or try a GLB or VRM from your device.'}
+ }
  if(!u.hash&&u.searchParams.get('visit')==='radio'){
   const x=u.searchParams.get('town')||'023',town=/^\d{1,3}$/.test(x)&&+x<=500?+x:23
   return {entry:'radio',town,timestamp:'KZ '+String(town).padStart(3,'0'),ja:'音の郵便局',en:'Sound post',hint:'一通を預かって、この町の誰かに会いに行こう。',help:'Take a letter from one neighbour to another.'}

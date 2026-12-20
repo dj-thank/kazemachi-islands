@@ -390,7 +390,7 @@ export function directory(ctx){
    e.preventDefault()
    const values=new FormData(e.currentTarget),mode=Number(values.get('mode')),time=readTime(values.get('time')),pace=Number(values.get('pace'))
    if(time==null){message('時刻を入力してください。');return}
-   close();ctx.setTime(mode,time,pace);ctx.toast(now(time,mode)+'　·　'+W.short(S.t))
+   close();ctx.privateTime?.();ctx.setTime(mode,time,pace);ctx.toast(now(time,mode)+'　·　'+W.short(S.t))
   }
   main.querySelector('[data-k=back]').disabled=!stack.length
   paper.scrollTop=reset?0:page.at||0
@@ -455,7 +455,7 @@ export function directory(ctx){
   if(k==='page'){page.filter.skip=Math.max(0,page.filter.skip+n);filter();paper.scrollTop=0;return}
   if(k==='reset'){page.filter=null;page.arg='any';redraw();return}
   if(k==='set'){
-   close();ctx.setTime(n,i,S.speed);ctx.toast(now(i,n)+'　·　'+W.short(S.t));return
+   close();ctx.privateTime?.();ctx.setTime(n,i,S.speed);ctx.toast(now(i,n)+'　·　'+W.short(S.t));return
   }
   if(k==='export')return saveFile('風待ち群島_ご近所の旅の記録.json',JSON.stringify(ctx.snapshot()))
   if(k==='import'){load.value='';load.click();return}

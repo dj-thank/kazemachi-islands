@@ -29,7 +29,7 @@
 #walking #yo-entry.english h1{font:500 clamp(46px,6.06vw,126px)/.91 Georgia,serif;letter-spacing:-.036em;margin:1.7vh 0 2.55vh -.032em}
 #walking #yo-entry.english .yo-sub{font:italic 500 clamp(23px,2.6vw,51px)/1.34 Georgia,serif;letter-spacing:.017em}
 #walking #yo-entry.english #yo-lead{letter-spacing:.005em;font-weight:450;max-width:min(40vw,455px);line-height:1.46}
-#walking[data-yo-stage] > :not(#kz-root),#walking[data-yo-stage] #kz-root > :not([id^=yo-]){visibility:hidden!important}
+#walking[data-yo-stage] > :not(#kz-root):not(#td-atlas):not(.alm):not([data-kazemachi-wardrobe]),#walking[data-yo-stage] #kz-root > :not([id^=yo-]){visibility:hidden!important}
 #walking[data-yo-stage] #yo-path,#walking[data-yo-ending] #yo-path{visibility:hidden}
 #walking #yo-hud{display:flex;align-items:center;gap:7px;position:absolute;right:var(--yo-pad);top:calc(var(--p) + 114px);max-width:95vw;flex-wrap:wrap;justify-content:flex-end}
 #walking #yo-hud button{padding:8px 13px;gap:8px;min-height:42px;font-size:.918rem}

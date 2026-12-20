@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>風待ち群島 ｜ 出発案内</title>
+<style>@style</style>
+<header>
+ <div class="word"><svg aria-hidden="true" viewBox="0 0 38 38" width="36"><circle cx="19" cy="19" r="18" fill="#164956"/><path d="M6 15h26l-13 10zM9 14l10-6 10 6-10 7z" fill="#ffd68d"/><path d="M14 29h10" stroke="#79dcce" stroke-width="2.6"/></svg>
+  <div>風待ち群島<small>KAZEMACHI ISLANDS</small></div></div>
+ <div class="clock"><time id="clock"></time><small id="phase"></small></div>
+ <a id="play" href="Kazemachi-Islands.html">ゲームを開く <span>↗</span></a>
+</header>
+<main>
+ <section id="view">
+  <div id="sky"></div>
+  <div class="maincopy">
+   <small>夜市の渡航案内　/　ひとり旅</small>
+   <h1>空の郵便船に、<br>灯りを届けよう。</h1>
+   <a id="whale" href="Kazemachi-Islands.html?visit=whale&amp;lang=ja">星鯨号に会いに行く　↗</a>
+  </div>
+  <div id="departure"><span id="berth"></span><small id="sails"></small></div>
+ </section>
+ <nav>
+  <a href="Kazemachi-Islands.html?visit=wardrobe&amp;lang=ja"><b>アバターを選ぶ</b><small>自分の GLB・VRM で出発</small></a>
+  <a href="Kazemachi-Islands.html?visit=radio&amp;town=023&amp;lang=ja"><b>ホタルの手紙を預かる</b><small>花市場から灯台へ、列車の旅</small></a>
+  <a href="Kazemachi-Islands.html?lang=en"><b>Play in English</b><small>Explore at your own pace</small></a>
+ </nav>
+ <section id="destinations">
+  <div class="lookup">
+   <h2>行き先を探す</h2>
+   <form><input id="find" aria-label="街・人・曲を検索" type="search" maxlength="64" placeholder="街の番号、名前、人、曲を検索" autocomplete="off"><button id="shuffle" type="button">おまかせ</button></form>
+   <div id="matches" aria-label="検索結果"></div>
+   <div class="pager"><button id="prev" aria-label="前のページ">←</button><span id="tally" aria-live="polite"></span><button id="next" aria-label="次のページ">→</button></div>
+  </div>
+  <article id="card">
+   <div id="note">KZ &nbsp; / &nbsp; 島めぐり乗車券 <strong id="num"></strong></div>
+   <div class="paper">
+    <span id="weather"></span><h2 id="town"></h2>
+    <div class="crew"><small>いまの催し</small><b id="event"></b><p id="how"></p></div>
+    <div class="mail"><small>音の郵便局</small><b id="people"></b><p id="music"></p></div>
+    <div class="routes"><a id="walk">ここを歩く　→</a><a id="post">手紙を聴く</a></div>
+   </div>
+  </article>
+ </section>
+</main>
+<footer>WASD で歩く　 F で飛ぶ　 0 で視点切替　 9 で風の旅券 <a href="START-HERE.txt">遊び方と保存方法　↗</a></footer>
+<script>@app</script>
+</html>

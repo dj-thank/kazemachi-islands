@@ -1,0 +1,111 @@
+:root{color-scheme:light;--paper:#f7f3e9;--ink:#163e42;--dim:#466064;--line:#c9cec3;--sea:#0b6c68;--rust:#a74e32;--gold:#ffcf85;--serif:"Yu Mincho","Hiragino Mincho ProN","BIZ UDPMincho",Georgia,serif;font:15px/1.5 "Yu Gothic UI","Hiragino Sans",Meiryo,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,p,h1,h2{margin:0}a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}button{font:inherit;border:none;padding:0;background:none}
+[hidden]{display:none!important}svg{width:1.24em;height:1.24em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a:focus-visible,button:focus-visible{outline:3px solid #d9673a;outline-offset:4px}
+#wrap{width:min(92%,1390px);margin:auto}
+header,.brand,.clock,.h,.label,footer,footer a,#manual,.badge,.h a,.primary,#group,.links a,.start{display:flex;align-items:center}
+header{padding:clamp(15px,2.3vh,27px) 0;gap:24px}
+.brand{gap:12px;flex:1}
+.brand>svg{width:49px;height:49px;stroke:none}
+.brand b{display:block;font:800 21px/1.3 var(--serif);letter-spacing:.16em}.brand small{display:block;font:750 9px/1.6 Georgia,serif;letter-spacing:.186em}
+.clock{gap:12px}
+.clock i{display:block;width:24px;height:24px;border:1.5px solid #1b6b67;border-radius:50%;position:relative}
+.clock i:after,.clock i:before{content:"";position:absolute;left:10px;bottom:10px;width:1.6px;height:8px;background:var(--sea);transform-origin:bottom;border-radius:2px;transform:rotate(var(--minute,0deg))}
+.clock i:before{height:6.3px;transform:rotate(var(--hour,0deg))}
+.clock strong{font:600 22px/1.15 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.clock span{display:block;font:600 10.5px/1.45 system-ui;letter-spacing:.07em}
+#language{border:1px solid #abc0b8;border-radius:22px;font:650 12px/1 system-ui;letter-spacing:.08em;padding:11px 17px}
+#language:hover{border-color:var(--sea);background:#fff}
+.feature{display:grid;grid-template-columns:33.1% 66.9%;background:#103c43;border-radius:23px;overflow:hidden;isolation:isolate}
+.feature article{padding:clamp(24px,3.2vw,47px);color:#fffbef;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;z-index:1}
+.feature article:after{content:"";position:absolute;top:0;right:-17%;width:18%;height:100%;pointer-events:none;background:linear-gradient(90deg,#103c43,transparent)}
+.label{gap:.8em;color:var(--gold);font:700 12px/1.55 "Yu Gothic UI",system-ui;letter-spacing:.115em}
+.mark{width:11px;height:11px;transform:rotate(45deg);border:1px solid currentColor;box-shadow:inset 0 0 0 2px #103c43;background:currentColor}
+h1{font:700 clamp(27px,3vw,45px)/1.34 var(--serif);letter-spacing:.045em;margin:clamp(15px,2vh,26px) 0 1.1vw;white-space:pre}
+#description{color:#d6e9e3;max-width:28em;line-height:1.83;font-size:clamp(13px,1.04vw,16px);font-weight:550;text-wrap:pretty}
+.start{margin-top:clamp(20px,2.5vw,38px);gap:14px;flex-wrap:wrap}
+#group,.primary{display:inline-flex;justify-content:center;gap:.77em;font-size:14px;line-height:1.3;font-weight:720}
+.primary{background:var(--gold);color:#213b38;border-radius:30px;padding:15px 19px}
+.primary:hover{background:#ffe4b1}
+#group{color:#fffbef;gap:.48em;font-size:13px;padding:10px 0}
+#group:hover,#all:hover,#tips:hover,#manual:hover{color:#b96035}
+#group:hover{color:var(--gold)}
+#group svg{width:20px;height:20px}
+#show{position:relative;min-height:100%;aspect-ratio:1.92;width:100%}
+#show img{display:block;position:absolute;inset:0;object-fit:cover;width:100%;height:100%;animation:open .38s ease-out}
+@keyframes open{from{opacity:.28}to{opacity:1}}
+.badge{position:absolute;right:4%;bottom:6.6%;font:650 12px/1.4 Georgia,"Yu Gothic UI",sans-serif;letter-spacing:.08em;padding:7px 14px 7px 10px;gap:.6em;background:#092f3adb;color:#fffde9;border-radius:24px}
+.badge svg{color:#ffcf85;height:19px;width:19px}
+#slides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;margin-top:11px}
+#slides button{display:grid;grid-template-columns:auto 1fr;gap:1px 14px;text-align:left;padding:13px 1vw 16px 4px;align-items:center;border-bottom:1px solid var(--line);color:#5a6b69;position:relative}
+#slides button:after{position:absolute;content:"";inset:auto 0 -1px;height:3px;border-radius:3px;background:transparent}
+#slides button[aria-current=true]:after{background:var(--sea)}
+#slides button:hover,#slides button[aria-current=true]{color:var(--ink)}
+#slides s{font:italic 24px/1 Georgia,serif;color:#657c78;grid-row:span 2;text-decoration:none}
+#slides button[aria-current=true] s{color:var(--rust)}
+#slides strong{font:700 16px/1.4 var(--serif);letter-spacing:.05em}
+#slides span{font-size:11px;letter-spacing:.03em;color:var(--dim)}
+.h{justify-content:space-between;gap:10px;margin:clamp(24px,3.9vh,46px) 0 15px}
+.h h2,#invitation h2{font:700 clamp(20px,1.7vw,26px)/1.45 var(--serif);letter-spacing:.04em}
+.h a,footer a,#manual{gap:.45em;color:var(--sea);font-weight:700;font-size:13px}
+.h svg,footer a svg,#manual svg{height:15px;width:15px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.links a{padding:20px 19px;gap:15px;background:#fffcf3;border:1px solid #d7dacf;border-radius:13px}
+.links a:hover{border-color:var(--sea);background:white}
+.links strong{font-size:16px}
+.links a svg:first-child{color:#16736e;width:38px;height:38px;stroke-width:1.65}
+.links #whale svg:first-child{color:#356789}
+.links #post svg:first-child{color:var(--rust)}
+.links a svg:last-child{margin-left:auto}
+.links span{font-size:12px;color:var(--dim);display:block;margin-top:3px}
+footer{justify-content:space-between;color:var(--dim);align-items:baseline;gap:22px;padding:21px 0 28px}
+footer p{font-size:12px}
+footer a{white-space:nowrap}
+dialog{background:var(--paper);color:inherit;border:0;border-radius:22px;width:min(520px,94vw);max-height:92svh;padding:0;box-shadow:0 24px 80px #12293050}
+dialog::backdrop{background:#071e2acc;backdrop-filter:blur(6px)}
+dialog header{background:#103c43;padding:14px 26px;justify-content:space-between}
+dialog header .label{font:650 11px/1.4 Georgia,serif;letter-spacing:.18em}
+#close{font:400 26px/1 system-ui;color:#f4e6c7;width:37px;height:37px;border:1px solid #618184;border-radius:50%}
+#invitation{padding:27px 32px}
+#invitation p{margin-top:12px;color:var(--dim);font-size:14px}
+#how{padding:0;list-style:none;counter-reset:step;margin:13px 0 22px}
+#how li{display:flex;align-items:baseline;gap:14px;counter-increment:step;padding:15px 0;border-bottom:1px solid #ced8cd;font-size:14px;line-height:1.69}
+#how li:before{content:counter(step,decimal-leading-zero);font:italic 18px/1 Georgia;color:#9a482c}
+#how b{display:block;font-size:15px}
+#port{color:#fff;background:var(--sea)}
+#port:hover{background:#0c514f}
+#scope{display:block;color:var(--dim);margin:15px 0}
+#manual{display:inline-flex}
+html[lang="en"] h1{letter-spacing:0;font-size:clamp(29px,3.18vw,49px);line-height:1.08}
+html[lang="en"] #description{line-height:1.65}
+@media(max-width:1180px){
+ .feature{grid-template-columns:35% 65%}.feature article{padding:2.5vw}
+ .start{gap:12px}.primary{font-size:13px;padding:13px 16px}
+ .links{gap:10px}.links a{padding:17px 13px;gap:12px}.links strong{font-size:14px}.links span{font-size:11.5px}
+}
+@media(max-width:960px){
+ .feature{grid-template-columns:39% 61%}.start{gap:5px 18px}
+ .feature article{padding:26px}
+ #slides strong{font-size:14px}.links a svg:first-child{width:29px;height:29px}
+ .links a svg:last-child{display:none}
+}
+@media(max-width:740px){
+ #wrap{width:92%}.brand{gap:9px}.brand>svg{width:38px;height:38px}.brand b{font-size:17px}.brand small{font-size:7.4px}.clock i{display:none}
+ header{padding:13px 0;gap:15px}.clock strong{font-size:18px}.clock span{font-size:9px}#language{padding:10px 12px}
+ .feature{display:flex;flex-direction:column-reverse;border-radius:18px}
+ #show{min-height:0;aspect-ratio:1.89}#show img{object-position:53% 60%}
+ .feature article{padding:20px 22px 22px}.feature article:after{display:none}
+ .label{font-size:10.5px}
+ h1,html[lang=en] h1{font-size:clamp(23px,6vw,33px);margin:10px 0;white-space:normal;line-height:1.22;letter-spacing:.015em}
+ #description{font-size:13px;line-height:1.74;max-width:none}
+ .start{margin-top:16px;gap:7px 17px}
+ .start .primary{padding:13px 17px}.badge{font-size:10px;padding:5px 8px}.badge svg{width:15px;height:15px}
+ #slides{margin-top:4px;gap:10px}#slides button{padding:10px 0 11px 0;display:flex;gap:5px;justify-content:flex-start}
+ #slides s{font-size:16px}#slides strong{font:650 clamp(11px,3.1vw,14px)/1.4 "Yu Gothic UI",sans-serif;letter-spacing:0}#slides span{display:none}
+ .h{margin:22px 0 11px}.h h2{font-size:19px}.h a{font-size:12px}
+ .links{grid-template-columns:1fr;gap:8px}.links a{padding:14px 17px}.links a svg:last-child{display:block}.links span{margin-top:1px}
+ footer{padding:16px 0 27px;display:block}#tips{display:inline-flex;margin-top:11px}
+ #invitation{padding:22px 24px}.clock{min-width:52px}
+}
+@media (max-width:390px){.clock span{letter-spacing:0}.feature article{padding:17px}.start{gap:6px 12px}.links a{padding:12px 15px}.brand b{letter-spacing:.08em}.brand small{letter-spacing:.1em}}
+@media (prefers-reduced-motion:reduce){#show img{animation:none}}

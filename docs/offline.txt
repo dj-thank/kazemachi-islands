@@ -1,0 +1,56 @@
+風待ち群島　空に咲く夜　｜　KAZEMACHI ISLANDS
+風の旅券　SHARED SKY　8.0
+
+先に ZIP を展開し、Kazemachi-Islands.html を Chrome または Edge で開きます。
+街を選んで出発する場合は隣の Departures.html を開きます。街番号、曲名、差出人・受取人で探せます。
+PC 向けです。録音 2,517 件を内蔵しているため、最初の読み込みには少し時間がかかります。
+ゲームを開くためにネット接続、マイク、追加のアプリは必要ありません。
+
+◆ 空飛ぶ郵便局を探す
+「風の旅券」→「いま」→「船に会いに行く」。屋根の上に星鯨号がいます。
+小さな鯨のボタンで灯りを届けると、手元から星が昇ります。船は6分ごとに出航。
+群島の一日は現実の24分です。500の街と大環港で、空と催しが時刻に合わせて変わります。
+二人で試すには、別配布の Kazemachi-Islands-Server-v8.zip を展開し、中の START-HERE.txt を参照します。
+このファイルではひとり旅になり、ほかの旅人や共有の灯りは表示されません。
+
+◆ 好きな姿で散歩する
+「アバター」で衣装室へ。「測候士コハクを試す」で服と帽子を染め替え、自分の色で VRM を保存できます。
+郵便鳥フミと測候士コハクは同梱の Fumi.glb と Kohaku.vrm からも試せます。
+自分で読み込んだモデルが保存されている間は、見本の試着ボタンを隠して上書きを防ぎます。
+「GLB / VRM を選ぶ」から、画像を内蔵した非圧縮の GLB 2.0 または対応する VRM を読み込みます。
+20 MiB 以内、画像は PNG または JPEG で各辺 2,048 ピクセル以下。モデルによっては正しく再生できません。
+「この姿で歩く」を押し、通りの封筒を三つたどって E を押します。
+毎日、最初の街で催しを終えると渡り便のルートが決まります。三つのしるしを集めてみてください。
+
+◆ 次の島へ
+WASD で歩く、マウスで見回す、Shift で走る、Space で跳ぶ、E で調べる、F で飛ぶ・降りる。
+0 で一人称と追従視点を切り替え、9 で風の旅券、8 で音の郵便局、X で花火。
+「風の旅券」→「街を探す」から番号や街の名前で移動できます。
+音の郵便局で 023 を探すと、ホタルの手紙を預かって列車で夜明けの水灯台へ向かえます。
+
+◆ 旅のつづき
+地上で歩いた最後の場所、訪れた街、しるしや消印はブラウザに記録されます。
+ファイルを移動したりブラウザを替えたりする前に、
+「風の旅券」→「旅の記録」→「書き出す」で旅券の JSON を持ち出してください。
+「読み込む」で統合して再開できます。アバターのファイルは別に保管してください。
+ブラウザ設定によっては、単体ファイルで保存や復元ができない場合があります。
+
+KAZEMACHI ISLANDS   /   OFFLINE EDITION
+
+Extract the ZIP first. Open Kazemachi-Islands.html in a desktop browser with WebGL 2.
+The first load can take a moment. Use the globe button to select English.
+Choose Avatar to try Fumi.glb, Kohaku.vrm, a preset or a compatible self-contained GLB or VRM.
+Choose Try Kohaku, pick a coat colour and use Save this look to take your own VRM home.
+Press 9 for the travel pass. Under Now, choose Meet the ship, then tap the whale to send a light.
+A day lasts 24 minutes. The Star Whale changes ports every six minutes. Follow three letter
+seals in the street to an event. Visit the three connected stops on your relay to earn a star trail.
+
+Move with WASD. Press 0 for first person or follow mode, E to interact, F to fly or land.
+Press 8 for Sound Post. Find 023 to take Hotaru’s letter by train to Dawn Lighthouse.
+Departures.html is an optional Japanese travel desk. Search a town, a song or a correspondent.
+The solo file works offline. For multiplayer, see the separate Kazemachi-Islands-Server-v8.zip.
+In the Journal, export your pass to transfer your progress. Keep your avatar file separately.
+Some browsers restrict storage for local files.
+
+Code and assets   https://github.com/dj-thank/kazemachi-islands
+See ASSETS.md, LICENSE and THIRD_PARTY for credits and terms.

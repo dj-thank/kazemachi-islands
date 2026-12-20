@@ -65,7 +65,8 @@
 @media(max-width:760px){
  #walking[data-yo-pier] #yo-hud{max-width:min(208px,50vw);justify-content:flex-end}
  #walking[data-yo-pier] #yo-hud :is(#yo-stride,#yo-book,#yo-photo,#yo-x,#yo-mail){min-height:42px;min-width:42px;width:42px}
- #walking[data-yo-pier] #yo-act{display:block;font-size:1.01rem;max-width:95%;line-height:1.25;margin-top:3px}
+ #walking[data-yo-pier] #yo-act{display:block;font-size:1.01rem;max-width:100%;line-height:1.25;margin-top:3px;text-wrap:balance}
+ #walking[data-yo-pier]:not([data-yo-stage]) #yo-path{width:calc(100vw - min(208px,50vw) - var(--yo-pad) - 18px)}
  #walking[data-yo-pier] #yo-idx{font-size:.71rem}
  #walking[data-yo-pier] #yo-line{font-size:.78rem;line-height:1.52;margin-top:4px}
  #walking[data-yo-pier] #yo-address{gap:5px;max-width:42.7vw;letter-spacing:0}

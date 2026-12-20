@@ -27,7 +27,7 @@ function scan(dir){
     if(b.length>1400000||b.includes(Buffer.from('Exif\0\0')))failures.push(p+' image metadata or size')
     continue
    }
-   if(!['.mjs','.js','.cjs','.html','.json','.css','.md','.txt'].includes(extname(file))&&!['LICENSE','.gitignore','.gitattributes'].includes(p))failures.push(p+' unreviewed asset')
+   if(!/^drizzle\/[0-9]{4}_[a-z0-9_]+\.sql$/.test(p)&&!['.mjs','.js','.cjs','.html','.json','.css','.md','.txt'].includes(extname(file))&&!['LICENSE','.gitignore','.gitattributes'].includes(p))failures.push(p+' unreviewed asset')
    if(forbidden.test(b.toString('utf8')))failures.push(p+' private path or credential')
   }
  }
@@ -79,7 +79,7 @@ assert(!forbidden.test(html))
 assert(!/__geometryPairs|__street|__yoDebug|__yoRehearse|__yoTalk|__yoCinema|__fotoRay|__yoClock/.test(html))
 const sha256=sha(page)
 assert.equal(sha256,data('dist/build.json').sha)
-if(process.argv.includes('--baseline'))assert.equal(sha256,'66e54708b949ff32d1fced64414405b26bd40b36309410b8d578e7dc26731696')
+if(process.argv.includes('--baseline'))assert.equal(sha256,'1a62114a6be4a041c1e1f6f7bfdb227e5e5b192aa4ddb202a4c262990e2c2123')
 if(process.argv.includes('--offline')){
  const whole=bytes('dist/Kazemachi-Islands.html')
  const at=page.lastIndexOf('<script>')
@@ -97,5 +97,5 @@ if(process.argv.includes('--offline')){
  assert(whole.subarray(from).equals(page.subarray(at)))
  console.log('Offline HTML',whole.length,'bytes',sha(whole))
 }
-for(const file of ['LICENSE','ASSETS.md','THIRD_PARTY/three-LICENSE.txt','THIRD_PARTY/esbuild-LICENSE.txt','THIRD_PARTY/CC0-1.0.txt'])assert(existsSync(resolve(root,file)))
+for(const file of ['LICENSE','ASSETS.md','THIRD_PARTY/three-LICENSE.txt','THIRD_PARTY/esbuild-LICENSE.txt','THIRD_PARTY/ws-LICENSE.txt','THIRD_PARTY/CC0-1.0.txt'])assert(existsSync(resolve(root,file)))
 console.log(JSON.stringify({ok:true,files,sourceBytes,actors:actors.size,titles:names.size,recordings:tracks.size,htmlBytes:page.length,sha256},null,2))

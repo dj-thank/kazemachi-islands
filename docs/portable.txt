@@ -1,0 +1,53 @@
+風待ち群島　空に咲く夜　｜　KAZEMACHI ISLANDS
+風の旅券　SHARED SKY　8.0　サーバー版
+
+このフォルダーは書き込み可能な場所に展開してください。
+Node.js 22.13 以降が必要です。必要なライブラリと収録音は同梱しています。
+npm install、モデルのダウンロード、クラウドの利用登録は不要です。
+
+Windows の場合は Start-Windows.cmd を開いてください。
+またはターミナルでこのフォルダーに移動し、node server.mjs を実行します。
+起動後は http://127.0.0.1:4173/ を開きます。止めるときは Ctrl + C です。
+
+■ 二人で試す
+1. 通常のブラウザと別のプライベートウインドウから、次の同じ URL を開きます。
+   http://127.0.0.1:4173/?visit=whale&lang=ja
+2. 「船に会いに行く」で二人とも同じ街へ。鯨ボタンから灯りを送りましょう。
+3. そばにいる旅人の星を探し、Shift + G で手を振ります。もう一人が応えると星の橋がかかります。
+4. 9 で旅券を開き、「旅じたく」から姿と色を変えたり、ひとり旅に切り替えたりできます。
+
+■ 待ち合わせて空を飛ぶ
+左下の時計または 9 →「いま」→「待ち合わせ」→「発券してリンクをコピー」。
+別のブラウザでそのリンクを開き、「切符を使う」。同じ切符の仲間は金色の星が目印です。
+二人で F を押し、近くを飛んでいる間に「折り鳥を放つ」。同じ行き先を選ぶと一緒に旅ができます。
+はぐれたら「街を探す」→「仲間」から合流。発券から30分以内なら切符は何度でも使えます。
+同じ切符で参加した人には、今いる街が分かります。必要に応じて「抜ける」を選んでください。
+
+■ 衣装室
+「測候士コハクを試す」を押すとコートと帽子を染め替えられます。「この色で保存」で VRM を持ち出せます。
+「GLB / VRM を選ぶ」で自分のモデルも読み込めます。そのデータは端末内に留まります。
+
+■ 保存・接続
+初回起動時に state フォルダーを作り、一時的な在席情報と共同の灯りを保存します。
+個人の旅券とモデルはブラウザに残ります。データベースを残さないテストは node server.mjs --memory です。
+別のPCへの移行時は旅の記録から旅券を書き出し、アバターのファイルも別に保管します。
+共有するときは配布した元の ZIP を使い、遊んだあとの state フォルダーは含めないでください。
+
+標準設定ではこの PC でだけ遊べます。ほかの端末に公開する操作は行いません。
+ポートが埋まっているときは node server.mjs --auto で表示された URL を使います。
+ポートが変わると端末保存の場所も変わるため、継続プレイには同じアドレスを推奨します。
+
+■ Launching the server
+Unzip into a writable folder. Run node server.mjs using Node 22.13 or newer.
+Launch http://127.0.0.1:4173/?visit=whale&lang=en in two separate browser profiles.
+Meet at the Star Whale. Click the whale to send a light. Wave back with Shift + G.
+Press 9 to find events, other towns and your Journal. Press 0 to switch camera.
+Create a 30-minute ticket under Now > Meet up. Paste the link into the second profile.
+Select Join this trip, then fly nearby with F. Tap Send birds. Use Towns > Party to meet again.
+Ticket holders who join can see each other's current towns. Only share with people you trust.
+Ctrl + C stops the server. The default is loopback only. Shared lights persist in state/.
+Use --memory for a temporary database or --auto to select a free port.
+Keep state/ private. Your travel pass and custom model stay in your browser.
+
+ソースと運用方法    https://github.com/dj-thank/kazemachi-islands/blob/main/MULTIPLAYER.md
+利用条件    LICENSE、ASSETS.md、THIRD_PARTY

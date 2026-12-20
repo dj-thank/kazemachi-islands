@@ -219,5 +219,5 @@ export function postOffice({api,player,open,exit,refresh,home,train,station}){
   const field=mix(fitted,Math.max(48.5+portrait*13+small*17,360/PI*Math.atan((.617-.205*portrait)/Math.max(.29,aspect))),z)
   return [point(lensU,lensV,py),point(lookU,lookV,lookY),field]
  }
- return {begin,leave,click,key,view,get info(){return info},get target(){return slot},get table(){return box}}
+ return {begin,leave,click,key,view,restoreMarks(ids){for(const t of ids)if(valid(t))book.delivered.add(t);try{localStorage.setItem(stampKey,JSON.stringify([...book.delivered]))}catch{}},get info(){return info},get target(){return slot},get table(){return box}}
 }

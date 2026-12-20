@@ -1,22 +1,37 @@
 {
   "name": "kazemachi-islands",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "museum": "node museum/build.mjs",
-    "offline": "node scripts/pack.mjs",
+    "offline": "node scripts/pack.mjs && node scripts/departures.mjs",
+    "desk": "node scripts/desk.mjs",
+    "departures": "node scripts/departures.mjs",
     "check": "node scripts/check.mjs",
     "voice:setup": "node scripts/voice-setup.mjs",
     "voice": "node scripts/build.mjs --voice && node scripts/serve.mjs --voice",
+    "portable": "node scripts/build.mjs && node scripts/portable.mjs",
+    "edge": "node scripts/build.mjs && node scripts/edge.mjs",
+    "test": "node --test tests/company.mjs tests/airmail.mjs tests/ribbons.mjs tests/kohaku.mjs tests/wardrobe-safety.mjs tests/almanac-core.mjs tests/almanac-controller.mjs tests/harbour.mjs tests/mixed-transport.mjs tests/wait-to-enter.mjs tests/walk-and-meet.mjs tests/rig-and-sky.mjs tests/starwhale-safety.mjs",
+    "test:entry": "node tests/entry.mjs",
+    "test:crowd": "node tests/crowd.mjs",
+    "test:day": "node tests/crowd.mjs --day",
+    "test:mixed": "node tests/crowd.mjs --mixed",
+    "test:worker": "node scripts/edge.mjs && node scripts/edge.mjs --sites && node tests/edge/smoke.mjs",
+    "test:edge": "node tests/edge/run.mjs 1000",
+    "fumi": "node atelier/letter-bird.mjs",
+    "kohaku": "node atelier/kohaku.mjs",
+    "test:vrm": "node atelier/kohaku.mjs && node tests/vrm/roundtrip.mjs",
     "models": "node atelier/export-glb.mjs --all"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
   },
   "dependencies": {
     "esbuild": "0.25.11",
-    "three": "0.180.0"
+    "three": "0.180.0",
+    "ws": "8.23.4"
   }
 }

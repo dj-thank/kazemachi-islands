@@ -69,7 +69,7 @@ export function neighborhood(env){
  }
  function displayTime(){
   const day=state.mode?'休日 '+(state.mode===1?'Ⅰ':'Ⅱ'):DAYS[0]
-  const txt=day+(state.speed===0?'・停止中':state.speed>1?' ×'+state.speed:'')
+  const txt=ctx.islandClock?.()?day:day+(state.speed===0?'・停止中':state.speed>1?' ×'+state.speed:'')
   if($('kz-day').textContent!==txt)$('kz-day').textContent=txt
   if($('kz-hhmm').textContent!==toTime(minute()))$('kz-hhmm').textContent=toTime(minute())
  }
@@ -99,6 +99,7 @@ export function neighborhood(env){
  }
  function nextLight(){
   if(!enabled)return
+  ctx.privateTime?.()
   const time=[608,1053,1277][(env.light(false)+1)%3]
   setTime(state.mode,time,state.speed,true)
   htmlToast(DAYS[state.mode]+'　'+toTime(time)+'　'+W.short(state.t),2040)
@@ -307,7 +308,12 @@ export function neighborhood(env){
   if(!enabled)return
   const {options,level,runner,air,journey,hunt,trial,reduced,hud}=actual()
   if(air||journey||hunt||trial)cancel()
-  if(!block&&!state.plan&&!state.guide&&dt>0&&state.speed>0){
+  const shared=ctx.islandClock?.()
+  if(shared&&!block&&!state.plan&&!state.guide){
+   const modeChanged=state.mode!==shared.mode
+   state.seconds=shared.seconds;state.mode=shared.mode
+   if(modeChanged||minute()!==minuteLast){reassign(false);if(minute()%15===0)save()}
+  }else if(!block&&!state.plan&&!state.guide&&dt>0&&state.speed>0){
    state.seconds+=dt*state.speed
    if(state.seconds>=86400){state.seconds%=86400;state.mode=(state.mode+1)%3}
    if(minute()!==minuteLast){reassign(false);if(minute()%5===0)save()}

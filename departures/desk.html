@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<title>風待ち群島　旅の入口</title>
+<style>@style</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol id="exit" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="sail" viewBox="0 0 36 36"><path d="M2 14 33 4l-7 27-9-12-7 8 .1-9zM10 18 33 4 17 19M11 28l.8-2"/></symbol>
+ <symbol id="mask" viewBox="0 0 36 36"><path d="M4 13c2-2 6-5 14-5s14 3 14 5c0 6-4 12-8 12-2 0-4-4-6-4s-4 4-6 4c-4 0-8-6-8-12z"/><circle cx="12" cy="16" r="2.6"/><circle cx="24" cy="16" r="2.6"/><path d="M19 8c5-6 10-5 13-5l-2 7M7 23 3 33"/></symbol>
+ <symbol id="whale-mark" viewBox="0 0 36 36"><path d="M4 23C5 7 24 10 25 21Q30 21 30 15C27 14 25 12 25 9Q29 9 31 12Q34 8 35 9Q35 13 32 15C34 24 26 29 17 29 9 29 4 27 4 23Z"/><path d="M4 23Q10 25 16 22m-3-13c0-3-1-6-6-6m8 6c0-3 1-6 6-6"/><circle cx="11" cy="19" r=".9"/></symbol>
+ <symbol id="mail" viewBox="0 0 36 36"><rect x="3" y="8" width="30" height="21" rx="3"/><path d="m4 10 14 12 14-12M4 28l10-10m18 10L22 18"/></symbol>
+ <symbol id="table" viewBox="0 0 36 36"><path d="m3 9 10-4 10 4 10-4v22l-10 4-10-4-10 4zM13 5v22M23 9v22"/><circle cx="18" cy="16" r="2.4"/></symbol>
+</svg>
+<div id="wrap">
+<header>
+ <div class="brand"><svg viewBox="0 0 56 56" aria-hidden="true">
+ <circle cx="28" cy="28" r="27.5" fill="#164849"/><path fill="#f6d087" d="M9 27 43 12l-9 31-8-12-11 3 4-6z"/><path fill="#eca268" d="m15 34 28-22-17 19-4 9-1-7z"/><path fill="none" stroke="#fff2bf" d="m19 28 24-16M9 38l7-2M12 41l5-2"/><path fill="#fff8ec" d="m15 11 1.3 3.8 3.7 1.5-3.7 1.1-1.3 4-1.2-4-3.8-1.1 3.8-1.5z"/>
+ </svg><div><b>風待ち群島</b><small>KAZEMACHI ISLANDS</small></div></div>
+ <div class="clock"><i></i><div><strong id="clock"></strong><span id="phase"></span></div></div>
+ <button id="language" lang="en">EN</button>
+</header>
+<main>
+ <section class="feature" aria-label="群島の風景">
+  <article>
+   <div class="label"><span class="mark"></span><span id="label"></span></div>
+   <h1 id="headline"></h1>
+   <p id="description"></p>
+   <div class="start">
+    <a id="walk" class="primary"><span></span><svg><use href="#next"/></svg></a>
+    <button id="group"><span></span><svg><use href="#sail"/></svg></button>
+   </div>
+  </article>
+  <div id="show">
+   <img id="scene1" src="@air-friends" alt="風を受けて飛ぶ二人と、金魚の姿の飛行船">
+   <img id="scene0" hidden src="@air-gate" alt="二人が夜市の鳥居をくぐる">
+   <img id="scene2" hidden src="@air-berth" alt="海上に浮かぶ街へと続く水色の桟橋">
+   <div class="badge"><svg><use href="#sail"/></svg><span id="number"></span></div>
+  </div>
+ </section>
+ <nav id="slides" aria-label="旅の場面">
+  <button data-step="0"><s>01</s><strong></strong><span></span></button>
+  <button data-step="1"><s>02</s><strong></strong><span></span></button>
+  <button data-step="2"><s>03</s><strong></strong><span></span></button>
+ </nav>
+ <div class="h"><h2 id="choices"></h2><a id="all"><span></span><svg><use href="#exit"/></svg></a></div>
+ <section class="links">
+  <a id="wardrobe"><svg><use href="#mask"/></svg><div><strong></strong><span></span></div><svg><use href="#next"/></svg></a>
+  <a id="whale"><svg><use href="#whale-mark"/></svg><div><strong></strong><span id="whaleText"></span></div><svg><use href="#next"/></svg></a>
+  <a id="post"><svg><use href="#mail"/></svg><div><strong></strong><span></span></div><svg><use href="#next"/></svg></a>
+ </section>
+</main>
+<footer><p id="info"></p><a id="tips"><span></span><svg><use href="#exit"/></svg></a></footer>
+</div>
+<dialog id="meet" aria-labelledby="meetLabel">
+ <header><div class="label">KAZEMACHI　/　MEET UP</div><button id="close" aria-label="閉じる">×</button></header>
+ <div id="invitation">
+  <h2 id="meetLabel"></h2>
+  <p id="intro"></p>
+  <ol id="how"></ol>
+  <a class="primary" id="port" target="_blank" rel="noopener noreferrer"><span></span><svg><use href="#exit"/></svg></a>
+  <small id="scope"></small>
+  <a id="manual"><span></span><svg><use href="#exit"/></svg></a>
+ </div>
+</dialog>
+<script>@app</script>
+</body></html>

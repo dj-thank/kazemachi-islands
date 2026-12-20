@@ -89,7 +89,7 @@ const joiner={name:'festival',setup(b){
  })
 }}
 function save(html){
- const css=['night.css','shops.css','wayfinding.css','little-band.css','star-chart.css','rack.css','one-reply.css','glass.css','sky-mail.css','ticket.css','island-album.css','star-platform.css','milk-run.css','air-post.css'].map(n=>read(resolve(here,n))).join('\n')
+ const css=['night.css','shops.css','wayfinding.css','little-band.css','star-chart.css','rack.css','one-reply.css','glass.css','sky-mail.css','ticket.css','island-album.css','star-platform.css','milk-run.css','air-post.css','tide/folio.css'].map(n=>read(resolve(here,n))).join('\n')
  let newPage=departure(walk.finish(html,target)
  .replace('<title>風待ち群島　｜　おはよう、ご近所さん</title>','<title>風待ち群島　空に咲く夜 ｜ Kazemachi Islands</title>')
  .replace('</style><link rel="icon"',()=>css+'</style><link rel="icon"')
@@ -105,7 +105,7 @@ function save(html){
 
  }
  const record={file:basename(out),length:Buffer.byteLength(newPage),sha:sha(newPage),inputs:deps}
- json(resolve(target,liveVoice?'voice-build.json':'build.json'),record)
+ json(resolve(target,liveVoice?'voice-build.json':release?'build.json':'night-build.json'),record)
  console.log('ready',record.file,record.length,record.sha,Object.keys(deps).length,'hooks')
 }
 
@@ -114,12 +114,21 @@ import {sources as voices} from '../walkin/library.mjs'
 // Editable runtime modules use the original composition hooks. Only preprocessing
 // of thumbnails, legacy media, and authored roster audio is replaced by baked inputs.
 import {build as bundle} from 'esbuild'
+import {letterBird} from '../../../atelier/letter-bird.mjs'
+import {makeKohaku} from '../../../atelier/kohaku.mjs'
+import {gzipSync} from 'node:zlib'
 const definitions=JSON.parse(read(resolve(publications,'assets/defines.json')))
 definitions.KZ_LOCAL_READING=liveVoice
+const fumi=await letterBird()
+write(resolve(target,'Fumi.glb'),fumi)
+definitions.KZ_FUMI_GLB=fumi.toString('base64')
+const {binary}=await makeKohaku()
+write(resolve(target,'Kohaku.vrm'),Buffer.from(binary))
+definitions.KZ_KOHAKU=gzipSync(Buffer.from(binary),{level:9}).toString('base64')
 process.chdir(studio)
 const {outputFiles,metafile}=await bundle({absWorkingDir:studio,plugins:[joiner],define:Object.fromEntries(Object.entries(definitions).map(([k,v])=>[k,JSON.stringify(v)])),entryPoints:['viewer.mjs'],bundle:true,minify:true,format:'iife',write:false,target:'es2022',legalComments:'inline',metafile:true})
 const css=['panels','ports','fifty','voyage','pier','wind','plaza','on-foot','sky-hud','sky-life','metro'].map(n=>read(resolve(studio,n+'.css'))).join('\n')
 const panels=['panels','ports','fifty','pier','on-foot'].map(n=>read(resolve(studio,n+'.html'))).join('\n')
 const html=read(resolve(studio,'viewer.html')).replace('/*PANELS*/',css).replace('<!--PANELS-->',panels).replace('<!--BUNDLE-->',()=>'<script>'+outputFiles[0].text.replaceAll('</script','<\\/script')+'</script>')
 save(html)
-json(resolve(target,liveVoice?'voice-inputs.json':'module-inputs.json'),Object.keys(metafile.inputs).map(p=>relative(publications,resolve(studio,p)).replaceAll('\\','/')))
+json(resolve(target,liveVoice?'voice-inputs.json':release?'module-inputs.json':'night-inputs.json'),Object.keys(metafile.inputs).map(p=>relative(publications,resolve(studio,p)).replaceAll('\\','/')))

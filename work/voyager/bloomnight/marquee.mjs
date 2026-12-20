@@ -39,6 +39,8 @@ export function marquee(api,path,book){
      $('yo-lead').textContent=v.timestamp+'　'+say(v.ja,v.en)
      b.innerHTML=icon('play',16)+say('この場面で遊ぶ','Play this scene')
      $('yo-guidehint').textContent=say(v.hint,v.help)
+     if(v.entry==='whale')b.innerHTML=icon('lantern',16)+say('船に会いに行く','Meet the ship')
+     if(v.entry==='wardrobe')b.innerHTML=icon('star',16)+say('衣装室へ','Enter wardrobe')
      if(v.who){
        const n=String(v.who).padStart(5,'0')
        $('yo-lead').textContent=say('住民番号 '+n+' のもとへ。','A visit to resident no. '+n+'.')

@@ -1,0 +1,465 @@
+{
+  "revision": "8.0.0",
+  "date": "2026-12-21 JST",
+  "scope": "loopback fixtures only",
+  "host": "Windows, Ryzen 7 5700X, 32 GiB RAM, Node.js 24.24.0",
+  "runtimeSHA256": "7c32244a7f136804db342bbb646479ca1e19215f1cb50a2745a9523891b724e8",
+  "sqliteWebSocket": {
+    "meetings": {
+      "groups": 200,
+      "travellersWhoFoundFour": 1000
+    },
+    "day": {
+      "solved": 2556,
+      "duplicates": 213,
+      "lit": 250,
+      "returns": 250,
+      "checks": 213,
+      "phases": [
+        "dawn",
+        "morning",
+        "day",
+        "sunset",
+        "night",
+        "midnight"
+      ],
+      "games": [
+        "lantern",
+        "stars",
+        "garden",
+        "weave",
+        "bells"
+      ],
+      "voyages": 5,
+      "uniqueStamps": 2540,
+      "ms": 1444530
+    },
+    "players": 1000,
+    "websocket": 1000,
+    "httpOnly": 0,
+    "ready": {
+      "count": 1100,
+      "p50ms": 18.54,
+      "p95ms": 30.32,
+      "p99ms": 33.92,
+      "maxms": 35.1
+    },
+    "latency": {
+      "count": 6957632,
+      "p50ms": 15,
+      "p95ms": 29,
+      "p99ms": 36,
+      "maxms": 91
+    },
+    "retried": {
+      "pulse": 8,
+      "send": 0,
+      "ring": 0,
+      "leave": 0
+    },
+    "reasons": {
+      "ECONNRESET": 8
+    },
+    "seenAll": 1000,
+    "reconnects": 100,
+    "peakPeerCount": 16,
+    "minPackets": 5029,
+    "unexpected": 0,
+    "errors": [],
+    "allReceivedOthers": true,
+    "posts": 216519,
+    "replies": 6957632,
+    "bytes": 4577303739,
+    "updates": 6225960,
+    "rounds": [
+      {
+        "name": "spread",
+        "live": 1000,
+        "seconds": 480.7,
+        "lap": 71,
+        "pulse": {
+          "count": 71000,
+          "p50ms": 15.54,
+          "p95ms": 26.08,
+          "p99ms": 31.96,
+          "maxms": 68.02
+        },
+        "storage": "sqlite-file",
+        "count": 1000,
+        "visitors": 1000,
+        "towns": 501,
+        "peak": 1000,
+        "frames": 2062992,
+        "bytes": 234015645,
+        "skipped": 0,
+        "drops": 0,
+        "maxTick": 46.7607999999891,
+        "ticks": 2825,
+        "loopP99": 33.78,
+        "rssMB": 307
+      },
+      {
+        "name": "one-square",
+        "live": 1000,
+        "seconds": 480.6,
+        "lap": 71,
+        "pulse": {
+          "count": 71000,
+          "p50ms": 25.43,
+          "p95ms": 49.95,
+          "p99ms": 64.01,
+          "maxms": 962.91
+        },
+        "storage": "sqlite-file",
+        "count": 1000,
+        "visitors": 1000,
+        "towns": 1,
+        "peak": 1000,
+        "frames": 4883891,
+        "bytes": 2825864409,
+        "skipped": 0,
+        "drops": 0,
+        "maxTick": 85.11230000003707,
+        "ticks": 5646,
+        "loopP99": 44.63,
+        "rssMB": 312
+      },
+      {
+        "name": "homecoming",
+        "live": 1000,
+        "seconds": 480.6,
+        "lap": 71,
+        "pulse": {
+          "count": 71000,
+          "p50ms": 17.19,
+          "p95ms": 34.03,
+          "p99ms": 43.91,
+          "maxms": 162
+        },
+        "storage": "sqlite-file",
+        "count": 1000,
+        "visitors": 1000,
+        "towns": 50,
+        "peak": 1000,
+        "frames": 6959066,
+        "bytes": 4577247639,
+        "skipped": 0,
+        "drops": 0,
+        "maxTick": 85.11230000003707,
+        "ticks": 8471,
+        "loopP99": 43.75,
+        "rssMB": 313
+      }
+    ],
+    "after": {
+      "connections": 0,
+      "rooms": 0,
+      "visible": 0
+    }
+  },
+  "sqliteMixed": {
+    "meetings": {
+      "groups": 200,
+      "travellersWhoFoundFour": 1000
+    },
+    "day": {
+      "solved": 2556,
+      "duplicates": 213,
+      "lit": 250,
+      "returns": 250,
+      "checks": 213,
+      "phases": [
+        "midnight",
+        "dawn",
+        "morning",
+        "day",
+        "sunset",
+        "night"
+      ],
+      "games": [
+        "bells",
+        "lantern",
+        "stars",
+        "garden",
+        "weave"
+      ],
+      "voyages": 5,
+      "uniqueStamps": 2540,
+      "ms": 1444281
+    },
+    "players": 1000,
+    "websocket": 700,
+    "httpOnly": 300,
+    "ready": {
+      "count": 800,
+      "p50ms": 17.86,
+      "p95ms": 24.53,
+      "p99ms": 30.51,
+      "maxms": 35.06
+    },
+    "latency": {
+      "count": 4685405,
+      "p50ms": 12,
+      "p95ms": 24,
+      "p99ms": 32,
+      "maxms": 69
+    },
+    "retried": {
+      "pulse": 0,
+      "send": 0,
+      "ring": 0,
+      "leave": 0
+    },
+    "reasons": {},
+    "seenAll": 1000,
+    "reconnects": 100,
+    "peakPeerCount": 16,
+    "minPackets": 5057,
+    "unexpected": 0,
+    "errors": [],
+    "allReceivedOthers": true,
+    "posts": 216519,
+    "replies": 4685405,
+    "bytes": 3182020159,
+    "updates": 4352160,
+    "rounds": [
+      {
+        "name": "spread",
+        "live": 1000,
+        "seconds": 480.8,
+        "lap": 71,
+        "pulse": {
+          "count": 71000,
+          "p50ms": 14.28,
+          "p95ms": 23.81,
+          "p99ms": 30.61,
+          "maxms": 131.51
+        },
+        "storage": "sqlite-file",
+        "count": 700,
+        "visitors": 1000,
+        "towns": 501,
+        "peak": 700,
+        "frames": 1259882,
+        "bytes": 142837954,
+        "skipped": 0,
+        "drops": 0,
+        "maxTick": 25.841199999999844,
+        "ticks": 2831,
+        "loopP99": 28.23,
+        "rssMB": 311
+      },
+      {
+        "name": "one-square",
+        "live": 1000,
+        "seconds": 480.6,
+        "lap": 71,
+        "pulse": {
+          "count": 71000,
+          "p50ms": 23.77,
+          "p95ms": 47.36,
+          "p99ms": 61.45,
+          "maxms": 132.38
+        },
+        "storage": "sqlite-file",
+        "count": 700,
+        "visitors": 1000,
+        "towns": 1,
+        "peak": 700,
+        "frames": 3237188,
+        "bytes": 1959610198,
+        "skipped": 0,
+        "drops": 0,
+        "maxTick": 69.12199999997392,
+        "ticks": 5656,
+        "loopP99": 38.96,
+        "rssMB": 336
+      },
+      {
+        "name": "homecoming",
+        "live": 1000,
+        "seconds": 480.7,
+        "lap": 71,
+        "pulse": {
+          "count": 71000,
+          "p50ms": 14.31,
+          "p95ms": 22.25,
+          "p99ms": 28.11,
+          "maxms": 84.97
+        },
+        "storage": "sqlite-file",
+        "count": 700,
+        "visitors": 1000,
+        "towns": 50,
+        "peak": 700,
+        "frames": 4686256,
+        "bytes": 3181979359,
+        "skipped": 0,
+        "drops": 0,
+        "maxTick": 69.12199999997392,
+        "ticks": 8470,
+        "loopP99": 36.41,
+        "rssMB": 283
+      }
+    ],
+    "after": {
+      "connections": 0,
+      "rooms": 0,
+      "visible": 0
+    }
+  },
+  "localD1": {
+    "n": 1000,
+    "pass": true,
+    "rounds": [
+      {
+        "plan": "spread",
+        "live": 1000,
+        "connected": 1000,
+        "towns": 501,
+        "peak": 1,
+        "posts": 32000,
+        "ms": 135315,
+        "ms50_95_99_Max": [
+          16.8,
+          31.8,
+          1288,
+          4163.4
+        ],
+        "reopened": 0
+      },
+      {
+        "plan": "gather",
+        "live": 1000,
+        "connected": 1000,
+        "towns": 1,
+        "peak": 16,
+        "posts": 32000,
+        "ms": 132216,
+        "ms50_95_99_Max": [
+          26,
+          251,
+          1192.5,
+          3436
+        ],
+        "reopened": 0
+      },
+      {
+        "plan": "return",
+        "live": 1000,
+        "connected": 1000,
+        "towns": 50,
+        "peak": 16,
+        "posts": 32000,
+        "ms": 134180,
+        "ms50_95_99_Max": [
+          19.3,
+          1195.3,
+          2527,
+          5217
+        ],
+        "reopened": 100
+      }
+    ],
+    "error": [],
+    "droppedForTest": 125,
+    "refusedForTest": 32,
+    "secondTry": 82,
+    "reason": {
+      "ECONNRESET": 714
+    },
+    "recovered": {
+      "pulse": 714,
+      "ring": 0,
+      "leave": 0,
+      "send": 0
+    },
+    "meetings": {
+      "groups": 200,
+      "checked": 31000,
+      "townChecks": 93000
+    },
+    "dedup": true,
+    "festival": {
+      "town": 355,
+      "lights": 1000,
+      "ms50_95_99_Max": [
+        15.3,
+        801.9,
+        946.4,
+        995.6
+      ]
+    },
+    "remaining": 0,
+    "received": 470030195,
+    "posted": 48088431,
+    "success": 99002,
+    "retries": 714,
+    "failures": 0
+  },
+  "packedSite": {
+    "count": 1000,
+    "initialConnected": 1000,
+    "peakConnections": 1000,
+    "pageBytes": 24869990,
+    "pageHash": "1a62114a6be4a041c1e1f6f7bfdb227e5e5b192aa4ddb202a4c262990e2c2123",
+    "encoded": {
+      "br": 16205001,
+      "gzip": 16407178
+    },
+    "wave1": {
+      "responses": 1000,
+      "maxRequests": 1000,
+      "elapsedMs": 415,
+      "ms50_95_99_Max": [
+        368.9,
+        374.5,
+        375.1,
+        375.3
+      ]
+    },
+    "cached": {
+      "responses": 1000,
+      "maxRequests": 1000,
+      "elapsedMs": 124,
+      "ms50_95_99_Max": [
+        75.6,
+        87.2,
+        87.9,
+        88
+      ]
+    },
+    "partial": {
+      "responses": 1000,
+      "maxRequests": 1000,
+      "elapsedMs": 419,
+      "ms50_95_99_Max": [
+        256.8,
+        387.9,
+        397.2,
+        399.4
+      ]
+    },
+    "cold": {
+      "responses": 1000,
+      "maxRequests": 48,
+      "elapsedMs": 20613,
+      "ms50_95_99_Max": [
+        953.6,
+        1214,
+        1662.6,
+        2044.2
+      ]
+    },
+    "downloadBytes": 16245436400,
+    "rssMB": 135,
+    "loopP99": 50.17,
+    "retried": 0,
+    "failures": 0
+  },
+  "admission": {
+    "seats": 1600,
+    "retrySeconds": 24.071,
+    "atCapacityResponses": 1
+  }
+}

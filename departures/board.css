@@ -1,0 +1,107 @@
+:root{color-scheme:light;--teal:#146660;--ink:#123f4a;--rule:#d1d9cd;background:#f7f5ec;color:var(--ink);font:500 16px/1.6 "Yu Gothic UI",Meiryo,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{max-width:1136px;margin:auto;padding:0 clamp(14px,3vw,36px)}
+header,footer,nav,form,.word,.pager,.routes,#note,#matches button{display:flex;align-items:center}
+header{min-height:84px;gap:28px}
+.word{gap:10px;font-size:19px;font-weight:800;letter-spacing:.16em;line-height:1.15}
+.word small{font-size:10px;font-family:Georgia,serif;letter-spacing:.14em;margin-top:4px}
+small{display:block;font-weight:600;font-size:.82rem}
+a,button{color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,article:focus-visible{outline:3px solid #e67543;outline-offset:2px}
+.clock{margin-left:auto;line-height:1.2;text-align:right}
+.clock time{font-size:24px;font-weight:550;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.clock small{font-size:12px;margin-top:3px;color:#346760}
+#play,#whale,.routes a{display:inline-flex;align-items:center;justify-content:center;font-weight:700;line-height:1.35;min-height:45px;border-radius:99px;padding:10px 22px}
+#play,.routes #walk{background:var(--teal);color:#fff}
+#play span{margin-left:15px}
+#play:hover,.routes #walk:hover{background:#083d44}
+#view{position:relative;border-radius:24px;overflow:hidden;isolation:isolate;background:#183447;min-height:296px;aspect-ratio:3.36;display:flex;align-items:center;color:#fffef5}
+#sky,#sky svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.maincopy{padding:23px 0 23px 5%;position:relative}
+.maincopy small{color:#ffe6ac;letter-spacing:.12em;font-size:.85rem}
+h1,h2,p{margin:0}
+h1{font:700 clamp(36px,4.1vw,52px)/1.28 "Yu Mincho",YuMincho,"Hiragino Mincho ProN",serif;letter-spacing:.04em;margin:9px 0 21px;text-shadow:0 2px 12px #182d4666}
+#whale{background:#ffdb8d;color:#113846;font-size:16px}
+#whale:hover{background:#fff0ad}
+#departure{position:absolute;right:24px;bottom:18px;border-inline-start:2px solid #ffdc8d;line-height:1.5;background:#0a263ce8;border-radius:2px 12px 12px 2px;padding:8px 18px;font-weight:650;letter-spacing:.03em}
+#departure small{color:#b9f4e9;font-variant-numeric:tabular-nums}
+nav{margin:16px 0 25px;border-block:1px solid var(--rule);padding:10px 0}
+nav a{flex:1;padding:4px 22px;position:relative}
+nav a+a{border-left:1px solid var(--rule)}
+nav a:after{content:'↗';position:absolute;right:23px;top:4px;color:#2c7775;font-size:22px}
+nav a:hover b,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+nav small{color:#476666;margin-top:1px}
+#destinations{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start}
+h2{font-size:24px;line-height:1.35;letter-spacing:.05em}
+form{gap:9px;margin:15px 0}
+button,input{font:inherit;color:inherit;border:1px solid var(--rule);border-radius:10px;background:transparent;padding:9px 15px;min-height:44px}
+input{min-width:0;flex:1;background:#fffef9}
+input::placeholder{color:#617879}
+button:hover:enabled{background:#e3eee5}
+button:disabled{opacity:.43;cursor:default}
+#matches{min-height:289px;border-top:1px solid var(--rule)}
+#matches p{padding:20px 1px;max-width:22em}
+#matches button{width:100%;border:0;border-bottom:1px solid var(--rule);border-radius:0;gap:22px;min-height:48px;text-align:left;font-weight:600}
+#matches button[aria-pressed=true]{background:#dbebe0;box-shadow:inset 4px 0 var(--teal)}
+#matches i{color:#40706c;font:600 15px ui-monospace,monospace}
+#matches span:last-child{margin-left:auto;font-size:18px;color:var(--teal)}
+.pager{justify-content:space-between;margin-top:12px}
+.pager button{border-radius:22px;padding:6px 17px}
+#tally{font-size:14px;color:#346260;font-variant-numeric:tabular-nums}
+#card{border-radius:18px;background:#fffef9;box-shadow:0 4px 18px #11261a0c,0 0 0 1px #18342c14;overflow:hidden;margin:5px 0 0}
+#note{justify-content:space-between;background:var(--ink);color:#bcead8;font-weight:700;letter-spacing:.13em;font-size:.82rem;padding:12px 27px}
+#num{font:500 20px Georgia,serif;letter-spacing:.1em;color:#ffe28f}
+.paper{padding:clamp(19px,2.5vw,30px)}
+#weather{color:#356e63;font-size:14px;font-weight:700;display:block}
+#town{font-size:clamp(24px,2.75vw,34px);margin:5px 0 15px;font-family:"Yu Mincho",YuMincho,serif}
+.paper small{margin-bottom:3px;font-size:13px;letter-spacing:.1em;color:var(--teal)}
+.paper b{display:block;font-size:18px}
+.paper p{font-size:14px;margin-top:3px;line-height:1.6;color:#456465}
+.crew,.mail{border-top:1px dashed #b6cfc1;padding-top:14px;margin-top:14px}
+.routes{margin-top:21px;gap:11px}
+.routes a{padding:9px 15px;flex:1}
+#post{border:1px solid var(--teal)}
+#post:hover{background:#eef7ef}
+footer{margin-top:26px;border-top:1px solid var(--rule);justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 0 32px;font-size:14px;color:#476565}
+footer a{font-weight:700}
+@media(max-width:905px){
+ nav a{padding:5px 14px}
+ nav a:after{right:9px;font-size:18px}
+}
+@media(max-width:760px){
+ header{gap:12px;min-height:75px}
+ .word{font-size:17px;gap:7px}
+ .word small{font-size:8px}
+ .word svg{width:30px}
+ .clock time{font-size:19px}
+ .clock small{font-size:11px}
+ #play{padding:9px 15px;font-size:14px}
+ #play span{display:none}
+ #view{aspect-ratio:auto;min-height:310px;border-radius:18px}
+ #sky:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#061d32ea,#06203560 62%,transparent);z-index:1}
+ .maincopy{margin-bottom:60px;padding:24px}
+ #departure{right:0;bottom:0;width:100%;padding:9px 24px 11px;border:0;border-radius:0}
+ nav{display:block;padding:0}
+ nav a{display:block;padding:11px 7px}
+ nav a+a{border-left:0;border-top:1px solid var(--rule)}
+ nav a:after{right:9px;top:18px}
+ #destinations{grid-template-columns:1fr;gap:18px}
+ #matches{min-height:0}
+ .paper{padding:21px}
+}
+@media(max-width:495px){
+ header{min-height:68px;gap:8px}
+ #play{font-size:13px;padding:7px 10px;min-height:40px}
+ .word{font-size:15px;gap:6px}
+ .word small{font-size:7.5px}
+ .clock small{font-size:10px}
+ .maincopy{padding-left:20px}
+ h1{font-size:clamp(26px,7.4vw,36px)}
+ #whale{font-size:14px;padding-inline:17px}
+ #sky svg{width:160%;height:85%;left:auto;right:-48%}
+ .maincopy small{font-size:12px}
+ button,input{padding:8px 10px}
+ #matches button{gap:15px}
+ .routes a{font-size:15px;padding-inline:5px}
+}
+@media(max-width:354px){.word svg{display:none}#find{font-size:15px}}

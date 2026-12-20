@@ -7,6 +7,10 @@
 - **完成音源**は公開版のゲーム・素材と一緒に配布します。作者が持つ録音・編集・創作上の権利は、権利を持つ範囲で同じく CC0 1.0 とします。AI生成物の著作物性や第三者の権利、利用者がモデル提供者と交わす契約について、追加の権利を付与するものではありません。
 - ライブラリ、モデル、各サービスの名前と商標には独自の条件があります。重み、実行バイナリ、音声サービスのアカウントやキーは含みません。人の声の無断複製、声を使ったなりすまし、所属や公認を偽る使い方は避けてください。
 
+## 空の郵便船と旅人
+
+星鯨号、衣装室の5種類の姿、郵便鳥フミの見本 `Fumi.glb`、測候士コハクの見本 `Kohaku.vrm` とその染め替え、風の旅券の挿絵と空の印刷画も、この作品のオリジナル素材です。造形は CC0 1.0、作成用のコードは MIT。プレイヤーが持ち込んだモデルの利用条件は、そのモデルの作者や配布元が定めます。
+
 ## 音を作った道具
 
 全501曲と以前からの街の楽曲・発車音は [ACE Music](https://acemusic.ai) の **ACE Music v1 Flash** から制作しました。町ごとの曲名・制作時の指定テンポ・拍子・調性は `atelier/post.json` にあります。これらは制作時の指定値で、録音を採譜した実測値とは異なる場合があります。モデルを利用する場合は [Community License](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE) に従ってください。特に第5条3項の学習用途の制約を確認してください。
@@ -19,6 +23,9 @@ The game and build tools are [MIT licensed](LICENSE). The creators dedicate the 
 
 The game ships rendered recordings, including music made with [ACE Music](https://acemusic.ai) and synthetic Japanese performances made with Irodori. The tempo, meter and key in the catalogue describe the production brief. Check the model terms linked above when using the models, especially the ACE terms on training and the Irodori terms on impersonation and consent. The optional Windows CPU studio relies on the separate speech.cpp and Irodori GGUF downloads. The local speaker references are restricted to the game's fictional cast.
 
+The Star Whale, the five wardrobe designs and the wearable samples Fumi.glb and Kohaku.vrm are original CC0 assets. Travellers retain their own model files on their devices. Player imports are outside this release.
+
+- [ws](THIRD_PARTY/ws-LICENSE.txt) 8.23.4, MIT
 - [Three.js](THIRD_PARTY/three-LICENSE.txt) 0.180.0, MIT
 - [esbuild](THIRD_PARTY/esbuild-LICENSE.txt) 0.25.11, MIT
 - [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
