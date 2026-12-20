@@ -1,0 +1,112 @@
+/* Navigation over the actual archipelago. Only the touch surface captures drags. */
+#walking[data-yo-atlas] #yo-player{display:block;inset:0;background:transparent;padding:0}
+#walking #yo-chart{position:absolute;inset:0;pointer-events:none;color:#fff9e6;--map-edge:clamp(18px,2.6vw,56px);font-size:15px}
+#walking #yo-chart button{pointer-events:auto;transition:background .15s;min-height:42px;gap:8px}
+#walking #yo-vault{position:absolute;inset:0;width:100%;height:100%;touch-action:none;pointer-events:auto;cursor:grab;display:block;background:radial-gradient(ellipse at 50% 42%,#020d2817 28%,#00113394 92%),linear-gradient(#020e2bce,#00032356 34%,#00072352 73%,#000518b5);outline-offset:-4px}
+#walking #yo-vault:active{cursor:grabbing}
+#walking #yo-chart .yo-map-top{position:absolute;top:max(var(--yo-pad),env(safe-area-inset-top));left:var(--map-edge);right:var(--map-edge);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;z-index:8}
+#walking .yo-atlas-name{display:flex;gap:13px;align-items:center;text-shadow:0 2px 8px #051027}
+#walking .yo-atlas-name b{display:block;font:630 clamp(25px,2.35vw,48px)/1.36 var(--yo-serif);letter-spacing:.096em}
+#walking .yo-atlas-name small{display:block;font:650 .74rem/1.7 var(--yo-text);letter-spacing:.128em;color:#ffe1a3}
+#walking .yo-atlas-name .y-emblem{width:43px;height:43px;color:#ffda8f}
+#walking #yo-chart .yo-topclose{width:46px;height:46px;padding:0}
+#walking .yo-finder{pointer-events:auto;position:relative;width:min(27vw,356px);margin-left:auto;color:#f7f4e7;letter-spacing:.035em}
+#walking .yo-finder label{display:flex;background:#071a37da;backdrop-filter:blur(11px);align-items:center;padding:0 16px;border-radius:50px;gap:11px;border:1px solid #f6e1b472}
+#walking .yo-finder label svg{color:#f4d598}
+#walking .yo-finder input{font:520 .902rem var(--yo-text);box-sizing:border-box;color:#fffaef;color-scheme:dark;background:none;border:0;outline:none;padding:0;width:100%;height:44px;line-height:1.22;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#walking .yo-finder input::placeholder{color:#c8cfd9;opacity:1}
+#walking .yo-finder label:focus-within{border-color:#ffdf7b;box-shadow:0 0 0 2px #dfc58131}
+#walking #yo-found{position:absolute;top:calc(100% + 6px);left:auto;right:0;display:grid;background:#091d38f5;box-shadow:0 12px 30px #030f2c61;border:1px solid #ffe5b530;border-radius:19px;min-width:100%;padding:8px;max-height:53vh;overflow:auto}
+#walking #yo-found>span{padding:12px 16px;font-size:.9rem}
+#walking #yo-chart #yo-found button{justify-content:flex-start;gap:10px;border:0;backdrop-filter:none;text-align:left;box-shadow:none;line-height:1.32;font-size:.93rem;white-space:nowrap;background:transparent;padding:7px 12px;border-radius:12px}
+#walking #yo-chart #yo-found button:hover,#walking #yo-chart #yo-found button:focus-visible{background:#173a58;color:#ffdd91}
+#walking .yo-plot{position:absolute;left:var(--map-edge);bottom:calc(var(--yo-safe) + 130px);font-size:.875rem;color:#fffbe8;text-shadow:0 1px 4px #020b26}
+#walking .yo-plot b{font:620 1.18rem var(--yo-serif);letter-spacing:.07em}
+#walking .yo-plot div{display:flex;align-items:center;font-weight:590;margin:8px 0;gap:8px;font-size:.845rem}
+#walking .yo-plot i{width:9px;height:9px;border-radius:50%;background:#67f4ec;box-shadow:0 0 0 3px #63e8de44}
+#walking .yo-plot i+i{margin-left:12px;background:#ffd773;box-shadow:0 0 0 3px #ffcf7359}
+#walking .yo-plot small{font-size:.817rem;color:#d4e2eb}
+#walking .yo-maptools{position:absolute;right:var(--map-edge);top:45%;transform:translateY(-50%);display:grid;gap:8px}
+#walking #yo-chart .yo-maptools button{height:45px;width:45px;padding:0;font-size:1.24rem;font-weight:550}
+#walking #yo-chart .yo-maptools button[aria-pressed=true]{background:#84f3e5;color:#082644}
+#walking #yo-map-fare{display:flex;position:absolute;left:50%;bottom:var(--yo-safe);transform:translateX(-50%);max-width:calc(100% - var(--map-edge) * 2);width:max-content;padding:16px 19px 16px 23px;line-height:1.4;background:linear-gradient(97deg,#0a2445f0,#06142ce8);border:1px solid #ffdf9b7c;border-radius:24px;pointer-events:auto;align-items:center;gap:22px;backdrop-filter:blur(18px);box-shadow:0 9px 31px #02092366;z-index:2}
+#walking #yo-map-fare .yo-stub{min-width:161px}
+#walking #yo-map-fare small{font:620 .773rem/1.51 var(--yo-text);letter-spacing:.033em;color:#ffe2a6;display:block;white-space:nowrap}
+#walking #yo-chart .yo-stub button{font:640 clamp(21px,1.76vw,36px)/1.29 var(--yo-serif);border:0;padding:0;letter-spacing:.035em;background:none;box-shadow:none;backdrop-filter:none;min-height:34px;justify-content:flex-start}
+#walking #yo-chart .yo-stub button svg{color:#8bdbde}
+#walking #yo-chart .yo-stub button:hover{color:#ffe1a0}
+#walking .yo-map-trip{border-left:1px dashed #ffe1aa55;padding-left:22px;min-width:137px;max-width:min(34vw,417px)}
+#walking .yo-stops,#walking .yo-map-links{display:flex;align-items:center;gap:7px;min-width:0}
+#walking .yo-stops{overflow:auto;scrollbar-color:#f2d084a9 transparent;scrollbar-width:thin;margin-top:5px;padding-bottom:2px;gap:3px}
+#walking .yo-stops i{height:1px;width:12px;flex:none;background:#ffe498a6}
+#walking #yo-chart .yo-stops button{padding:0 5px;min-height:26px;font:660 12px/1.1 system-ui;background:#f4efcc12;box-shadow:none;backdrop-filter:none;border-radius:9px;color:#ffeac5;border-color:transparent}
+#walking #yo-chart .yo-stops button:first-child{color:#81f1e6}
+#walking #yo-chart .yo-stops button:last-child{background:#ffca71;color:#2f1a20}
+#walking #yo-chart .yo-stops button:hover{color:white;background:#257486}
+#walking #yo-chart .yo-map-links button{font-size:.9rem;padding:9px 15px;line-height:1.3;white-space:nowrap;box-shadow:none;backdrop-filter:none}
+#walking #yo-chart .yo-map-links button.yo-amber{background:linear-gradient(135deg,#ffcc70,#ffe6ab);color:#1d2130}
+#walking #yo-chart .yo-map-links button.yo-amber:hover{background:#fff0c1}
+#walking #yo-chart [hidden]{display:none!important}
+#walking #yo-panel .yo-chart-link{display:flex;gap:11px;align-items:center;width:100%;border:1px solid #e9c37c85;box-shadow:none;padding:12px 17px;border-radius:22px;cursor:pointer;background:linear-gradient(98deg,#153456cf,#274e5969);color:#ffe2a2;margin:0 0 12px;justify-content:flex-start}
+#walking #yo-panel .yo-chart-link small{margin:0 0 0 auto;font-size:.841rem;color:#def9f9;max-width:51%;text-align:right}
+#walking #yo-hud #yo-atlas{padding:0;width:42px}
+@media(max-width:1130px){
+ #walking #yo-map-fare{padding:14px 15px;gap:16px}
+ #walking #yo-chart .yo-map-links button{padding:9px 11px}
+ #walking .yo-map-trip{min-width:140px;padding-left:16px}
+ #walking #yo-map-fare small{font-size:.74rem}
+ #walking .yo-plot{display:none}
+}
+@media(max-width:978px){
+ #walking #yo-chart .yo-map-links button{font-size:.878rem;gap:5px}
+ #walking #yo-chart .yo-map-links button svg{display:none}
+ #walking #yo-map-fare .yo-stub{min-width:118px}
+ #walking .yo-finder{width:37vw}
+ #walking .yo-maptools{gap:5px}
+}
+@media(max-width:787px),(max-aspect-ratio:4/5){
+ #walking #yo-chart{--map-edge:15px}
+ #walking .yo-atlas-name{gap:6px}
+ #walking .yo-atlas-name b{font-size:20px}
+ #walking .yo-atlas-name small{font-size:.676rem;letter-spacing:0}
+ #walking .yo-atlas-name .y-emblem{display:none}
+ #walking #yo-map-fare{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px;border-radius:19px}
+ #walking #yo-map-fare .yo-stub,#walking #yo-map-fare .yo-map-trip{min-width:0;max-width:none}
+ #walking #yo-chart .yo-stub button{font-size:1rem;white-space:normal;line-height:1.26;text-align:left}
+ #walking #yo-map-fare small{font-size:.678rem;overflow:hidden;text-overflow:ellipsis}
+ #walking #yo-chart .yo-map-links{grid-column:1/-1}
+ #walking #yo-chart .yo-map-links button{flex:1}
+ #walking .yo-maptools{top:auto;transform:none;bottom:calc(151px + var(--yo-safe));display:flex;gap:6px}
+ #walking #yo-chart .yo-maptools button{height:39px;min-height:39px;width:40px}
+ #walking .yo-finder{width:min(46vw,264px)}
+ #walking .yo-finder input{font-size:16px;height:39px;min-width:0}
+ #walking .yo-finder input::placeholder{font-size:.764rem}
+ #walking .yo-finder label{padding:0 10px;gap:6px}
+ #walking #yo-chart .yo-map-top{gap:6px;align-items:center}
+ #walking #yo-chart .yo-topclose{height:42px;width:42px}
+ #walking #yo-panel .yo-chart-link{padding:10px 12px;font-size:.89rem;gap:8px}
+ #walking #yo-panel .yo-chart-link small{font-size:.76rem}
+ #walking #yo-hud #yo-atlas{display:none}
+}
+@media(max-height:542px) and (orientation:landscape){
+ #walking #yo-chart{--map-edge:14px}
+ #walking .yo-maptools{top:66px;bottom:auto;transform:none;display:grid;gap:5px}
+ #walking #yo-chart .yo-maptools button{min-height:34px;height:34px;width:36px;line-height:1}
+ #walking #yo-map-fare{width:max-content;display:flex;gap:12px;padding:8px 12px}
+ #walking #yo-map-fare .yo-stub{min-width:120px}
+ #walking #yo-map-fare .yo-map-trip{min-width:96px;max-width:27vw}
+ #walking #yo-chart .yo-map-links button{font-size:.786rem;padding:8px 11px;min-height:38px}
+ #walking #yo-chart .yo-stub button{font-size:1.061rem;min-height:26px}
+ #walking .yo-atlas-name b{font-size:1.205rem}
+ #walking .yo-atlas-name small{font-size:.67rem}
+ #walking .yo-atlas-name .y-emblem{height:32px;width:32px}
+}
+
+
+#walking .yo-stops.short{overflow:visible;gap:2px;max-width:202px}
+#walking .yo-stops.short i{width:4px;flex:1;min-width:3px}
+#walking #yo-chart .yo-stops.short button{min-width:0;padding:0 4px;flex-shrink:0}
+#walking .yo-stops.full{flex-wrap:wrap;max-height:24vh;overscroll-behavior:contain;row-gap:4px}
+#walking .yo-stops.full i{width:6px}
+#walking .yo-map-trip{box-sizing:content-box}
+@media(max-width:465px),(max-height:482px){#walking #yo-chart .yo-stops.short button{min-height:25px;padding:0 3px;font-size:11px}#walking #yo-chart .yo-stops.short button[data-yo=atlas-stops]{padding:0 1px}}

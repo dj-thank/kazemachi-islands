@@ -1,0 +1,47 @@
+<nav id="tourBar" class="hud" aria-label="五つの空と50の街">
+ <button id="lastTown" aria-label="前の地区へ" title="前の地区へ">‹</button>
+ <button id="book50" aria-haspopup="dialog" aria-controls="passport">
+  <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="2" width="17" height="20" rx="3"/><path d="M6 2v20M9 18h8"/><circle cx="13.1" cy="10" r="4.4"/><path d="M9 10h8m-4-4q-3 4 0 8 3-4 0-8Z"/></svg>
+  <span>旅券</span><b id="stampCount">0 / 50</b>
+ </button>
+ <button id="nextTown" aria-label="次の地区へ" title="次の地区へ">›</button>
+</nav>
+<section id="play50" class="hud" hidden aria-label="この街の遊び">
+ <header><div id="crest50"></div><div class="taskName"><small id="activity50"></small><strong id="goal50"></strong></div>
+ <span id="party50" title="同じ街にいる人"></span>
+ <button id="shrink50" aria-controls="inside50" aria-expanded="true" aria-label="遊びをたたむ">⌄</button></header>
+ <div id="inside50">
+ <div id="instructions50"></div>
+ <div id="status50" aria-live="polite"></div>
+ <div id="board50"></div>
+ <div id="assist50" hidden role="status"></div>
+ <div id="tools50">
+  <button id="undo50" title="一手だけ戻す">一手戻す</button>
+  <button id="clear50" title="この回の遊びを最初から">やり直す</button>
+  <button id="hint50">ヒント</button>
+ </div>
+ <div id="finish50" hidden>
+ <div id="outcome50"></div>
+ <div><button id="again50">もう一度</button><button class="primary50" id="continue50">次の街へ　→</button></div>
+ </div>
+ </div>
+</section>
+<dialog id="passport" aria-labelledby="bookTitle">
+ <div id="passBody">
+ <header class="passHead">
+  <div><small>KAZEMACHI　 /　 ISLAND PASSPORT</small><h2 id="bookTitle">五つの空と50の街</h2></div>
+  <div id="progress50"><b id="passTotal">0 / 50</b><progress max="50" value="0" aria-label="集めた印"></progress></div>
+  <button id="leavePass" aria-label="旅券を閉じる" autofocus>×</button>
+ </header>
+ <div class="passIntro">
+ <p id="passLead">行き先を選び、街の遊びで旅の印を集めよう。</p>
+ <button id="unsolved50" class="primary50">まだの街へ　→</button>
+ </div>
+ <nav id="zones50" aria-label="旅券のエリア"></nav>
+ <div id="cards50"></div>
+ <footer class="passActions">
+  <div><small>仲間と集まる直行便</small><div id="favorites50"></div></div>
+  <div class="postmarks"><span id="storage50">旅券はこのブラウザーに保存されます。</span><button id="take50">旅券を画像で保存</button></div>
+ </footer>
+ </div>
+</dialog>

@@ -1,0 +1,115 @@
+/* The game photograph remains a clean, unlettered 3D view. */
+#walking[data-yo-service] #yo-player{display:block;position:absolute;inset:0;overflow:hidden;padding:0;pointer-events:none;background:none}
+#milk-run{--mi-ink:#0c2033;--mi-paper:#fff6e1;--mi-sun:#ffdf91;--mi-foam:#9eefe5;--edge:max(19px,2.65vw);position:absolute;inset:0;font:600 16px/1.48 var(--yo-text);color:var(--mi-paper);isolation:isolate}
+#milk-run *{box-sizing:border-box}
+#milk-run :is(h2,h3,p,form,nav){margin:0}
+#milk-run .mi-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0c182f7c,transparent 24%,transparent 65%,#09112c16 70%,#160c24b8 96%,#11172ae3),radial-gradient(ellipse 97% 110%,transparent 52%,#2118338a);z-index:-1}
+#milk-run :is(.mi-top,.mi-story,.mi-turn){position:absolute;left:max(env(safe-area-inset-left),var(--edge));right:max(env(safe-area-inset-right),var(--edge));display:flex;align-items:center;justify-content:space-between;gap:18px}
+#milk-run .mi-top{top:max(env(safe-area-inset-top),var(--edge));align-items:start}
+#milk-run .mi-top nav,#milk-run .mi-actions{display:flex;align-items:center;gap:8px}
+#milk-run .mi-board{text-shadow:0 2px 5px #071030,0 1px 14px #041738}
+#milk-run .mi-board small{font:bold clamp(10px,1.14vw,14px)/1.4 var(--yo-text);letter-spacing:.064em;color:#fff3c0;white-space:pre}
+#milk-run .mi-board h2{font:750 clamp(19px,2.33vw,36px)/1.29 var(--yo-serif);letter-spacing:.048em;margin-top:.17em}
+#milk-run .mi-turn{top:46%;transform:translateY(-50%)}
+#walking #milk-run button{pointer-events:auto;min-width:43px;min-height:43px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:700 clamp(13px,1.02vw,18px)/1.28 var(--yo-text);cursor:pointer;border-radius:32px;border:1px solid #fff9d976;background:#0b253ddf;color:#fff9ea;transition:background-color .16s,box-shadow .16s,transform .22s;box-shadow:0 3px 12px #050f2c27;white-space:nowrap}
+#walking #milk-run button svg{flex:none}
+#walking #milk-run .mi-turn button,#walking #milk-run [data-yo="mi-snap"],#walking #milk-run [data-yo="mi-hide"]{padding:0;aspect-ratio:1}
+#walking #milk-run .mi-turn button{background:#10273bc9;min-height:48px}
+#milk-run .mi-story{bottom:max(env(safe-area-inset-bottom),var(--edge));align-items:end}
+#milk-run .mi-speech{font:inherit;text-shadow:0 0 5px #021125,0 2px 16px #041321;flex:1;min-width:0;max-width:47vw}
+#milk-run .mi-speech>div{display:flex;align-items:center;flex-wrap:wrap;gap:2px 11px}
+#milk-run .mi-speech h3{font:750 clamp(22px,2.19vw,38px)/1.28 var(--yo-serif);letter-spacing:.066em}
+#milk-run .mi-speech :is(span,b){font-size:clamp(12px,1.19vw,16px)}
+#milk-run .mi-speech span{color:var(--mi-sun)}
+#milk-run .mi-speech b{color:var(--mi-foam)}
+#milk-run .mi-speech p{font-size:clamp(15px,1.39vw,23px);line-height:1.54;margin-top:.45em;text-wrap:pretty}
+#milk-run .mi-actions{max-width:55vw;padding-bottom:.26rem}
+#walking #milk-run .mi-actions button{background:#0a223bd9;padding:14px clamp(10px,1.3vw,22px)}
+#walking #milk-run .mi-actions button:first-child{background:var(--mi-sun);color:var(--mi-ink);border-color:#fff3ca}
+#walking #milk-run[data-stage=choose] .mi-actions{align-items:stretch}
+#walking #milk-run[data-stage=choose] .mi-actions button{max-width:16vw;background:#fff7e8f7;color:#172944;border-color:#fff4d2;padding:10px 13px;white-space:normal;border-radius:13px;min-height:58px}
+#walking #milk-run .mi-actions button[data-wrong=true]{opacity:.73;background:#e9e3d0}
+#walking #milk-run .mi-actions i,#milk-run .mi-stamps span{display:grid;place-items:center;font:750 15px/1 Georgia,serif;color:white;border-radius:50%;background:#b33f28;width:25px;height:25px;flex-shrink:0}
+#walking #milk-run .mi-actions button:nth-child(2) i,#milk-run .mi-stamps button:nth-child(2) span{background:#11716c}
+#walking #milk-run .mi-actions button:nth-child(3) i,#milk-run .mi-stamps button:nth-child(3) span{background:#2759a2}
+#milk-run .mi-stamps span{font-size:16px;width:30px;height:30px;position:absolute;bottom:0;left:50%;transform:translate(-50%,78%);border:2px solid #fff3c9;box-shadow:0 2px 8px #13152d73}
+#milk-run .mi-register{box-sizing:border-box;padding:23px 25px 19px;position:fixed;background:linear-gradient(140deg,#fffaed,#fff1d6);width:min(456px,94vw);max-width:96vw;max-height:92dvh;border:1px solid white;box-shadow:0 15px 75px #090e37aa;border-radius:21px;color:#112e45;overflow:auto;pointer-events:auto;overscroll-behavior:contain}
+#milk-run .mi-register::backdrop{background:#07143198;backdrop-filter:blur(6px)}
+#milk-run .mi-register header,#milk-run .mi-below{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#milk-run .mi-register h2{font:740 25px/1.38 var(--yo-serif);letter-spacing:.034em}
+#milk-run .mi-intro{font-size:14px;padding:7px 0 13px}
+#milk-run .mi-register form{display:flex;gap:8px;align-items:center;font-size:13px}
+#milk-run .mi-register input{margin:0;flex:1;width:0;text-align:center;border:1px solid #d5b68c;color:inherit;pointer-events:auto;line-height:1.5;font:650 16px/1 var(--yo-text);padding:0 6px;height:42px;border-radius:9px}
+#milk-run .mi-register .mi-status{min-height:23px;color:#a3412d;font-size:13px;margin:5px 0}
+#milk-run .mi-register .mi-begin,#milk-run .mi-row>small{display:block;text-transform:uppercase;letter-spacing:.07em;font-size:12px;color:#146160;margin-bottom:6px}
+#walking #milk-run .mi-register :is(.mi-row,.mi-famous) button{width:100%;max-width:none;gap:10px;color:inherit;box-shadow:none;background:none;backdrop-filter:none;padding:8px 4px 8px 2px;border-radius:0;border:none;border-top:1px solid #a67d4e40;text-align:left}
+#milk-run .mi-register .mi-row{margin-bottom:19px}
+#milk-run .mi-row button small{font-size:12px;color:#856045}
+#milk-run .mi-row button span{white-space:normal;text-align:right;font-size:13px;font-weight:500;flex:1}
+#milk-run .mi-row svg{color:#137669}
+#milk-run .mi-register .mi-famous{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+#walking #milk-run .mi-register .mi-famous button{display:block;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#milk-run .mi-register .mi-below{font-size:14px;margin-top:14px}
+#walking #milk-run button:is(:hover,:focus-visible){box-shadow:0 0 0 2px #ffca59;transform:translateY(-2px)}
+#walking #milk-run .mi-register button:is(:hover,:focus-visible){color:#a94e2d;background:#fff9f0;box-shadow:0 0 0 2px #986029aa}
+#walking #milk-run button:active{transform:translateY(1px)}
+#walking #milk-run .mi-register :is(button,input):focus-visible{outline:2px solid #13695c}
+@media(max-width:1160px){
+ #walking #milk-run .mi-actions button{font-size:13px;padding:11px 10px;gap:5px}
+ #walking #milk-run .mi-actions{gap:6px}
+ #milk-run .mi-speech{max-width:43vw}
+ #walking #milk-run .mi-actions svg{display:none}
+}
+@media(max-width:880px),(max-aspect-ratio:1/1){
+ #milk-run{--edge:16px}
+ #milk-run .mi-speech{max-width:100%;width:100%;align-self:start}
+ #milk-run .mi-story{display:grid;grid-template-columns:1fr;gap:13px}
+ #walking #milk-run .mi-actions{width:100%;max-width:none;justify-content:stretch;padding:0;gap:6px}
+ #walking #milk-run .mi-actions button{min-width:0;flex:1;white-space:normal;padding:11px 7px;font-size:14px;text-wrap:balance}
+ #walking #milk-run[data-stage=choose] .mi-actions button{flex:1;max-width:none}
+}
+@media(max-width:620px){
+ #milk-run{--edge:13px}
+ #milk-run .mi-top{gap:4px}
+ #milk-run .mi-top nav{gap:5px}
+ #milk-run .mi-board h2{font-size:20px}
+ #milk-run .mi-board small{font-size:10px;letter-spacing:.003em}
+ #walking #milk-run .mi-top button{padding:0;min-height:41px;min-width:41px}
+ #walking #milk-run .mi-top [data-yo=mi-leave] span,#walking #milk-run .mi-top [data-yo=mi-roster] span{display:none}
+ #walking #milk-run .mi-turn button{min-width:41px;min-height:41px}
+ #walking #milk-run .mi-actions button{font-size:13px;padding:9px 5px;min-height:50px;border-radius:14px}
+ #walking #milk-run[data-stage=choose] .mi-actions button{padding:8px 6px;gap:4px;flex-direction:column;font-size:12px}
+ #walking #milk-run .mi-actions i{width:19px;height:19px;font-size:12px}
+ #milk-run .mi-story{gap:11px}
+ #milk-run .mi-speech p{font-size:15px;line-height:1.43}
+ #milk-run .mi-speech h3{font-size:22px}
+ #milk-run .mi-register{padding:14px}
+ #milk-run .mi-register input{font-size:16px}
+ #walking #milk-run .mi-register form button{padding:8px 12px}
+ #milk-run .mi-register form label{font-size:12px}
+ #milk-run .mi-register .mi-row button span{font-size:12px}
+ #walking #milk-run .mi-register .mi-row button{gap:6px}
+ #milk-run .mi-shade{background:linear-gradient(#0c1d33b3,transparent 24%,transparent 56%,#07152bda 85%,#09172d)}
+}
+@media(max-height:540px) and (min-aspect-ratio:6/5){
+ #milk-run{--edge:10px}
+ #milk-run .mi-board h2{font-size:19px}
+ #milk-run .mi-board small{font-size:11px}
+ #milk-run .mi-turn{top:40%}
+ #milk-run .mi-speech{width:auto;max-width:50%;min-width:0}
+ #milk-run .mi-speech h3{font-size:18px}
+ #milk-run .mi-speech :is(span,b){font-size:12px}
+ #milk-run .mi-speech p{font-size:13px;line-height:1.22;margin-top:.16rem}
+ #milk-run .mi-story{display:flex;align-items:end;gap:8px}
+ #walking #milk-run .mi-actions{width:auto;max-width:53%;gap:5px;flex-wrap:nowrap}
+ #walking #milk-run button,#walking #milk-run .mi-top button{min-width:36px;min-height:36px;font-size:12px}
+ #walking #milk-run .mi-actions button{padding:9px 6px;min-height:37px;min-width:0;font-size:12px;white-space:normal;flex:1 1 auto;border-radius:11px}
+ #walking #milk-run[data-stage=choose] .mi-actions button{font-size:11px;padding:5px 6px;gap:4px;min-height:44px;max-width:17vw}
+ #walking #milk-run .mi-actions i{width:18px;height:18px;font-size:12px}
+ #milk-run .mi-stamps span{width:22px;height:22px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#walking #milk-run button{transition:none!important;transform:none!important}}
+
+
+#walking #milk-run .mi-stamps>button,#walking #milk-run .mi-stamps>button:is(:hover,:active,:focus-visible){position:absolute;padding:0;min-width:0;min-height:0;margin:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;border-radius:40%;transform:translate(-50%,-100%)!important}
+#walking #milk-run .mi-stamps>button:hover span{box-shadow:0 0 0 3px #fff3aa,0 0 22px 3px #ffbc46aa}

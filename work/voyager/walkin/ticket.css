@@ -1,0 +1,51 @@
+#walking #kz-panel button.rail{background:#f9efd7;color:#794827;border-left:4px double #d68549}
+#walking #kz-panel button.rail:hover{background:#f7dfb4;color:#703610}
+#kz-panel .kz-stub{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(130deg,#114553,#096458);padding:0;border-radius:12px;margin:0 0 16px;overflow:hidden;position:relative;isolation:isolate}
+#kz-panel .kz-stub:after{position:absolute;content:"";bottom:0;height:5px;left:0;right:0;background:repeating-linear-gradient(112deg,#d59859 0 16px,#fff6de 16px 30px,#2d9586 30px 45px,#fff6de 45px 58px)}
+#kz-panel .kz-stub:before{position:absolute;content:"";z-index:-1;width:56%;aspect-ratio:1;border-radius:50%;border:1px solid #cff9ff29;box-shadow:0 0 0 8px #dafffc11,0 0 0 14px #dcfff40c;top:42%;left:32%}
+#kz-panel .kz-stub>div:first-child{min-width:0;flex:1;display:grid;gap:3px;padding:17px 12px 20px 17px}
+#kz-panel .kz-stub span{font-size:11px;color:#ffda93;font-weight:700;letter-spacing:.11em}
+#kz-panel .kz-stub b{font:700 23px/1.57 "Yu Mincho","BIZ UDPMincho",serif;letter-spacing:.07em;color:#fffbef}
+#kz-panel .kz-stub small{font-size:12px;color:#e5f8eb;font-weight:680}
+#kz-panel .kz-stub .kz-window{width:109px;padding:9px 10px 13px;flex:none;background:#fff0d0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border-left:2px dashed #975e2888}
+#kz-panel .kz-window:before,#kz-panel .kz-window:after{content:"";position:absolute;z-index:1;border-radius:50%;width:17px;height:17px;background:var(--milk);left:-9px;top:-9px}
+#kz-panel .kz-window:after{top:auto;bottom:-8px}
+#kz-panel .kz-window small{font-size:11px;letter-spacing:.1em;font-weight:750;color:#794a2b}
+#walking #kz-panel canvas.kz-press{position:static;inset:auto;aspect-ratio:1;display:block;max-width:100%;min-width:0;width:77px;height:auto;pointer-events:none;flex:none;touch-action:auto}
+#walking #kz-panel .kz-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;margin:14px 0 9px}
+#walking #kz-panel button.impress{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;padding:12px 10px 14px;border:1px solid #b5dcce;background:#f1faf3}
+#walking #kz-panel button.impress:nth-child(2){background:#fff4e1;border-color:#f3c995;color:#7c3b1b}
+#walking #kz-panel button.impress:hover{border-color:#038274}
+#walking #kz-panel .impress small{line-height:1.47;color:#263d3f;margin-top:4px;font-size:13px}
+#walking #kz-panel .impress b{font-size:13px}
+#walking #kz-panel .kz-journey{padding:0;list-style:none;margin:10px 0 0;position:relative;isolation:isolate}
+#kz-panel .kz-journey:before{content:"";position:absolute;width:0;border-left:1.5px dashed #9bb6b4;left:40px;top:12%;bottom:12%;z-index:-1}
+#kz-panel .kz-journey li{padding:7px 10px;display:flex;align-items:center;gap:12px;border-radius:10px}
+#kz-panel .kz-journey li[aria-current]{background:#f4ecd7a8}
+#walking #kz-panel .kz-journey .kz-press{width:60px}
+#kz-panel .kz-journey li .kicker{margin:0}
+#kz-panel .kz-drawer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:#f7efdb;padding:10px;border-radius:14px;min-height:56px}
+#walking #kz-panel .kz-drawer button{padding:0;background:none;display:block;min-height:1px;border-radius:50%}
+#walking #kz-panel .kz-drawer button:hover{background:#fff8ed}
+#walking #kz-panel .kz-drawer canvas{width:100%}
+@keyframes kzSeal{0%{transform:scale(1.38) rotate(-14deg);opacity:.07}60%{transform:scale(.96) rotate(0);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){#walking #kz-panel .kz-press.punch{animation:kzSeal .42s ease-out}#walking #kz-panel .impress:hover canvas{transform:rotate(-6deg) scale(1.05);transition:transform .2s ease-out}}
+@media(max-width:465px){
+ #kz-panel .kz-stub>div:first-child{padding:12px 10px 15px 12px}
+ #kz-panel .kz-stub b{font-size:20px;letter-spacing:.025em}
+ #kz-panel .kz-stub span{font-size:10px;letter-spacing:.035em}
+ #kz-panel .kz-stub .kz-window{width:82px;padding:8px 8px 11px}
+ #walking #kz-panel .kz-picks button.impress{padding:10px 6px}
+ #walking #kz-panel .kz-picks canvas{width:66px}
+ #kz-panel .kz-journey li{gap:9px;padding:5px 4px}
+ #kz-panel .kz-journey:before{left:32px}
+}
+
+#kz-panel .kz-where{display:flex;align-items:center;gap:7px;margin:0 0 12px}
+#walking #kz-panel .kz-where button{border-radius:50%;font-size:25px;line-height:1;min-width:39px;height:39px;padding:0;display:flex;align-items:center;justify-content:center;color:#086051}
+#walking #kz-panel .kz-where select{min-width:0;flex:1;border:1px solid #9ebeb1;background:#f8f8ef;color:#163f49;padding:8px;border-radius:9px;font:650 16px/1.5 "Yu Gothic UI",sans-serif}
+#walking #kz-panel .kz-drawer.select button{border:1px solid transparent;border-radius:11px;text-align:center;padding-bottom:4px}
+#walking #kz-panel .kz-drawer.select button[aria-pressed=true]{border-color:#b75328;background:#fffdf4}
+#walking #kz-panel .kz-drawer.select small{font-size:11px;line-height:1.3;font-variant-numeric:tabular-nums}
+#walking #kz-panel .kz-picks div.impress{border:1px solid #dbd9c1;border-radius:15px;background:#fff9eb;text-align:center;padding:10px 8px}
+#walking #kz-panel .kz-picks div.impress .kz-press{margin:0 auto}

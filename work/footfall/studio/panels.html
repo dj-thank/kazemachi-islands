@@ -1,0 +1,51 @@
+<nav id="travel" class="hud">
+<button id="atlas">世界地図</button><button id="wide">全域</button><button id="nextport">次の島へ</button><button id="star" title="お気に入りに登録" aria-label="お気に入りに登録">☆</button>
+</nav>
+<div id="tags" class="hud"></div><div id="notice" role="status" class="hud" hidden></div>
+<aside id="chart" class="hud" hidden>
+<header><div><small id="stamps"></small><h2>風待ち群島　世界地図</h2></div><button id="closeChart" aria-label="地図を閉じる">×</button></header>
+<div id="mapArea"><canvas id="map" width="760" height="440" aria-label="500地区の航路図"></canvas><div id="mapLabel"></div></div>
+<div class="line"><input type="search" id="placeName" placeholder="地名・番号 001〜500" aria-label="地名・番号"><select id="theme" aria-label="地区の種類"><option value="-1">全テーマ</option></select></div>
+<div class="line mapmenu"><select id="sort" aria-label="地区の絞り込み"><option value="near">近い順</option><option value="no">番号順</option><option value="fav">お気に入り</option><option value="seen">訪れた街</option><option value="new">未訪問</option></select><button id="random">おまかせ</button><button id="home">始まりの街</button></div>
+<div id="results"></div>
+</aside>
+<aside id="social" class="hud" hidden aria-label="チャット">
+<header><div><small id="network"></small><h2 id="chatHeading">チャット</h2></div><button id="closeChat" aria-label="チャットを閉じる">×</button></header>
+<div id="radioCall"><span id="radioFrom"></span><button id="radioQuay" hidden>広場で会う</button><button id="radioBack">再開</button></div>
+<div class="joinMode"><button id="soloTrip" aria-pressed="false">ひとりで遊ぶ</button><span id="soloInfo">名前を押すと同じ場所へ移動します。</span></div>
+<details id="settings"><summary>名前・アバター・合奏の設定</summary>
+<form id="profile"><span id="face"></span><input id="nickname" maxlength="18" aria-label="名前" required><select id="avatar" aria-label="アバター"></select><button class="action">変更</button></form>
+<label><input type="checkbox" id="listen" checked> 同じ地区の参加者の演奏を聴く</label></details>
+<div id="languageBar">
+ <label for="readLang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3M5 8c1.4 3.1 3.1 5 6.3 6.7M12 5c-1.2 5.7-4.6 9-9.1 11M12 21l4.6-12L22 21m-8.5-3.5h6.7"/></svg>読みたい言語</label>
+ <select id="readLang" aria-label="読みたい言語"></select>
+ <button type="button" id="chatOptions" aria-controls="postOptions" aria-expanded="false" title="翻訳と受信の設定">翻訳・受信</button>
+</div>
+<div id="postOptions" hidden>
+ <div class="splitLang"><label for="writeLang">自分が書く言語</label><select id="writeLang"></select></div>
+ <h3>自由な文を端末で訳す</h3>
+ <p>定型会話は自動翻訳します。ほかの文は対応ブラウザで言語を選んで有効にしてください。初回は言語データを取得します。</p>
+ <div class="splitLang"><select id="machineFrom" aria-label="翻訳元の言語"></select><span id="machineTo"></span><button type="button" id="machineEnable">有効にする</button></div>
+ <p id="machineInfo" role="status" aria-live="polite"></p>
+ <h3>受け取る内容</h3>
+ <label class="filterRow"><input type="checkbox" id="phrasesOnly">定型文だけ受け取る</label>
+ <label class="filterRow"><input type="checkbox" id="quietPost">通知と吹き出しを休む</label>
+ <p>リンク、同じ文の繰り返し、短時間の連投を抑えます。相手ごとのミュートはこの接続中のみ有効です。</p>
+ <p id="filterCount" hidden></p>
+ <div id="silenced"></div>
+ <details id="testPane">
+  <summary>自分の画面で試す　送信なし</summary>
+  <p>上で翻訳元と読みたい言語を選びます。ここに書いた文はほかの参加者に届きません。</p>
+  <form id="rehearsal"><input id="testLine" maxlength="200" aria-label="自分だけの例文" autocomplete="off" spellcheck="false"><button type="submit">試す</button></form>
+  <div class="sampleBar"><button type="button" id="loadPhrase">例文を入れる</button><button type="button" id="testBurst">連投の例を見る</button></div>
+  <output id="testResult" aria-live="polite" hidden></output>
+ </details>
+ <button type="button" id="optionsDone">会話に戻る</button>
+</div>
+<div id="people"></div><div id="alone">ほかの参加者が入ると、ここから合流できます。</div>
+<div class="line" id="tabs"><button class="on" id="all">全域</button><button id="room">この地区</button><button id="meet">待ち合わせ</button></div>
+<div id="empty"></div><div id="log" role="log" aria-live="polite"></div>
+<div id="postStatus" role="status" aria-live="polite" hidden></div>
+<div id="react"></div><div id="sayList" hidden></div>
+<form class="line" id="compose"><input id="message" spellcheck="false" placeholder="メッセージを入力" aria-label="メッセージ" maxlength="200" autocomplete="off" required><button class="action">送信</button></form>
+</aside>

@@ -1,0 +1,117 @@
+<section id="skyPort" hidden aria-label="風の大環港">
+ <header class="sky-brand glass">
+  <svg viewBox="0 0 48 48" class="sky-emblem" aria-hidden="true" fill="none"><g id="sevenSails"></g><circle cx="24" cy="24" r="5" fill="#ffad17" stroke="#fff" stroke-width="1.6"/></svg>
+  <div><span>風待ち群島　<span id="sectorName">中央空域</span></span><strong>風の大環港</strong></div>
+ </header>
+ <nav id="worldActions" class="glass" aria-label="世界を巡る">
+  <button type="button" id="showSea" data-ink="globe" aria-keyshortcuts="8" title="空の街を見渡す（8）">空の全域</button>
+  <button type="button" id="footStart" title="一人称で歩く（V）" aria-keyshortcuts="V">FPS</button>
+  <button type="button" id="showPlaza" data-ink="talk" aria-keyshortcuts="C" title="プロフィールで交流広場に参加（C）">交流広場</button>
+ </nav>
+ <div id="speakerLayer" hidden></div>
+ <nav class="glass" id="quayBar" aria-label="広場の操作" hidden>
+  <button type="button" id="leaveQuay" data-ink="left">広場を出る</button>
+  <button type="button" id="showPost" data-ink="talk" aria-pressed="true">会話</button>
+ </nav>
+ <button class="glass" type="button" id="tryLanguage" data-ink="translate" hidden title="ほかの人には送られません">案内係と翻訳を試す</button>
+ <nav class="sky-utilities glass" aria-label="港の操作">
+  <div id="sunTimes" role="group" aria-label="港の時間帯">
+    <button data-light="0" data-ink="sun" title="昼の空（T で切替）" aria-label="昼の空" aria-pressed="true"><span>昼</span></button>
+    <button data-light="1" data-ink="dusk" title="夕焼け（T で切替）" aria-label="夕焼け" aria-pressed="false"><span>夕</span></button>
+    <button data-light="2" data-ink="moon" title="星空（T で切替）" aria-label="星空" aria-pressed="false"><span>夜</span></button>
+  </div>
+  <button id="portAudio" data-ink="quiet" title="港の音を鳴らす（M）" aria-pressed="false"></button>
+  <button id="portPause" title="空の動きを止める" data-ink="pause"></button>
+  <button id="portPhoto" title="風景を保存" data-ink="photo"></button>
+  <button id="portClean" title="表示を隠す（H）" data-ink="focus"></button>
+  <button id="portHelp" title="操作方法" aria-haspopup="dialog" data-ink="help"></button>
+ </nav>
+ <div id="airTools">
+  <button type="button" id="shopGate" aria-keyshortcuts="F" hidden><b></b><span></span><i data-ink="arrow"></i></button>
+  <nav class="glass" id="boardTools" aria-label="飛行艇の操作" hidden>
+   <button id="autoBoard" aria-pressed="false"></button>
+   <button id="bowBoard" data-ink="closer" title="押し続けて大環港に近づく（W）">近づく</button>
+   <button id="aftBoard" data-ink="away" title="押し続けて大環港から離れる（S）">離れる</button>
+   <button id="exitBoard" data-ink="wide" title="飛行艇を降りて全景に戻る（R）">全景へ</button>
+  </nav>
+  <span id="portHint">島を選ぶと街へ　·　ドラッグで回転　·　ホイールで接近</span>
+  <nav id="oceanTools" class="glass" aria-label="空の全域の操作" hidden>
+   <button id="oceanRide" data-ink="glide" aria-keyshortcuts="9" title="雲海から花市場へ、38秒の大航路（9）">大航路を飛ぶ</button>
+   <button id="firstTown" data-ink="up" title="花市場の上空へ">街に寄る</button>
+   <button id="oceanBack" data-ink="wide">港へ</button>
+  </nav>
+  <nav id="skyPreview" class="glass" aria-label="街の上空" hidden>
+   <button id="skyPrev" data-ink="left" title="前の街の上空へ"></button>
+   <button id="skyNumber" title="別の街を探す"><small></small><b></b></button>
+   <button id="skyNext" data-ink="arrow" title="次の街の上空へ"></button>
+   <button id="goDown">降りる</button>
+   <button id="skyWide" data-ink="globe" title="空の全域に戻る"></button>
+  </nav>
+  <nav class="sky-views glass" aria-label="港の見どころ">
+   <button data-stop="0" data-ink="wide" title="全景に戻る（R）">全景</button>
+   <button data-stop="2" data-ink="gallery" title="五重の回廊（2）">回廊</button>
+   <button data-stop="8" data-ink="person" title="住人の目線で歩く（3）">住人目線</button>
+   <button data-stop="10" data-ink="up" title="巨大な風車を見上げる（4）">見上げ</button>
+   <button id="portTunnel" data-ink="gate" title="風門をくぐる（5）">くぐる</button>
+   <button id="portRide" data-ink="glide" title="昼に出発すると星空まで、44秒の遊覧（6）">遊覧</button>
+   <button id="portOther" data-ink="more" title="機関の下や上空など、ほかの視点" aria-haspopup="dialog"></button>
+  </nav>
+ </div>
+ <div class="sky-dest">
+  <button id="recentCity" hidden></button>
+  <button id="portGlide" data-ink="wings" aria-keyshortcuts="7" title="自分のアバターで飛ぶ（7）">空を飛ぶ</button>
+  <button id="chooseTown" aria-haspopup="dialog" aria-keyshortcuts="P" title="街を選ぶ（P）"><span><span id="portRange">001 — 500</span><b>街を選ぶ</b></span><span data-ink="arrow"></span></button>
+ </div>
+ <div id="lightMessage" role="status" hidden></div>
+ <div id="portTip" hidden></div>
+ <div id="pilotPanel" class="glass" hidden>
+  <span id="pilotName"></span><div class="tripTrack"><span id="pilotFill"></span></div>
+  <div id="seekBox" hidden><input id="rideSeek" type="range" min="0" max="44" value="0" step=".1" aria-label="遊覧の再生位置"><span id="rideTime">0 / 44 秒</span></div>
+  <button id="holdPilot"></button><button id="stopPilot"></button>
+ </div>
+ <div id="deckTools" class="glass" hidden>
+  <button id="stepBack" data-ink="left" title="少し下がる"></button>
+  <button id="walkAhead">通りを歩く</button>
+  <button id="stepNext" data-ink="arrow" title="少し進む"></button>
+  <button id="exitStreet">自由飛行</button>
+ </div>
+ <button class="glass" id="restorePort" hidden title="表示を戻す（H）" data-ink="focus"></button>
+ <dialog id="pierDialog" aria-labelledby="pierTitle">
+  <div class="pier-heading"><div><span class="sky-kicker">風待ち群島　／　大環港</span><h2 id="pierTitle"></h2></div><button id="closePier" data-ink="x" title="閉じる"></button></div>
+  <div id="pierList" hidden>
+   <div class="pier-filter"><span data-ink="search"></span><input id="portSearch" type="search" placeholder="地区番号・地名・目印で探す" autocomplete="off" aria-label="地区の検索"><button id="approachMode" aria-pressed="false" title="選んだ街を上空から見る">上空から見る</button></div>
+   <div class="pier-tabs">
+    <button data-area="fifty">50の街</button><button data-area="world">500地区</button>
+    <button data-area="fav">お気に入り</button><button data-area="seen">訪問済み</button>
+   </div>
+   <div class="pier-count"><span id="portHits" role="status"></span><button id="nextStamp" aria-pressed="false" title="印を集めていない街に絞る"></button><span id="sealSummary"></span></div>
+   <div id="harborResults"></div>
+   <button id="skyAtlas" data-ink="globe">500地区を航路図で見る</button>
+  </div>
+  <div id="pierPlaces" hidden></div>
+  <div id="pierGuide" hidden>
+   <div class="postmark" aria-hidden="true" data-ink="wide"></div>
+   <h3>500の街が浮かぶ、ひとつの空</h3>
+   <p>風車の下には五重の回廊があり、さらに下の風門を反対側まで飛んでいけます。街へ降りたら、左上の地名か <kbd>G</kbd> でここへ戻れます。</p>
+   <dl>
+    <dt>遠くまで眺める</dt><dd>「空の全域」か <kbd>8</kbd> で外環線まで見渡せます。「大航路を飛ぶ」か <kbd>9</kbd> で雲海から花市場まで38秒の旅へ。「ここで降りる」で途中の景色も見られます。</dd>
+    <dt>街の上空へ</dt><dd>「空の全域」で島を押すと、街を目指して降下します。「すぐ着く」で先に進めます。「街を選ぶ」の「上空から見る」をオンにすると番号や地名からも探せます。街の上では左右の矢印で次の街へ。「降りる」でその街に入れます。</dd>
+    <dt>交流広場</dt><dd>「交流広場」か <kbd>C</kbd> で会話に参加します。名前とアバター、居場所が同じ広場や街の参加者に伝わります。ひとりの時は案内係との翻訳を試せます。ほかの人には送られません。</dd>
+    <dt>会話を楽しむ</dt><dd>「広場」「この地区」はその場の人へ、「全域」は別の街にも届きます。「待ち合わせ」で招待し、受け取った人は文中のボタンから合流できます。定型文は8言語に対応。自由な文は対応ブラウザで「翻訳・受信」から有効にします。相手ごとのミュートや定型文だけの受信も選べます。</dd>
+    <dt>空を飛ぶ</dt><dd>「空を飛ぶ」か <kbd>7</kbd> で自分の飛行艇に乗ります。ドラッグした方向に旋回・昇降し、「近づく」「離れる」の長押しやホイールで港との距離を変えられます。「自動旋回」で一周の旅へ。島を押すと街に降ります。</dd>
+    <dt>飛行艇の操作</dt><dd>左右は <kbd>A</kbd> <kbd>D</kbd>、上下は <kbd>E</kbd> <kbd>Q</kbd>、前後は <kbd>W</kbd> <kbd>S</kbd>。矢印キーでも旋回・昇降できます。<kbd>Shift</kbd> で加速、<kbd>R</kbd> で全景へ。乗り手は街のチャットにあるプロフィールで変更できます。</dd>
+    <dt>遊覧する</dt><dd>「遊覧」か <kbd>6</kbd> で列車と並んで飛び、帆の上から機関の下まで44秒で巡ります。昼に出発すると、夕焼けを経て星空へ。途中で空の色を選ぶと、その時間帯で飛びます。つまみで好きな所へ飛び、「ここで降りる」でその位置から自由に飛べます。</dd>
+    <dt>帰港の灯</dt><dd>街で遊んで旅券に印を集めると、大風車にその街の灯がともります。島の上の金色のひし形は達成の印です。「街を選ぶ」で、まだ印のない街を絞り込めます。</dd>
+    <dt>空と音</dt><dd>右上の太陽、夕日、月で港の時間を変更できます。<kbd>T</kbd> で順に切替。港の音は初めはオフです。スピーカーか <kbd>M</kbd> で、飛ぶ速さや場所に合わせた風と旋律が聞こえます。</dd>
+    <dt>街に降りる</dt><dd>島を押すか「街を選ぶ」から。街では空に見える小さな大環港を押しても戻れます。<kbd>P</kbd> でも開けます。001〜050には遊びと旅券の印があります。051〜500は空から訪ねる地区です。</dd>
+    <dt>視点を変える</dt><dd>ドラッグで周回、ホイールやピンチで接近。右ドラッグか二本指で横移動。<kbd>R</kbd> で全景を表示します。</dd>
+    <dt>自由に飛ぶ</dt><dd><kbd>W A S D</kbd> で前後左右、<kbd>E</kbd> で上へ、<kbd>Q</kbd> で下へ。<kbd>Shift</kbd> を押しながら加速。矢印キーで見回せます。</dd>
+    <dt>一人称で散策する</dt><dd>FPSか <kbd>V</kbd> で人の目の高さへ。画面をクリックして見回し、<kbd>WASD</kbd> で歩きます。<kbd>P</kbd> で行き先を選び、<kbd>V</kbd> で通常の視点に戻れます。</dd>
+    <dt>回廊を歩く</dt><dd>「住人目線」で通りへ。ドラッグで見回し、前後の矢印や <kbd>W</kbd> <kbd>S</kbd> で散策。店の看板、画面下の行き先、または <kbd>F</kbd> で街へ。<kbd>G</kbd> で歩いていた所に戻ります。「自由飛行」で手すりを越えて飛べます。</dd>
+    <dt>風門をくぐる</dt><dd>「くぐる」で反対側へ。途中で「ここで降りる」か <kbd>Esc</kbd> を押すと、その場から飛べます。</dd>
+    <dt>撮影と表示</dt><dd><kbd>H</kbd> で表示を切り替え、カメラで風景だけを保存。<kbd>Space</kbd> で動きを止めます。街に降りると、音と空は街ごとの設定に戻ります。</dd>
+   </dl>
+   <p class="sky-note">「交流広場」または C で参加し、街や広場にいる人と話せます。「翻訳・受信」で自由な文章の翻訳や、定型文だけの受信を選べます。広場を出ると通信が切れます。港の通行人と案内係は NPC です。港に戻ると乗車と合奏を終え、旅券と途中の手順は残ります。</p>
+  </div>
+ </dialog>
+</section>

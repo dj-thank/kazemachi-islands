@@ -1,0 +1,183 @@
+/* The walk uses a single horizon. Restore the complete city controls
+   when crossing the arch back to the station. */
+#walking #yo-panel button{white-space:normal}
+#walking #yo-panel button :is(span,b,small){overflow-wrap:anywhere}
+#walking #yo-panel .yo-emblem svg.yicon{width:27px;height:27px}
+#walking #yo-panel .yo-medal svg.yicon{width:24px;height:24px}
+#walking #yo-panel .yo-feature svg.yicon{width:24px;height:24px}
+#walking #yo-panel button:is(.yo-slot,.yo-pigment) i{min-height:17px}
+#walking #yo-panel #yo-hide:hover{color:#ffdc8b}
+#walking #yo-panel button:hover,#walking #yo-hud button:hover,#walking #yo-entry button:hover,#walking #yo-player button:hover,#walking #yo-end button:hover{color:white}
+#walking #yo-panel button.yo-gold:hover,#walking #yo-entry button.yo-gold:hover,#walking #yo-hud #yo-x:hover{color:#152542}
+#walking #yo-page button:is(.yo-warm,.yo-mini[aria-pressed=true]):hover{color:#152637}
+#walking #yo-page button.yo-key:hover{color:#122b47}
+#walking #yo-address{position:absolute;display:flex;align-items:center;gap:.78em;top:max(env(safe-area-inset-top),var(--yo-pad));left:var(--yo-pad);color:#fff4da;line-height:1.23;text-shadow:0 1px 6px #000;font:.85rem/1.28 var(--yo-text);font-weight:650;letter-spacing:.036em;max-width:51vw;white-space:nowrap;z-index:4;pointer-events:none}
+#walking #yo-address time{font:500 .886rem/1.3 system-ui,sans-serif;color:#ffe2a2;font-variant-numeric:tabular-nums}
+#walking #yo-address i{width:3px;height:3px;border-radius:50%;flex:none;background:#f7cd75}
+#walking #yo-address span{overflow:hidden;text-overflow:ellipsis}
+#walking[data-yo-pier]:not([data-yo-stage]) #yo-path{top:calc(max(env(safe-area-inset-top),var(--yo-pad)) + 25px);left:var(--yo-pad);max-width:min(46vw,570px)}
+#walking[data-yo-pier]:not([data-yo-stage]) #yo-path:before{inset:-150px -80px -65px -60px;background:radial-gradient(ellipse at 24% 38%,#071429dc 0,#07152fc9 26%,#06112900 67%)}
+#walking[data-yo-pier]:not([data-yo-walk]) #yo-idx{font-size:.788rem}
+#walking[data-yo-pier]:not([data-yo-walk]) #yo-act{font-size:clamp(18px,1.36vw,26px)}
+#walking[data-yo-pier]:not([data-yo-walk]):not([data-yo-ending]) #yo-hud{top:max(env(safe-area-inset-top),var(--yo-pad));bottom:auto;right:var(--yo-pad)}
+#walking[data-yo-pier] :is(#footActions,#footPlace,#footBack,#kz-compass,#footHelp,#kz-ear,#footLook,#footMapBox){visibility:hidden!important;pointer-events:none!important}
+#walking[data-yo-pier]:not([data-yo-walk]) #footAct{min-height:45px;border-color:#ffdc866e;backdrop-filter:blur(9px);background:#071d35df;font:620 .99rem/1.15 var(--yo-text)}
+#walking[data-yo-pier] #footDot{width:5px;height:5px;background:#fff4d7;border:0;box-shadow:0 0 0 1px #1a233b86,0 0 7px 1px #ffdd9f4d}
+#walking[data-yo-pier] #skyQuick :is(#localLife,#boardTrain){display:none}
+#walking[data-yo-pier]:not([data-input=touch]) #skyQuick{bottom:var(--yo-safe);right:var(--yo-pad)}
+#walking[data-yo-pier] #skyQuick #takeoff{border-color:#ffde9566;min-height:43px;backdrop-filter:blur(8px);color:#ffe6ab;background:#0b203cdb;border-radius:27px;font:650 .91rem/1.23 var(--yo-text);padding-inline:18px;gap:9px}
+#walking[data-yo-pier] #skyQuick #takeoff :is(svg,span,kbd){color:inherit}
+#walking #yo-breeze{position:absolute;display:flex;gap:5px;right:var(--yo-pad);top:calc(var(--yo-pad) + 74px);pointer-events:auto}
+#walking #yo-breeze button{height:41px;width:41px;padding:0;border-radius:50%;border:1px solid #fff1cf63;background:#0b203cdb;backdrop-filter:blur(6px)}
+#walking #yo-breeze #yo-airshell{background:#ffda8f;color:#152236}
+#walking[data-clean] :is(#yo-breeze,#yo-address),#walking[data-yo-stage] :is(#yo-breeze,#yo-address),#walking[data-yo-ending] :is(#yo-address,#skyQuick){visibility:hidden!important}
+#walking #yo-hud #yo-mail{max-width:104px}
+#walking[data-yo-walk] #footAct:hover,#walking[data-yo-pier] #footAct:hover{color:#ffe9bb;background:#0b5261;border-color:#ffeeac}
+#walking #yo-panel :is(input[type=text],input[type=search]){user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#walking[data-yo-pier] #yo-hud #yo-x:hover{background:#ffe8a4}
+#walking:not([data-yo-stage]) #yo-hud button:not(:disabled):not(#yo-x):hover{background:#1e5268}
+/* Leave flight, rail and ground menus available in their original positions. */
+#walking #footMain .fpGlass,#walking #footMain #footActions,#walking #kz-compass{background:#0a233ce0;color:#fff4d9;border:1px solid #d5decd5c;backdrop-filter:blur(9px);box-shadow:0 4px 18px #06122a22}
+#walking #footMain #footActions button,#walking #kz-compass button,#walking #footPlace b,#walking #kz-watch span,#walking #kz-watch b,#walking #skyQuick .fpGlass,#walking #footRate{color:#fff4d9}
+#walking #footMain #footActions button:hover,#walking #footMain #skyQuick .fpGlass:hover,#walking #kz-compass button:hover{background:#2d586b;color:#fffdeb}
+#walking #footActions button:not(:hover),#walking #kz-compass button:not(:hover){background:transparent}
+#walking #kz-compass #kz-visit{color:#ffdb88}
+#walking #footMain .fpGlass kbd,#walking #footMain #skyQuick kbd{background:#02152b61;color:#ffe09b;border-color:#ffe6b149}
+#walking #footMain #footPlace small,#walking #footMain #footPlace #footRegion,#walking #footRate #footHz{color:#91e0d8}
+#walking #footMain #footHelp,#walking #footActions,#walking #kz-compass{border-radius:24px}
+#walking #footMain #footLock{background:#175062;color:#fff6dd;border-radius:23px}
+#walking #footMain #footLock:hover{background:#237168}
+#walking #footMain #skyQuick #takeoff{background:#17576a;color:#fff2d7}
+#walking #footMain #skyQuick button{border-radius:24px}
+#walking #footMain #skyQuick button svg,#walking #footMain #footActions button svg,#walking #kz-compass button svg{color:inherit}
+#walking #footMain #footHelp:not(:hover){opacity:.86}
+#walking #footMapBox{box-shadow:0 0 0 4px #fff4ce48,0 3px 12px #031c3433}
+@media(min-width:981px){
+ #walking[data-yo-walk] #yo-hud,#walking[data-yo-ending] #yo-hud{top:var(--yo-pad);bottom:auto}
+}
+@media(max-width:980px){
+ #walking[data-yo-pier]:is([data-yo-walk],[data-yo-ending]) #yo-hud{top:var(--yo-pad);bottom:auto}
+ #walking[data-yo-pier] #yo-act{line-height:1.24}
+ #walking[data-yo-pier] #yo-path i{margin-top:8px}
+ #walking #yo-address{font-size:.78rem}
+ #walking #yo-address time{font-size:.78rem}
+}
+@media(max-width:760px){
+ #walking[data-yo-pier] #yo-hud{max-width:min(208px,50vw);justify-content:flex-end}
+ #walking[data-yo-pier] #yo-hud :is(#yo-stride,#yo-book,#yo-photo,#yo-x,#yo-mail){min-height:42px;min-width:42px;width:42px}
+ #walking[data-yo-pier] #yo-act{display:block;font-size:1.01rem;max-width:95%;line-height:1.25;margin-top:3px}
+ #walking[data-yo-pier] #yo-idx{font-size:.71rem}
+ #walking[data-yo-pier] #yo-line{font-size:.78rem;line-height:1.52;margin-top:4px}
+ #walking[data-yo-pier] #yo-address{gap:5px;max-width:42.7vw;letter-spacing:0}
+ #walking[data-yo-pier] #yo-address i,#walking[data-yo-pier] #yo-address time{display:none}
+ #walking #yo-breeze{right:9px;top:calc(var(--yo-pad) + 98px);flex-direction:column}
+ #walking[data-yo-pier] #yo-hud,#walking[data-yo-pier]:not([data-yo-walk]):not([data-yo-ending]) #yo-hud{right:9px}
+ #walking[data-yo-pier][data-input=touch]:not([data-yo-walk]) #footBottom{left:50%;bottom:150px}
+ #walking[data-yo-pier][data-input=touch]:not([data-yo-walk]) #footBottom #footAct{min-height:42px;font-size:.912rem;white-space:normal;text-align:center}
+ #walking[data-yo-pier][data-input=touch] #skyQuick{right:var(--yo-pad);bottom:96px}
+ #walking[data-yo-pier] #footSwipe{display:none}
+ #walking[data-yo-pier] #skyQuick button#takeoff{min-height:40px;width:42px;padding:0}
+ #walking[data-yo-pier] #skyQuick #takeoff span{display:none}
+ #walking #yo-floatkeys{gap:5px}
+ #walking #yo-floatkeys button{padding:9px 12px}
+ #walking #yo-floatkeys button svg{width:17px;height:17px}
+}
+@media(max-width:380px){
+ #walking[data-yo-pier] #yo-hud :is(#yo-stride,#yo-book,#yo-photo,#yo-x,#yo-mail){min-height:39px;min-width:39px;width:39px}
+ #walking[data-yo-pier] #yo-hud{gap:4px}
+ #walking #yo-floatkeys button{padding:8px 10px}
+}
+@media(max-height:506px)and (orientation:landscape){
+ #walking[data-yo-pier] #yo-path>div{display:flex;align-items:center;gap:6px}
+ #walking[data-yo-pier] #yo-path i{margin-top:6px}
+ #walking[data-yo-pier] #yo-path #yo-act{margin:0}
+ #walking[data-yo-pier][data-input=touch]:not([data-yo-walk]) #footBottom{bottom:14px}
+ #walking[data-yo-pier] #footBottom #footAct{max-width:45vw}
+ #walking[data-yo-pier] #yo-address{max-width:39vw}
+ #walking #yo-breeze{top:calc(var(--yo-pad) + 47px);right:var(--yo-pad)}
+}
+
+
+#walking #yo-page .yo-regatta{width:100%;display:flex;flex-wrap:wrap;background:linear-gradient(115deg,#183f56,#2d3555 56%,#6b3453);justify-content:flex-start;gap:10px;border-radius:13px;padding:10px 17px;border-color:#f2d88a48;margin:4px 0 12px}
+#walking #yo-page .yo-regatta svg{color:#ffe3a4}
+#walking #yo-page .yo-regatta span{margin-left:auto;color:#ffeab1;font-size:.9rem}
+#walking #yo-page .yo-regatta b{font-size:.965rem}
+#walking #yo-page .yo-regatta:hover{border-color:#fff6af;box-shadow:inset 0 0 0 2px #edbf5733}
+#walking #yo-page #yo-boats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#walking #yo-page .yo-mark{border-radius:10px;outline-offset:2px;padding:9px 7px;background:#91dbdf06;border:1px solid #ceeeff26;text-align:left}
+#walking #yo-page .yo-mark svg{color:var(--crest)}
+#walking #yo-page .yo-mark[data-found=true]{background:color-mix(in srgb,var(--crest) 29%,transparent);border-color:var(--crest)}
+#walking #yo-page .yo-mark[data-found=true] small{color:white}
+#yo-carol{position:fixed;top:max(env(safe-area-inset-top),var(--yo-pad));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;flex-wrap:wrap;background:#081931b8;border:1px solid #ffd98375;color:#fff0cb;backdrop-filter:blur(18px);padding:9px 17px;border-radius:22px;max-width:calc(100vw - 18px);width:max-content;justify-content:center}
+#yo-carol>span{display:flex;gap:6px}
+#yo-carol i{display:inline-flex;align-items:center;justify-content:center;height:31px;padding-inline:10px;border-radius:20px;border:1px solid #ffe4a973;font:600 .926rem/1 var(--yo-text);background:#0b2137ce;color:#fdf0d8}
+#yo-carol i[data-lit=true]{background:#ffe398;color:#1d2b40;box-shadow:0 0 12px #f9b16543}
+#yo-carol b{font:600 .94rem/1.44 var(--yo-text);text-align:center;white-space:normal}
+#walking #yo-player #yo-signal{background:linear-gradient(118deg,#ffd376,#ffecab);color:#2c2038;width:auto}
+#walking #yo-player #yo-signal kbd{color:#17243a;border-color:#75451a4d}
+@media(max-width:1120px){#walking #yo-player:has(#yo-carol){align-items:flex-start;flex-direction:column;gap:11px}}
+@media(max-width:780px){
+ #walking #yo-page #yo-boats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #walking #yo-player #yo-floatkeys{max-width:100%;gap:6px;display:flex;flex-wrap:wrap}
+ #walking #yo-player #yo-floatkeys button{padding:8px 11px;min-height:41px}
+ #walking #yo-player #yo-floatkeys button:not(#yo-signal):not(#yo-flute):not([data-yo=close]) span{display:none}
+ #walking #yo-player #yo-floatkeys button:not(#yo-signal):not(#yo-flute):not([data-yo=close]){width:41px;padding:0}
+ #walking #yo-player:has(#yo-carol) #yo-floatkeys button[data-yo=close]{min-width:41px}
+ #yo-carol{padding:7px 12px;gap:5px;top:11px}
+ #yo-carol b{font-size:.828rem}
+ #walking #yo-page .yo-regatta{padding-inline:12px;gap:7px}
+ #walking #yo-page .yo-regatta span{font-size:.823rem}
+ #walking #yo-page .yo-regatta b{font-size:.89rem}
+}
+@media(max-width:480px){
+ #walking #yo-player:has(#yo-carol) #yo-floatkeys button:not(#yo-signal) span{display:none}
+ #walking #yo-player:has(#yo-carol) #yo-floatkeys button:not(#yo-signal){width:41px;padding:0}
+ #walking #yo-player:has(#yo-carol){padding-inline:9px}
+}
+
+#walking #yo-breeze #yo-railcam{background:#134352e6;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#fff3da;border-color:#ffe8aeab;border-radius:48px;padding:0 12px;width:auto;font-weight:640}
+#walking #yo-breeze #yo-railcam:hover{background:#29626a}
+#walking #yo-breeze #yo-railcam kbd{font:700 .72rem system-ui;color:#ffdf9a}
+@media(max-width:720px),(pointer:coarse){#walking #yo-breeze #yo-railcam kbd{display:none}#walking #yo-breeze #yo-railcam{width:41px;height:61px;padding:2px 0;gap:3px;flex-direction:column;font-size:.7rem;border-radius:21px}}
+#walking #footMain .rideMeta #rideText{color:#e6eff3;opacity:.96}
+#walking #footMain .rideMeta #rideKind{color:#93eee2;letter-spacing:.04em}
+#walking #footMain .rideTrack{background:#9dbccc4d}
+#walking #footMain .rideTrack i{background:linear-gradient(90deg,#6cdad8,#ffd575)}
+#walking #footMain #footActions #footLight{color:#ffda86!important}
+#walking #footMain #footActions #footLight svg{color:#ffda86;stroke:currentColor}
+#walking #footMain #kz-visit,#walking #kz-root #kz-compass #kz-visit{color:#153341;background:#ffe8b1;border-color:#ffdb8c}
+#walking #kz-root #kz-compass #kz-visit:hover{background:#ffefca}
+#walking[data-travel] #yo-note{bottom:auto;top:var(--yo-pad)}
+#walking[data-travel] #footMain #rideKeys .fpGlass{background:#102642e6}
+#walking #footMain #pilotStatus *:is(small,strong,span),#walking #footMain #flightReadout span{color:#91e0d8}
+#walking #footMain #pilotStatus b,#walking #footMain #flightReadout strong{color:#fff0ce}
+#walking #footMain #skyQuick #takeoff span{color:#fff0cf}
+#walking[data-travel] #speaking{background:#0a2442d9;color:#f6fff2}
+@media(min-width:800px) and (min-height:515px){#walking[data-travel] #speaking{bottom:115px}}
+@media(max-width:750px){#walking[data-travel] #yo-note{top:76px}#walking #yo-breeze #yo-railcam{font-size:.67rem}}
+
+#walking #yo-player #yo-floatkeys #yo-flute{color:#272039;background:linear-gradient(117deg,#ffcb75,#ffe8a6);border-color:#ffe9b5;font-weight:690}
+#walking #yo-player #yo-flute kbd{color:#272039;border-color:#6a35284a}
+@media(max-width:1120px){
+ #walking #yo-player:has(#yo-flute){align-items:flex-start;flex-direction:column;gap:10px}
+ #walking #yo-player:has(#yo-flute) #yo-floatkeys{max-width:100%;flex-wrap:wrap}
+}
+@media(max-width:520px){
+ #walking #yo-player:has(#yo-flute){padding-inline:8px}
+ #walking #yo-player:has(#yo-flute) #yo-floatkeys button[data-yo=close]{padding:0;width:41px}
+ #walking #yo-player:has(#yo-flute) #yo-floatkeys button[data-yo=close] span{display:none}
+ #walking #yo-player #yo-floatkeys #yo-flute{padding:7px 10px;gap:5px;font-size:.82rem}
+}
+@media(max-width:352px){
+ #walking #yo-player:has(#yo-flute) #yo-floatkeys{gap:4px}
+ #walking #yo-player #yo-floatkeys #yo-flute{padding:5px 8px;font-size:.75rem}
+ #yo-flute svg{display:none}
+}
+/* The paired film and lens controls work independently. On phones, grow
+   sideways so the camera and the firework keep their original hit boxes. */
+#walking #yo-breeze #yo-reelrail{color:#ffedba;display:inline-flex;align-items:center;justify-content:center}
+#walking #yo-breeze #yo-reelrail[aria-pressed=true]{color:#133742;border-color:#fff2bb;background:linear-gradient(142deg,#fff5cc,#ffd477)}
+#walking #yo-breeze :is(#yo-reelrail,#yo-railcam):focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:720px) and (min-height:501px){
+ #walking #yo-breeze #yo-reelrail{position:absolute;right:calc(100% + 5px);top:0}
+}

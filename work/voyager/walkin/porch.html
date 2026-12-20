@@ -1,0 +1,18 @@
+<section id="kz-root" hidden aria-label="街の暮らし">
+ <div id="kz-compass" hidden>
+  <button id="kz-watch" data-k="clock" title="日と時刻を合わせる"><span aria-hidden="true" class="kz-dial"></span><span id="kz-day">仕事の日</span><b id="kz-hhmm">05:05</b></button>
+  <button id="kz-visit" data-k="here"><i></i><span id="kz-name"></span></button>
+ </div>
+ <button hidden id="kz-ear" title="二人の立ち話を読む"><b></b><span></span></button>
+ <button hidden id="kz-track" data-k="follow"></button>
+ <div hidden id="kz-note" role="status" aria-live="polite"></div>
+ <dialog id="kz-panel" aria-labelledby="kz-head">
+  <section class="cover">
+   <header><button class="turn" data-k="back" aria-label="一つ戻る">‹</button><div><p id="kz-pre"></p><h2 id="kz-head"></h2></div><button data-k="close" class="turn" aria-label="通りに戻る" title="通りに戻る（Esc）">×</button></header>
+   <nav aria-label="街の手引き"><button data-k="town">今の街</button><button data-k="search">人を探す</button><button data-k="clock">時計</button><button data-k="diary">旅の記録</button></nav>
+   <div id="kz-paper" tabindex="-1"></div>
+   <div id="kz-alert" role="status" hidden></div>
+   <input id="kz-load" type="file" accept=".json,application/json" hidden>
+  </section>
+ </dialog>
+</section>

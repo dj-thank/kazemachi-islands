@@ -1,0 +1,84 @@
+<section id="walking" hidden aria-label="一人称で歩く・飛ぶ">
+ <div id="footMain" aria-label="散策の操作">
+  <div id="footPlace" class="fpGlass">
+   <svg id="footMark" viewBox="0 0 42 42" aria-hidden="true">
+    <circle cx="21" cy="21" r="19.5" fill="#008681"/>
+    <circle cx="21" cy="21" r="15.1" fill="none" stroke="#8addce" stroke-dasharray="1.5 3.24" stroke-width="2"/>
+    <path d="M12 29l6.5-12.5L31 11l-7 13z" fill="#ffc144"/><path d="m12 29 6.5-12.5L24 24z" fill="#fff"/><circle cx="21" cy="20.6" r="2" fill="#0a5866"/>
+   </svg>
+   <div><small id="footRegion">大環港　·　一人称</small><b id="footName">市場通り</b></div>
+  </div>
+  <div id="footActions" class="fpGlass">
+   <span id="footRate" title="直近の描画フレーム数"><b id="footHz">—</b> FPS</span>
+   <button id="footLight" aria-label="時間帯を切り替える" title="時間帯を切り替える（T）" data-sym="sun"></button>
+   <button id="footOpen" aria-label="行き先と操作" aria-haspopup="dialog" aria-keyshortcuts="P" title="行き先と操作（P）" data-sym="map"><span>行き先</span></button>
+   <button id="footOut" aria-label="一人称を終了" aria-keyshortcuts="V" title="通常の視点へ（V）" data-sym="exit"><span>戻る</span></button>
+  </div>
+  <div id="footDot" aria-hidden="true"></div>
+  <div id="footMapBox" role="button" tabindex="0" aria-label="航路図を開く" aria-keyshortcuts="B" title="航路図を開く（B）"><canvas id="footMap" width="300" height="300" aria-label="自分の向きと近くの道"></canvas></div>
+  <div id="footBottom">
+   <button id="footAct" hidden><kbd>E</kbd><span id="footDest"></span><span id="footNum"></span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <div id="footHelp" class="fpGlass">
+    <button id="footLock" data-sym="mouse"><span id="footLook">クリックで見回す</span></button>
+    <span><kbd>WASD</kbd> 移動</span><span><kbd>Shift</kbd> 走る</span><span><kbd>Space</kbd> ジャンプ</span>
+    <span><kbd>P</kbd> メニュー</span>
+   </div>
+  </div>
+  <div id="footTouch">
+   <div id="footPad" aria-label="移動スティック"><div id="footKnob"></div></div>
+   <button id="footJump" class="fpGlass" aria-label="ジャンプ" data-sym="jump"></button>
+   <div id="footSwipe">右側をなぞって見回す</div>
+  </div>
+  <button id="footBack" class="fpGlass" title="歩いていた港へ（G）" aria-keyshortcuts="G" data-sym="left">大環港へ</button>
+  <div id="footMessage" role="status" hidden></div>
+ </div>
+ <dialog id="footMenu" aria-labelledby="footTitle">
+  <header><div><small>風待ち群島　／　一人称</small><h2 id="footTitle">どこまで飛ぼう？</h2></div><button id="footClose" aria-label="閉じる" data-sym="x"></button></header>
+  <div id="footTabs" role="group" aria-label="メニュー">
+   <button id="footTrips" aria-pressed="true">行き先</button>
+   <button id="footChart" aria-pressed="false">航路図</button>
+   <button id="footPrefs" aria-pressed="false">操作と設定</button>
+  </div>
+  <div id="footTripsBody">
+   <label id="tripStyle"><span>選んだ街まで空を飛びます</span><span><input id="directHop" type="checkbox">すぐ移動</span></label>
+   <div id="footSpots" aria-label="大環港の散策コース"></div>
+   <label id="footSearchBar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg><input id="footSearch" type="search" inputmode="search" placeholder="番号・地名・遊びで探す" aria-label="番号・地名・遊びで探す" autocomplete="off"><span id="footCount">500地区</span></label>
+   <div id="footPlaces" aria-label="歩ける街"></div>
+  </div>
+  <div id="footChartBody" hidden>
+   <div class="skyChartLegend"><span id="skyChartFrom"></span><span id="skyChartCount"></span></div>
+   <div class="skyChartGlass"><canvas id="airMap" tabindex="0" width="480" height="350" aria-label="空の航路図"></canvas>
+   <div class="magnify">
+    <button id="chartCloser" aria-label="拡大">＋</button><button id="chartWider" aria-label="縮小">−</button>
+   </div></div>
+   <div class="chartGuide"><span>点を選択　·　ドラッグで移動</span><div><button id="chartMe">現在地</button><button id="chartWorld">全体</button></div></div>
+   <div class="skyChartTrip"><div><b id="skyChartDest"></b><span id="skyChartGame"></span><small id="skyChartDist"></small></div><div class="chartButtons"><button id="skyChartPin">自分で飛ぶ</button><button id="skyChartGo">自動飛行</button></div></div>
+  </div>
+  <div id="footPrefsBody" hidden>
+   <div id="footCommands">
+    <p>画面をクリックすると、マウスだけで見回せます。固定できないときは画面をドラッグしてください。タッチでは左のスティックで移動し、右側をなぞって見回します。飛行中は向いた方へ進みます。B の航路図で街を選び「自分で飛ぶ」を押すと、矢印が着地点を案内します。自動飛行の途中でも移動キーで操縦を引き継げます。</p>
+    <p>地上では N で行き先を選び、駅から列車や空の散歩道で次の街へ。途中で N を押すと旅を一時停止できます。車窓を眺めながら、好きなところで F を押して飛び立つこともできます。</p>
+    <div><b>N</b> 列車・街道</div><div><b>L</b> 音楽と声</div>
+    <div><b>M</b> 消音・解除</div><div><b>F</b> 飛ぶ・着地</div><div><b>J</b> 遊びとお店</div>
+    <div><b>Space</b> 空で上昇</div><div><b>Q</b> 下降</div>
+    <div><b>E</b> 会話・自動飛行</div><div><b>T</b> 昼・夕・夜</div>
+    <div><b>W A S D</b> 移動</div><div><b>Shift</b> 走る・加速</div>
+    <div><b>Space</b> ジャンプ</div><div><b>矢印</b> 見回す</div>
+    <div><b>E</b> 表示中の行動</div><div><b>G</b> 大環港へ</div>
+    <div><b>V</b> 視点の切替</div><div><b>R</b> 立ち位置を戻す</div>
+    <div><b>C</b> チャット・翻訳</div><div><b>H</b> 表示の切替</div>
+    <div><b>B</b> 全体の航路図</div><div><b>P</b> メニュー</div><div><b>Esc</b> マウスを解放</div>
+   </div>
+   <label class="footSetting">見回す速さ<input id="footSense" type="range" min="35" max="225" step="5" value="100"><output id="senseOut" for="footSense">100%</output></label>
+   <label class="footSetting">視野角<input id="footFov" type="range" min="54" max="94" step="1" value="73"><output id="fovOut" for="footFov">73°</output></label>
+   <div class="footChecks">
+    <label><input id="footShowMap" type="checkbox" checked>周辺地図</label>
+    <label><input id="footShowFps" type="checkbox" checked>FPS表示</label>
+    <label><input id="footLite" type="checkbox">軽量描画</label>
+    <label><input id="footBob" type="checkbox">歩行の揺れ</label>
+   </div>
+   <div id="footQuick"><button id="footRespawn" data-sym="reset">位置を戻す</button><button id="footChat" data-sym="talk">チャット</button><button id="footPhoto" data-sym="photo">撮影</button></div>
+  </div>
+  <footer><button id="footLeave" data-sym="exit">通常の視点へ</button><button id="footResume">散策に戻る</button></footer>
+ </dialog>
+</section>

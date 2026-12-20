@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>風待ち群島 ｜ そらいろ線</title>
+<style>
+:root{color:#173654;--sea:#008a92;--nav:#173654;--rule:#d6e5ed;--card:rgba(255,255,255,.95);--shadow:0 7px 32px #124c7317,0 1px 4px #124c730f;font:14px/1.55 "Yu Gothic UI","Hiragino Sans",Meiryo,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#fcfeff}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;font-weight:650;transition:background .14s,box-shadow .14s}button:hover{background:#e5f6f7}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fca222;outline-offset:2px}button:active{transform:translateY(1px)}[hidden]{display:none!important}#view{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+.bar,.controls,aside,#hint,#notes,.where{position:fixed;z-index:2}.bar,.controls,.where,#notes,.float{display:flex;gap:6px;align-items:center;box-shadow:var(--shadow);border:1px solid var(--rule);background:var(--card);border-radius:21px;padding:6px}.bar{left:22px;top:20px;padding-right:19px;gap:11px}.bar svg{width:40px;height:40px}h1{font-size:19px;letter-spacing:.11em;margin:0;line-height:1.3}small{display:block;font:bold 10px/1.5 system-ui;letter-spacing:.17em;color:var(--sea)}.controls{right:22px;top:20px}.controls button,.where button,#notes button,.float button{border-radius:15px;padding:9px 12px;display:flex;align-items:center;gap:6px}.controls svg,#notes svg{width:23px;height:23px}.where{bottom:26px;left:22px;gap:5px;padding:8px 9px}.where select{font-weight:700;border:0;padding:9px 1px;background:transparent;max-width:175px}.where button{font:bold 19px system-ui;padding:7px 12px}.where span{font:bold 12px system-ui;letter-spacing:.11em;color:var(--sea)}.where i{height:21px;width:1px;background:#cee0e6;margin:0 5px}#hint{left:28px;bottom:96px;max-width:min(82vw,440px);font-size:13px;background:#ffffffde;border-radius:9px;padding:4px 9px;font-weight:600;pointer-events:none}
+#notes{bottom:26px;right:22px}#notes button{display:block;font-size:12px}#notes button:before{display:block;content:"";height:5px;border-radius:4px;background:var(--note);margin-bottom:4px}
+#notes button.hit{background:var(--note);color:#fff}button.on,.action{background:var(--nav);color:white}.action:hover,button.on:hover{background:#206372}#tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#tools button,.chip{padding:9px 14px;border:1px solid var(--rule);border-radius:13px}aside{top:91px;right:22px;bottom:98px;width:min(394px,94vw);border:1px solid var(--rule);border-radius:22px;box-shadow:var(--shadow);background:var(--card);padding:18px;display:flex;flex-direction:column}aside header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}aside h2{font-size:17px;margin:0}aside header button{font-size:19px;border-radius:13px}#filters{display:flex;gap:8px;padding:1px 1px 12px}#filters>*{min-width:0;flex:1;border:1px solid var(--rule);background:white;padding:7px;border-radius:9px}#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:auto;gap:5px;padding:2px 5px 3px 2px;align-content:start;overscroll-behavior:contain;scrollbar-width:thin}#grid button{align-self:stretch;border:1px solid var(--rule);border-radius:12px;padding:4px;font-size:11px;line-height:1.35;overflow-wrap:anywhere}#grid img,#grid svg{width:100%;height:auto;display:block;border-radius:9px;margin-bottom:5px}#grid button.pick{border-color:var(--sea);background:#daf4f5}#grid svg{width:77%;margin:6px auto}#info{font-size:12px;margin-top:9px}#info b{font-size:16px}#info button{font-size:12px;border:1px solid #b9dedc;margin:4px 2px;border-radius:7px;padding:4px 7px}#info .pick{background:#b1e6e4}
+#help{position:fixed;inset:0;z-index:6;background:#14345955;display:grid;place-items:center}.guide{padding:28px;background:white;border-radius:26px;width:min(440px,91vw)}.guide h2{margin-top:0}.guide p{margin:13px 0}.guide b{color:var(--sea)}#boot{position:fixed;inset:0;background:#f1f8fb;display:grid;place-items:center;z-index:8}#boot div{width:min(90%,780px);text-align:center}#boot img{width:100%}.clean .hud{display:none!important}.clean #restore{display:block!important}#restore{position:fixed;top:10px;right:10px;opacity:.55;padding:6px;border:1px solid #b8d0e0;border-radius:9px;background:white}
+@media(max-width:870px){.bar{left:9px;top:10px;padding:5px 9px}.bar svg{width:29px;height:29px}.bar small{font-size:8px}h1{font-size:15px}.controls{right:9px;top:10px;gap:1px;padding:5px}.controls button{font-size:12px;padding:7px}.controls button span{display:none}.controls svg{width:20px;height:20px}aside{right:3vw;top:70px;bottom:83px}.where{left:9px;bottom:10px}.where span,.where i{display:none}#hint{left:10px;bottom:72px;font-size:11px}#notes{right:9px;bottom:10px}#notes button{padding:7px 6px}#grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.bar{gap:5px}.bar svg{width:22px}.bar h1{font-size:14px}.controls button{padding:5px}.controls svg{width:19px;height:19px}#notes{display:none}#hint{max-width:93vw}.where{left:50%;transform:translateX(-50%);white-space:nowrap}.where select{max-width:44vw}.where button{padding:6px 8px}aside{max-height:48dvh;top:auto;bottom:76px;padding:10px}aside header{margin-bottom:4px}#tools{margin-top:6px}#tools button{padding:5px 10px}#info{margin-top:3px}#grid{grid-template-columns:repeat(4,minmax(0,1fr))}#grid img{max-height:65px;object-fit:contain}#grid button{font-size:10px}body.panel #hint{display:none}}
+/*PANELS*/</style><link rel="icon" href="data:,"></head><body>
+<canvas id="view" aria-label="風待ち群島の3Dビュー"></canvas>
+<div class="bar hud" id="goHarbor" tabindex="0" role="button" aria-label="風の大環港へ戻る" aria-keyshortcuts="G" title="風の大環港へ戻る（G）"><span id="mark"></span><div><h1 id="title">風待ち広場</h1><small id="meta">KAZEMACHI　001 / 500</small></div></div>
+<nav class="controls hud"><button id="footStartTown" title="この街を一人称で歩く（V）" aria-keyshortcuts="V">FPS</button><button id="chat">チャット</button><button id="open">素材図鑑</button><button id="motion">一時停止</button><button id="sound" aria-pressed="false">音を消す</button><button id="photo">撮影</button><button id="assist">操作</button></nav>
+<!--PANELS--><div id="hint" class="hud"></div>
+<nav class="where hud"><button id="prev" aria-label="前の場所">‹</button><span id="number"></span><select id="location" aria-label="移動先"></select><button id="next" aria-label="次の場所">›</button><i></i><button id="reset" style="font-size:13px">視点を戻す</button></nav>
+<div id="notes" class="hud"></div>
+<aside id="panel" class="hud" hidden>
+<header><h2>素材図鑑 <span id="count"></span></h2><button id="close" aria-label="図鑑を閉じて街へ">×</button></header>
+<div id="filters"><select id="which" aria-label="分類"></select><input id="search" type="search" placeholder="名前やIDで検索" aria-label="図鑑の検索"></div>
+<div id="grid"></div><div id="info"></div><div id="tools"><button id="back">街へ戻る</button><button id="save" class="action">保存</button></div>
+</aside>
+<div id="help" hidden><div class="guide"><small>FLIGHT GUIDE</small><h2>群島を旅する</h2>
+<div id="preferences">
+<label><input type="checkbox" id="instant"> 飛行演出を省いて移動する</label>
+<label><input type="checkbox" id="leanSky"> 大環港から降りた街の背景を軽くする</label>
+<p>街から見える大風車や回廊を押すと港へ、別の島を押すとその街の上空へ移動します。重い時は背景を軽くできます。</p>
+<label><input type="checkbox" id="windLoop"> 風の環境音を流す</label>
+</div>
+<p><b>風の大環港に戻る</b>　左上の地名かGで港へ。乗車や合奏を終えて街を離れます。旅券と遊びの手順は残ります。</p>
+<p><b>空から着地</b>　ひし形の合図を押すと、全域から街の上空へ、上空から遊べる場所へ移動します。Fでも移動でき、戻り矢印かBで街の全景、さらに前の街に戻れます。飛行中は「すぐ着く」で到着、Escで飛行を中断できます。</p>
+<p><b>旅人を探す</b>　足元の輪と頭上の印があるのは参加中の旅人です。印のない住人は街で暮らすキャラクターです。チャットから名前を押すと、その場所へすぐに合流できます。「ひとりで遊ぶ」で通信から離れられます。</p>
+<p><b>音の切り替え</b>　スピーカーのボタンかMで、この画面の音をすべて消します。合奏の拍と仲間の合図は音なしでも見えます。</p>
+<p><b>仲間と遊ぶ</b>　旅券にある直行便で移動。環状駅では行き先を決め、同行者は「同じ便に乗る」を押します。募集した人が発車します。花市場では小道で花を摘むと、同じ場にいる人の色が門に並びます。</p>
+<p><b>旅券を集める</b>　画面上の「旅券」で001〜050へ移動。右下の遊びを達成すると印が残ります。遊びは同じ地区の仲間と共有され、ヒントは次の一手だけを示します。小島の店を選ぶと店先へ移り、台座の印に触れても遊べます。Pで旅券を開けます。</p>
+<p><b>視点を移す</b>　世界地図の点・地名を選んで500地区へ。左下で街中の名所や空の旅に切り替え。ドラッグで周回、ホイールかピンチで拡大。右ドラッグで平行移動。</p>
+<p><b>飛ぶ</b>　WASDで前後左右、E・Qで上下。Shiftで加速。街に近づくと切り替わります。Rで撮影地点に戻る。</p>
+<p><b>出会う</b>　チャットで名前と姿を設定。全域かこの地区を選んで会話し、名前を押して合流。HTML単体では同じブラウザーのタブ同士が参加できます。</p><p><b>演奏する</b>　1〜5キーや街の楽器で発音。幅の狭い画面でも駅や市場の操作をたたむと鍵盤が現れます。音楽堂では楽器を選び、1〜8の拍に置いて合奏。もう一度同じ音を置くと休符に。舞台の譜面の右には、その列を弾く人の姿が並びます。金色のひし形が自分です。合奏を始めると、仲間と一緒に音が流れます。静かな桟橋では自分の音だけが聞こえます。</p>
+<p><b>持ち帰る</b>　図鑑で3Dモデルや音、アイコンを選び、個別に保存。住人には帽子などを試着できる。Hで操作欄を隠す。</p>
+<button class="action chip" id="exitHelp">戻る</button></div></div>
+<button hidden id="restore">操作欄を表示</button><div id="boot"><div id="bootText">風待ち群島へ　　空の便を準備しています…</div></div>
+<script>window.onerror=(msg)=>{let v=document.getElementById('bootText');if(v)v.textContent='読み込みエラー　'+msg}</script>
+<!--BUNDLE--></body></html>

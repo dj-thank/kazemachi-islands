@@ -1,0 +1,22 @@
+{
+  "name": "kazemachi-islands",
+  "version": "7.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "museum": "node museum/build.mjs",
+    "offline": "node scripts/pack.mjs",
+    "check": "node scripts/check.mjs",
+    "voice:setup": "node scripts/voice-setup.mjs",
+    "voice": "node scripts/build.mjs --voice && node scripts/serve.mjs --voice",
+    "models": "node atelier/export-glb.mjs --all"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "esbuild": "0.25.11",
+    "three": "0.180.0"
+  }
+}

@@ -1,0 +1,25 @@
+<nav id="express" class="hud" aria-label="三つの街の直行便">
+ <button id="goRail" data-port="1" aria-label="002 環状駅へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19l-2 3m14-3 2 3M5 11h14M8 2h8a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3ZM8.5 14.5h.1m6.8 0h.1M12 3v8"/></svg><span><small>002</small>環状駅</span><b hidden></b></button>
+ <button id="goMarket" data-port="2" aria-label="003 花市場へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 6.1a3.7 3.7 0 1 1 7.2 0 3.7 3.7 0 0 1 3.6 6.2 3.7 3.7 0 0 1-3.6 6.2 3.7 3.7 0 0 1-7.2 0 3.7 3.7 0 0 1-3.6-6.2 3.7 3.7 0 0 1 3.6-6.2Z"/><circle cx="12" cy="12.3" r="3.2"/></svg><span><small>003</small>花市場</span><b hidden></b></button>
+ <button id="goHall" data-port="5" aria-label="006 音楽堂へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="5.5" cy="17" rx="3.5" ry="3"/><ellipse cx="17.5" cy="14" rx="3.5" ry="3"/></svg><span><small>006</small>音楽堂</span><b hidden></b></button>
+</nav>
+<section id="venue" class="hud" hidden aria-label="街の遊び">
+ <header><div class="headline"><i></i><strong id="activity"></strong><span id="attendance" aria-live="polite"></span></div><button id="fold" title="操作をたたむ" aria-expanded="true">⌄</button></header>
+ <div id="playArea"><div id="specialGoal"></div>
+  <div id="railDesk" hidden>
+   <div id="routes" class="row"><button id="trainMarket" title="翡翠の列車・みなも" class="dest"><small>003</small>花市場行き</button><button id="trainHall" title="朱の列車・あかね" class="dest"><small>006</small>音楽堂行き</button><button id="ride">一周する</button></div>
+   <div id="offers" hidden class="row"><select id="fromTrain" aria-label="待っている便"></select><button id="board" class="main">同じ便に乗る</button></div>
+   <div id="seated" class="row" hidden><span id="ticket"></span><button id="unseat">降りる</button><button id="depart" class="main">発車する</button></div>
+  </div>
+  <div id="flowerDesk" hidden>
+   <div id="gardens" class="row"></div>
+   <div class="row" id="arrange"><span id="flowers"></span><button id="putBack" hidden>花を戻す</button><button id="pluck" class="main" hidden>花を摘む</button><button id="visitGate" class="main">花輪を見る</button></div>
+  </div>
+  <div id="musicDesk" hidden>
+   <div id="timbres" class="row" aria-label="楽器を選ぶ"></div>
+   <div id="score" class="row" aria-label="鳴らす拍を選ぶ"></div>
+   <div class="row" id="tempo"><span id="howTo"></span><button id="erase">消す</button><button id="quiet">静かな桟橋</button><button id="perform" class="main">▶ 合奏する</button></div>
+  </div>
+ </div>
+</section>
+<div id="tripBanner" class="hud" role="status" hidden></div>

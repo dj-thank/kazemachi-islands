@@ -1,0 +1,138 @@
+/* One evening train, five punches and a small keepsake at the end. */
+#walking #yo-entry #yo-film{position:absolute;left:var(--yo-pad);top:max(var(--yo-pad),env(safe-area-inset-top));background:linear-gradient(103deg,#162d4bde,#0f2348aa);border:1px solid #ffce7c94;box-shadow:inset 0 0 0 3px #10183461,0 5px 20px #0616383b;border-radius:8px;overflow:hidden;color:#ffe39a;letter-spacing:.085em;font-size:.89rem;display:flex;gap:10px;align-items:center;min-height:44px;padding:0 15px 0 13px;font-family:var(--yo-text)}
+#walking #yo-entry #yo-film b{font-weight:700;color:#ffefd4;white-space:nowrap}
+#walking #yo-entry #yo-film small{font:600 .778rem/1.2 var(--yo-text);letter-spacing:.13em;padding:14px 0 14px 13px;border-left:1px dashed #ffdf946e}
+#walking #yo-entry #yo-film:hover{background:#143b5a;border-color:#ffde97}
+#walking #yo-ticket{z-index:120;margin:auto;background:#fff2d5;color:#162741;border:0;border-radius:21px;box-shadow:0 26px 98px #020a23a8;max-width:min(calc(100% - 32px),614px);width:calc(100% - 32px);max-height:calc(100% - 42px - env(safe-area-inset-bottom));padding:0;box-sizing:border-box;pointer-events:auto;overscroll-behavior:contain;scrollbar-color:#b49365 transparent;scrollbar-width:thin;font-family:var(--yo-text);text-align:left}
+#walking #yo-ticket:not([open]){display:none!important}
+#yo-ticket::backdrop{background:#050e2a97;backdrop-filter:blur(7px)}
+#ticket-paper{display:block;background:linear-gradient(#dcad5a 5px,transparent 5px),repeating-linear-gradient(130deg,#13385d0a 0 1px,transparent 1px 7px),linear-gradient(142deg,#fff7df,#fff2cc 66%,#f5d59c);--pad:clamp(16px,4vw,33px)}
+#ticket-paper header,#ticket-paper header>div,#ticket-paper footer{display:flex;align-items:center}
+#ticket-paper header{justify-content:space-between;padding:14px var(--pad) 0;gap:9px;color:#a14634}
+#ticket-paper header>div{font:700 clamp(11px,1.63vw,14px)/1.4 'Segoe UI',sans-serif;letter-spacing:.235em;gap:12px}
+#ticket-paper header>div>svg{width:35px;height:35px;color:#a14634;filter:none}
+#ticket-paper header em{font-weight:400}
+#ticket-paper section{padding:3px var(--pad) 17px}
+#ticket-paper h2{margin:0;font:700 clamp(24px,4.98vw,36px)/1.44 var(--yo-serif);letter-spacing:.048em;color:#162844}
+#ticket-paper p{margin:4px 0 0;font:540 14px/1.72 var(--yo-text);color:#654b36}
+#walking #yo-ticket button{background:transparent;color:inherit;border:0;box-shadow:none;cursor:pointer;border-radius:10px;padding:0;font:600 14px/1.55 var(--yo-text);transition:background .18s,color .18s;letter-spacing:.02em}
+#walking #yo-ticket button:hover{color:#873925;box-shadow:none;background:#be702616}
+#walking #yo-ticket button:focus-visible{outline:3px solid #db7137;outline-offset:-2px}
+#walking #yo-ticket header button{width:42px;height:42px;background:#5927150a;border-radius:50%;display:grid;place-items:center;color:#6d4225}
+#ticket-legs{border-block:1.5px dashed #965e2e61;padding:8px 0;margin-inline:calc(var(--pad) * .69)}
+#walking #ticket-legs button{border-radius:10px;display:grid;grid-template-columns:48px minmax(0,1fr) 35px;gap:16px;align-items:center;justify-items:stretch;width:100%;padding:11px 13px 11px 8px;text-align:left;min-height:68px}
+#walking #ticket-legs button+button{margin-top:2px}
+#walking #ticket-legs button.selected{color:#fff1c4;background:linear-gradient(105deg,#0c354e,#0e4858 80%,#135766);box-shadow:0 4px 12px #152f3d36}
+#walking #ticket-legs button.selected:hover{background:#015f70}
+#walking #ticket-legs button:hover{background:#d8853733}
+#ticket-legs b{display:block;font:710 clamp(15px,2.27vw,17px)/1.39 var(--yo-text);color:inherit;letter-spacing:.023em}
+#ticket-legs small{display:block;font:540 clamp(12px,1.88vw,14px)/1.5 var(--yo-text);margin-top:3px;letter-spacing:0}
+#ticket-legs .selected small{color:#e4f6fa}
+#ticket-legs .ft-index{display:flex;flex-direction:column;align-items:center;gap:2px;color:#a63422}
+#ticket-legs .selected .ft-index{color:#ffdd78}
+#ticket-legs .ft-index small{font:700 12px/1.15 'Segoe UI',sans-serif;letter-spacing:.094em;color:inherit}
+#ticket-legs i{border-radius:50%;border:1.3px solid #94401b4f;color:#8c4227;width:33px;aspect-ratio:1;display:grid;place-items:center}
+#ticket-legs .selected i{background:#ffdc97;border:none;color:#1e2f49}
+#ticket-legs .punched i{color:#ae3b29;border:3px double currentColor;transform:rotate(-15deg);box-sizing:border-box}
+#ticket-legs .punched:nth-child(2n) i{transform:rotate(13deg)}
+#ticket-paper footer{justify-content:space-between;padding:13px var(--pad) 17px;gap:9px}
+#ticket-paper footer small{font:700 .9rem/1.33 var(--yo-text);font-variant-numeric:tabular-nums;white-space:nowrap;color:#753b27}
+#walking #ticket-paper footer button{min-height:44px;display:flex;align-items:center;gap:7px;padding:7px 10px}
+#walking #ticket-paper footer button[data-yo=ft-save]{background:#803831;color:#fff4d6;padding-inline:15px}
+#walking #ticket-paper footer button[data-yo=ft-save]:hover{background:#973426}
+#walking #ticket-paper footer button[aria-pressed=true]{color:#075c61}
+#walking #film-voice{z-index:90;position:absolute;left:50%;transform:translateX(-50%);top:14%;width:max-content;max-width:min(89%,760px);text-align:center;padding:6px 17px 8px;border-radius:10px;background:linear-gradient(95deg,#0b162b70,#111932cc 40%,#111932c7 68%,#0b162b82);font:640 clamp(15px,1.23vw,23px)/1.55 var(--yo-text);letter-spacing:.035em;color:white;text-shadow:0 1px 6px #071328;pointer-events:none}
+#walking #film-voice[hidden],#walking[data-clean] #film-voice{display:none!important}
+#walking #film-voice[data-line=letter]{top:6.6%}
+#walking #film-voice[data-line=room],#walking #film-voice[data-line=sky]{top:18.6%}
+#walking #yo-line[data-spoken]{color:#ffedbb;text-shadow:0 1px 3px #0a1f35}
+#walking #yo-line[data-spoken]:before{content:'♪';color:#ffcc69;margin-inline-end:7px}
+@media(max-width:774px){
+ #walking #yo-entry #yo-film small{display:none}
+ #walking #yo-entry #yo-film{padding-inline:10px;min-height:40px;gap:6px;letter-spacing:.015em;font-size:13px}
+ #walking #film-voice{top:24%;font-size:14px}
+ #walking #film-voice[data-line=letter]{top:calc(50% - min(39vh,280px))}
+}
+@media(max-width:474px),(max-height:576px){
+ #walking #yo-ticket{max-width:calc(100% - 20px);width:526px;max-height:calc(100% - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:14px}
+ #ticket-paper header{padding-top:8px}
+ #ticket-paper section{padding-block:0 9px}
+ #ticket-paper p{font-size:12px}
+ #ticket-legs{margin-inline:6px}
+ #walking #ticket-legs button{grid-template-columns:31px minmax(0,1fr) 31px;gap:10px;min-height:58px;padding:9px}
+ #ticket-legs i{width:27px}
+ #ticket-paper footer{padding:7px 9px 12px;gap:4px}
+ #walking #ticket-paper footer button{font-size:13px;padding-inline:6px;gap:5px}
+ #walking #ticket-paper footer button[data-yo=ft-save]{padding-inline:9px}
+ #ticket-paper footer small{font-size:12px}
+ #walking #film-voice[data-line=letter]{top:calc(50% - min(39vh,280px));font-size:13px}
+}
+@media(max-width:380px){#walking #yo-entry #yo-film{padding-inline:8px;gap:4px;font-size:12px}#yo-film svg{width:16px}}
+@media(max-width:354px){#walking #yo-entry #yo-film{top:calc(47px + var(--yo-pad) + env(safe-area-inset-top))}}
+@media(max-height:465px) and (orientation:landscape){
+ #walking #film-voice[data-line=letter]{top:9%;width:25%;left:14%;font-size:11px;padding:5px}
+ #walking #film-voice[data-line=room],#walking #film-voice[data-line=sky]{top:31%;width:27%;font-size:12px;padding:4px;left:16%}
+}
+
+
+/* The main menu also owns global dialog and small-label rules. */
+#walking #yo-ticket[open]{display:block!important;grid-template-columns:none!important}
+#walking #yo-ticket #ticket-paper{position:relative;width:100%;max-width:none;display:block;box-sizing:border-box;margin:0;padding:0;inset:auto}
+#walking #yo-ticket #ticket-legs button span{max-width:none;min-width:0;white-space:normal;overflow:visible}
+#walking #yo-ticket #ticket-legs button b{white-space:normal;overflow-wrap:anywhere}
+#walking #yo-ticket #ticket-legs button small{color:#604738;opacity:1;white-space:normal;overflow:visible;max-width:none;text-overflow:clip;text-align:left}
+#walking #yo-ticket #ticket-legs button.selected small{color:#dbf6f9}
+#walking #yo-ticket #ticket-legs button .ft-index small{color:inherit;text-align:center}
+#walking #yo-entry #yo-film small{color:#ffdc88;opacity:1}
+#walking #yo-ticket #ticket-paper footer small{color:#753b27;opacity:1}
+#walking #sk-lights #ticket-done{pointer-events:auto;margin:0 auto;display:inline-flex;min-height:38px;border:1px solid #ffe390;background:#132644e0;color:#ffe6a4;font:650 14px var(--yo-text);gap:8px;white-space:normal;padding:.51em 1em;letter-spacing:.014em}
+@media(max-width:425px),(max-height:420px){#walking #sk-lights #ticket-done{font-size:12px;min-height:35px;gap:5px;padding-inline:10px}}
+
+/* Turn the printed pass over to find the scene index. */
+#walking #yo-ticket #ft-theatre{display:flex;width:calc(100% - 2 * var(--pad));align-items:center;gap:9px;margin:0 var(--pad) 13px;border:1px solid #a657344f;border-radius:7px;color:#8b3620;background:linear-gradient(100deg,#fff9e8,#ffe5a9);padding:7px 12px;min-height:39px;font:700 13px/1.4 var(--yo-text);text-align:left;letter-spacing:.024em}
+#walking #yo-ticket #ft-theatre>span{margin-left:auto;border-left:1px dashed #be8763;padding-left:15px;min-width:44px;font:700 14px/1.35 'Segoe UI',sans-serif}
+#walking #yo-ticket #ft-theatre:hover{border-color:#b55236;background:#ffdfa0}
+#walking #yo-ticket[data-reel] #ticket-paper>:is(section,#ft-theatre,#ticket-legs,footer){display:none!important}
+#walking #yo-ticket[data-reel] #ticket-paper>header{padding-top:11px}
+#walking #yo-ticket #ft-stills[hidden]{display:none!important}
+#walking #yo-ticket #ft-stills{padding:5px var(--pad) 24px;box-sizing:border-box}
+#walking #yo-ticket #ft-stills .ft-lede{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#walking #yo-ticket #ft-stills .ft-lede h2{font:700 clamp(19px,3vw,25px)/1.33 var(--yo-serif);margin:2px 0;color:#152844;letter-spacing:.034em;order:-1}
+#walking #yo-ticket #ft-stills .ft-lede button{margin-left:auto;min-height:33px;padding:7px 12px;border:1px solid #92472d6b;border-radius:18px;font:650 13px/1.38 var(--yo-text);background:transparent;color:#903623}
+#walking #yo-ticket #ft-stills p{color:#66503c;font:500 13px/1.67 var(--yo-text);margin:7px 0 13px}
+#walking #yo-ticket .ft-sequences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px}
+#walking #yo-ticket #ft-stills .ft-sequences button{border:0;outline-offset:2px;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;text-align:left;gap:5px;border-radius:6px;background:transparent;color:#172b44;box-shadow:none;font-family:var(--yo-text)}
+#walking #yo-ticket #ft-stills .ft-sequences button b{margin:0 2px;font-size:12.5px;line-height:1.5;font-weight:690;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+#walking #yo-ticket #ft-stills .ft-sequences button span{width:100%;display:block;position:relative;overflow:hidden;background:#142a47;border:2px solid #fff8de;outline:1px solid #84613a47;border-radius:6px;isolation:isolate;box-sizing:border-box;max-width:none;aspect-ratio:16/9}
+#walking #yo-ticket #ft-stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#walking #yo-ticket #ft-stills time{position:absolute;left:3px;bottom:3px;padding:3px 5px;border-radius:4px;background:#101d32df;color:#fff1c8;font:640 11px/1.14 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+#walking #yo-ticket #ft-stills .ft-sequences button:is(:hover,:focus-visible) span{outline:2px solid #9c3925}
+#walking #yo-ticket #ft-stills button:focus-visible{outline:2px solid #03688b;outline-offset:2px}
+@media(max-width:559px){
+ #walking #yo-ticket .ft-sequences{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+ #walking #yo-ticket #ft-stills .ft-lede h2{font-size:17px;letter-spacing:0}
+ #walking #yo-ticket #ft-stills .ft-lede button{font-size:12px;padding:6px 9px}
+ #walking #yo-ticket #ft-stills .ft-sequences button b{font-size:12px}
+ #walking #yo-ticket #ft-theatre{font-size:12.5px;gap:6px;padding:8px 10px}
+ #walking #yo-ticket #ft-theatre>span{padding-left:7px;white-space:nowrap;min-width:32px}
+}
+/* The departure board, movement of the goldfish and all journey controls
+   remain readable together. Put arrival speech below the station sign. */
+#walking #film-voice[data-line=rail][data-cue=boarding]{top:auto;bottom:max(122px,24%)}
+@media (max-aspect-ratio:4/5){
+ #walking[data-travel]:not([data-onbridge]) #footMain #footPlace{max-width:53vw;line-height:1.28;gap:5px}
+ #walking[data-travel]:not([data-onbridge]) #footMain #footPlace #footName{max-width:46.5vw;overflow:visible;white-space:normal;font-size:clamp(12.5px,3.33vw,15px);line-height:1.27;letter-spacing:.012em;overflow-wrap:anywhere}
+ #walking[data-travel]:not([data-onbridge]) #footMain #footPlace #footRegion{letter-spacing:0;font-size:clamp(9.5px,2.4vw,11px)}
+ #walking[data-travel]:not([data-onbridge]) #travelHUD .rideMeta :is(span,small){white-space:normal;line-height:1.31;font-size:clamp(10px,2.6vw,12px);overflow-wrap:anywhere;letter-spacing:0}
+ #walking[data-travel]:not([data-onbridge]) #travelHUD #rideTo{white-space:normal;line-height:1.31;font-size:clamp(13px,3.5vw,17px);overflow-wrap:anywhere;margin-block:2px;letter-spacing:0}
+ #walking #film-voice[data-line=rail],#walking #film-voice[data-line=rail][data-cue=boarding]{top:auto;bottom:max(calc(181px + env(safe-area-inset-bottom)),24.7%);font-size:clamp(13px,3.8vw,18px);padding-inline:11px;letter-spacing:.014em}
+}
+@media(max-height:484px) and (orientation:landscape){
+ #walking #film-voice[data-line=rail][data-cue=boarding]{bottom:calc(120px + env(safe-area-inset-bottom));font-size:13px}
+}
+@media(min-aspect-ratio:4/5) and (max-width:1079px) and (min-width:721px){
+ #walking #film-voice[data-line=rail]:not([data-cue=boarding]){top:calc(22% + 26px);max-width:73vw;font-size:14px}
+}
+@media(max-height:506px) and (min-width:721px) and (orientation:landscape){
+ #walking #film-voice[data-line=rail]:not([data-cue=boarding]){top:16.4%;max-width:49vw;font-size:13px}
+}

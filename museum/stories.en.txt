@@ -1,0 +1,501 @@
+000 Above the sailcloth market hangs a canopy patched from scraps of every color. Before a stallholder sets off for good, a neighbor sews in one last piece of their cloth.
+001 One stone in the square is never polished. The long, thin shadow of an old windmill blade once told the baker when to open the first oven.
+002 They straightened the platform but left the lunch counter curved. It’s just the right shape to catch a colleague’s eye all the way down the line.
+003 The summer the flower clock stopped, shopkeepers took hourly turns moving the pots. The clock works now, but the children still take the last hour.
+004 Black umbrellas line the daytime observatory. Sunlight falls through pinholes onto white plates. As the little suns move, the observers date each rim.
+005 When the frosted glass wouldn’t sell, a glassworker rounded off broken crystals and gave them away. Now the whole lane plays at finding where each rainbow goes next.
+006 A hollow in each seat back carries sound only to the seat ahead. Hum a tune before the show. By the time it reaches the front row, it will be a different song.
+007 The pear racks are staggered to share the sun. From the top of a ladder you can meet the eyes of the grower next door. That’s where the day’s price is set.
+008 Drying sails shade the entire back street. Families bringing out chairs for a nap negotiate the height of the ropes with the laundry, which needs sunshine.
+009 Every other step up the library spiral carries a short verse. Someone who’s noticed that the ending changes on the way down is waiting for you on the landing.
+010 The Sea Breeze Café began with a blue cloth hung over a dazzling window. Even now, the first thing to slip past the cloth is the white steam from the soup.
+011 After a windless night, the miller turned the stone by hand. The little bell on the roof was the only thing that rang. It still signals opening time.
+012 The first customers buy their lunches before the first train. They’re night workers walking home across the bridge. One side of the counter opens outside the gates.
+013 The rustle of wrapping paper woke the neighbors. Now the early bouquets go out in cloth, which comes back with seeds from the recipient’s garden caught in the folds.
+014 After a night of counting stars, the observer writes one line of birdsong in the log. Last year somebody’s whistle made it in three mornings running.
+015 The first sale of the morning is a shard of clear crystal. People in the street use it to tap on wooden doors and wake the other shopkeepers.
+016 A silent keyboard was meant to keep children quiet during tuning. The contest to guess a tune from the player’s fingers got surprisingly heated.
+017 Every year they argued over who got the first pear to fall. Now it lands on a great sheet, and whoever records the sound gets to peel it.
+018 The old post at the harbor mouth sings a low note when a sail rope pulls tight. First-time arrivals sometimes think the harbor itself has said hello.
+019 In the early reading room, everyone knows to close a book without a sound. The desk keeps yarn in every color to mark the pages of sleeping readers.
+020 Just before dawn, a shipwright back from sea knocks three times at the café door. Only the person who boils the water wakes at the first knock.
+021 Behind the mill is a narrow shelf just wide enough for warm bread. A paper bag left at the end of the night shift waits for the morning shift to begin.
+022 At night the white departure signal looked too much like a star. The signal keeper now hangs two lights, one above the other, beside a drawing of a favorite constellation.
+023 At the greenhouse that ships night-blooming buds, the flowers open after closing time. When the returning cart rattles past, the last gardener cracks a window.
+024 At the foot of the long climb to the stargazing garden, two peepholes are set at different heights. The little one holds the town’s windows. The big one holds the sky.
+025 For people reading star charts in the dark, they made a crystal that lights only the ground. When they heard it still dazzled dogs, they narrowed the shade again.
+026 Some households sleep at dusk. Before singing, the choir checks every window. Wherever the shutters are closed, they deliver the rest of the lyrics the next day.
+027 One corner of the pear table is kept free for the night market baskets. Only the tissue wrapped around the last pear is painted the color of the sky at harvest.
+028 The morning crew holds the night shift’s sails up to the sky. A long thread marks each repair. A gust of wind, and tiny shooting stars race across the cloth.
+029 An old lending slip is tucked inside the astronomy book. Other readers looking for the same star have quietly penciled in the times they found it.
+030 Steam fogs the café porthole. After supper, trace a circle on it with your finger and one distant light will fit it perfectly.
+031 A south wind once dusted every roof in the harbor white with flour. Now the mill runs at full speed only after the sacks are tied.
+032 Guess the contents of a lunch box before opening it and the south gate vendor adds a slice of pickle. Lately everyone’s guessing for the passenger next door.
+033 The sweetest flowers stand in the back row. One customer made it all the way there and went home empty-handed, but told everyone about the breezy little lane.
+034 A scent of citrus at the observatory door means the clouds are breaking over the mountains. The café owner gets the terrace wiped down before the forecast arrives.
+035 The workers polish crystals with beeswax and line them up in open windows. A visitor from Grand Ring Harbor walked the street twice trying to find the shop.
+036 An airy loft behind the hall is used to dry wooden instruments. On the way home from practice, children can smell the wood and tell who’s still inside.
+037 Herbs line the paths between pear orchards. A stray sprig in a basket was such a hit that some farms get orders for leaves before the fruit.
+038 Old sails take on a hint of the soap aboard each visiting ship. They say a sailmaker can tell at a sniff if a ship has called here before.
+039 The first shelf by the tower door holds nothing but cookbooks. When the coffee starts roasting, half the readers turn to the same page of pastries.
+040 A different herb goes into the lighthouse soup just before serving. The neighbor across the street lowers it by thread from an upstairs window, one leaf at a time.
+041 An apprentice cut the blades too small. They went on the children’s mill, which now turns faster than the big one on days with very little wind.
+042 When a new conductor stumbles, the station staff hold up the destination board. Now even the passengers call out the next stop in chorus.
+043 Your first job here is to name a seedling. Every pot flourishes, so by the end of spring the town is awash in nicknames.
+044 Once an apprentice finds a star, the next job is showing it to someone else. There are knee pads by the door for seeing things at a small visitor’s height.
+045 There’s a ring setting ready for anyone who polishes a crystal down too far. The master jokes that they’re waiting for someone to make a mistake.
+046 The shortest solo here lasts one note. Everyone holds an instrument at the ready for as long as it takes a first-time performer to play it.
+047 New pickers practice with little cloth bags the weight of a pear. By the time the stitching frays, one fruit is ripe enough to give to the teacher.
+048 For sailors learning to fold, the harbor has a picture of a sail painted on the ground, exactly to scale. At dusk, people take off their shoes and dance on it.
+049 On the last page of the first picture book you mend, you keep a little repair diary. I opened a childhood favorite and found my neighbor’s handwriting.
+050 New lighthouse keepers start out in the little boat receiving the signals. By the time they come ashore, they care more about the pauses than the brightness.
+051 White lines on the mill roof mark the passing of a cloud’s edge. The millers bet on whether the far line will be in sunlight by the time the afternoon bread is done.
+052 One foggy day the station staff put up tall colored poles so people could find each other. Old friends meeting after years apart still pick a color.
+053 On gray days the flowers all look alike. The color book opens only in sunny spells. For customers in a hurry, a kindly florist holds down each page.
+054 One starless night the staff made constellations of round stains on the floor. Many people here can name the stars that appear only after rain.
+055 A train comes in from the clouds, its windows pearled with dew. Before the beads run off, the artisans hold up samples of colored glass.
+056 Lost in white mist, the band chose its encore by the distance of the applause alone. Ever since, the back row starts the clapping.
+057 Only the highest branches rise above the clouds. The children swap halves of pears picked above and below, then report on the difference in taste.
+058 With nothing but white ahead, they hung wind chimes from the lead boat’s stern. Children line the pier to guess the captain before the boat comes in.
+059 A reader at the top of the tower signals a break in the clouds with a small mirror. A square of light comes to rest, just for a moment, on the page below.
+060 On low-cloud mornings it gets especially dark right under the lighthouse. Passengers from the overnight boat come here for a quick nap.
+061 The first snowfall showed which blades were out of balance. For summer inspections, the millers hang balls of yarn of equal weight and turn the mill slowly.
+062 In summer, the station’s snow shovels make pictures in the sand. Each arriving train adds a line. By the last train, there’s a great bird.
+063 Longing for flowers in snow, a child gathered white petals and laid them over blue blooms. Now windows all over town have one pot above another.
+064 There’s a long brush just for sweeping snow off the telescope. The rest of the year an artist borrows it to paint great arcs on star charts.
+065 Here they engrave the frost patterns of a particular window into crystal. Even after moving away, the owner can look out at morning through the same window.
+066 At the first snow concert, a layer of snow softened the drums. In hot weather the players gently lay a thin cloth over them for that one piece.
+067 Forked poles propping up the branches made a little street underneath. Children measure their growth by the day they can no longer walk through it.
+068 When the winter sails come down, boatbuilders mark the snow depth at the foot of each mast. That much length is added to the summer pennants.
+069 An old blanket lines the book return. After a book has struggled all the way here on a snowy night, nobody wants it to fall on a cold floor.
+070 White stones the size of snowballs stand in a row beside the lighthouse. When the night café fills up, each person waiting warms one stone in their hands.
+071 They wipe the blades to their very tips before the wind returns. For the last one, just out of reach, they ask for help from the high deck of a ship waiting to sail.
+072 In the waiting room, early travelers fold spare lunch wrappers into boats. When the wind picks up, a whole fleet slips out from under the benches.
+073 On still mornings you can count every petal. Find a bloom with an unusual number and you get to draw that many little circles on the corner of its pot.
+074 A mirror in the morning observatory reflects the sea. At the first ripple, the staff put their work aside and walk the night shift down to the pier.
+075 In still air they tap the glass to hear how thin it is. A piece that won’t ring gets a hole drilled through it and a new life as a luggage tag.
+076 The first audience of the day hears the instruments being tuned. In a hurry? The players will give you just your favorite note and the one next to it.
+077 A paper pinwheel stands beside every pear tree. They pick first from the tree whose wheel starts turning first. At last the siblings have stopped squabbling over places.
+078 One little boat has no sail, just chairs and teacups. When the wind returns, you can tell it’s closing time by the number of customers stepping into the next boat.
+079 A lone dictionary rides a hanging shelf that swings wildly when the calm breaks. Travelers look up the words at either end and come down with a short poem.
+080 As soon as the seaweed drying under the eaves stirs, hands wave from the returning boats. By then the morning soup, once brimming over, is gone.
+081 They shifted the mill sideways to keep the blades clear of a branch. The local children race around the circular groove on the old foundation.
+082 Where the platform skirts a tree root, a curious triangle of space remains. Two regulars sit there together, letting one crowded train after another pass.
+083 Sun-loving plants and lovers of shade form a ring around a tree. The pots move through the day, so anyone using them as landmarks soon gets lost.
+084 One branch pokes through the floor of the viewing deck. It’s just right for children to hold while pointing at stars, and polished smooth by all those hands.
+085 Nobody sweeps leaves off the colored glass roof right away. First a customer looks up and chooses a shape. That leaf becomes the pattern for a window ornament.
+086 The band divides where the avenue forks. Each half walks on, playing a different tune. When they meet again in the square, the two melodies fall into harmony.
+087 An old camphor tree grows among the pear racks. Fruit that lands in the hollows of its roots rarely bruises. It’s a little harvest for whoever passes later.
+088 In the shade beside the timbers for the masts lies a bench made from a log just as long. After work the crew sit there to decide who will sit where aboard ship.
+089 Fall asleep under a tree with a library book open and a thin shadow will mark your place. By the time you wake up, it’s read three lines ahead.
+090 The lighthouse path turns away from the sea to skirt a root. Everyone stops at once on rounding the corner, so they made the path twice as wide just there.
+091 While the sunset is visible through the bakery window, you may shape leftover dough any way you like. They once borrowed the next oven for a very long snake.
+092 People waiting for the return train play at claiming territory with their long shadows. They settle the score on the lawn to stay clear of the platform fence.
+093 The longest garland at the evening market ran out of square before they could close the circle. Now the first and last makers start out at the same stall.
+094 It took so long to get dark that the children laid out the names of the stars first. When night came, they filled in one blank tag for a star they hadn’t known.
+095 The setting sun travels the length of a workbench through a narrow crystal. The last job is to lay down white paper and color the spot where the light was deepest.
+096 The longest day’s song has no fixed ending. Players from other streets take it up, a little at a time, until the shadow reaches the edge of the stage.
+097 A shopkeeper who liked peeling pears in one long strip learned to dry the peels for tea. Golden springs hang in a row outside the shop.
+098 Before the light goes, the harbor puts on a shadow play with its sails. By the last actor’s entrance, the audience’s shadows have reached the stage too.
+099 On the solstice they draw one extra mark on the tower clock. If a reader who isn’t quite finished points to it, the librarian sits back down.
+100 Children and adults record the last glimmer of daylight separately at the edge of the lighthouse. The children’s time, always a little later, is closing time.
+101 The mill bearing is punched with tiny dots, one for every household that shared a part. When the shaft squeaks, they take turns coming with oil cans.
+102 Shine a light through the holes in an old timetable and the stations float like stars. The holes for services that no longer run have been kept under silver paper.
+103 On busy days the florist links all the delivery addresses with strings on the wall. Whoever takes down the last string at closing time always looks a little wistful.
+104 The observatory lends binoculars to pairs of visitors. Each person who finishes looking nudges them into position for the next.
+105 They gathered the dust from polishing crystals and worked it into a black floor. Walk through the workshop at night and thin streaks of light race under your shoes.
+106 The empty bottles on the music hall roof are notes in a scale brought along by the audience. Before the concert some people roam the streets looking for a missing note.
+107 Once the large pears were picked, the little ones left behind traced a pattern of northern stars. Every year that branch is saved until the very end of harvest.
+108 Join the mended spots on a sail with red thread, stitch by stitch, and you have a sketch of its ports of call. Some days the returning fleet fills the workshop ceiling.
+109 Return a book and tell the librarian the spine number of one you’d like to read next. Overhead a star chart made of wire links all the pairs.
+110 To distinguish shore lights from lights at sea, the houses by the lighthouse all have tall, narrow windows. Only the steam from the soup stretches sideways.
+111 A sketch of a round loaf in the ledger means the mill ran as usual. On the master’s one day off, the drawing is remarkably good.
+112 The day a station worker put away a worn wooden whistle, the regulars turned around. One familiar note was missing and everyone knew whose day off it was.
+113 Ten minutes before closing, the florists may each make a bouquet to take home. The busier the day, the smaller and more outrageously vivid the bouquet.
+114 Someone hires the viewing deck by day. They lay out a year’s photographs of empty sky and tell you with delight that no two blues are the same.
+115 At the workshop door, the light always falls on a master’s first bowl, just a little crooked. Only here does the light on the floor never form a perfect circle.
+116 Even with an audience of one, the band takes the full interval. By then the players and their guest have met at the same café and are choosing the next piece.
+117 The labels on odd-shaped pears are drawn by hand. When the last funny face sells, even the people who only come to walk around the shelves look disappointed.
+118 The boat washer polishes the gaps between the little boats to the same width. To families returning by sea, it looks as if the town has gained a spotless new street.
+119 There’s a worn spot in the shade of a shelf where a regular used to sit. They’ve moved seats, but when the sunlight reaches the old spot someone still leaves a cup.
+120 On a really fine day the café board reads, “The usual flavor today.” Even when the old sign gets too worn to read, every customer looks up at it once.
+121 Only the backs of the mill blades are painted vermilion. When the wind shifts at dusk, a line for bread stretches down the empty hill.
+122 There’s just one glimpse of sunset at the station, in a short passage between trains. People leave the edge clear for those in a hurry and photograph one another’s reflections in the glass.
+123 A red flower bought at the evening market turned white at home. Next day the customer came back for another stem of the same sunset.
+124 There’s a little desk on the west side of the observatory. While the sky is too light for stars, you can sit there drawing the smoke from a distant chimney.
+125 The cooling rack is so close to the window that nobody can tell what color the glass has turned out. Until the sun sets, the glassmakers settle on names alone.
+126 For the last eight bars, the setting sun hides the musicians’ faces. So they choreographed a dance for the great shadows swaying behind them.
+127 On the orchard slope, harvest crates run through all the colors of sunset. The deeper the color a picker chooses, the longer they spend smelling the fruit.
+128 The sea at dusk is far too red to pick out a red sail. Every year more boats leave one stripe white to help people find them.
+129 When red light streaks across the reading room floor, the child at the far window closes a book first. The librarian, last to leave, casts the longest shadow.
+130 For a moment the white plates in the little lighthouse sink turn pink. Whoever finishes eating just then helps wash one plate.
+131 On days when the blades are folded away, the mill doubles as a repair shop. The commonest job is fixing ribs from umbrellas blown inside out.
+132 On the back of the cancellation sign is a board game. As soon as trains resume, two or three passengers who aren’t ready to finish ask when the next one goes.
+133 The florist lends cradles for carrying tall pots on their sides. If one comes back warm, a cat somewhere has had a ride.
+134 You may post notices on the telescope caps until the sky settles. They all come off the moment the clouds clear, so neighborhood news fits into three lines.
+135 A shop made a little balance for weighing pieces of crystal left in its care. Customers put their own treasures on the other pan until the scales are level.
+136 One windy day the audience was stranded at the music hall. They beat out rhythms on whatever they had. The best sound, they say, came from an empty lunch box.
+137 They sling the heavy branches in cloth until the wind passes. When hands run short, the laundry next door sends over armfuls of clothesline.
+138 While waiting for calm, sailors pay their berth fee with the story of their ship’s name. If the tale runs past the margin of the ledger, they stay another night.
+139 Someone waiting at the secondhand shop reads a book left there by somebody else. When its owner returns, “How far did you get?” starts a long conversation.
+140 Behind the windbreak is a shelf of lost property. The glove at the back is awkward to return, since the finder seems to be wearing its mate.
+141 When the workshop door opens it hides half the spinning blades. One glimpse is enough for the delivery crew to know how busy the morning is.
+142 Ten identical blue doors line the waiting room. Each has a different tiny bird painted on the back. The staff even teach the calls to travelers who often lose their way.
+143 To help people find the right bucket, the florist painted each one blue up to the waterline. Children crouch down all morning comparing the colors.
+144 Every day another shade of the daytime sky is painted on the blue door to the viewing deck. Shave the edge and you’ll find the color of a spring long ago.
+145 In a workshop hung to the ceiling with crystals, a painter left one window framing a sliver of sky. They open it when choosing a color for an order.
+146 One door at the hall sounds particularly lovely from outside during rehearsal. When it gets crowded, someone inside opens the other door too.
+147 At harvest, blue crates at the feet of the pear racks serve as signposts. The day they’re put away, the familiar path suddenly grows wide.
+148 People think the blue sail was copied from the sea. Its maker looked out each day at the shutters across the way. On moving day the shutters went aboard too.
+149 Open the blue pages of the art book and out fall notes about places that very blue was seen. A new visitor’s first job is to hold them up to the window.
+150 The family painting the café door took a boat out to see its reflection too. They ended up repainting everything right down to the foot of the lighthouse.
+151 Someone spotted a crack in the windmill in a puddle outside. Now, even in sunshine, a tray of water stands in the very same spot.
+152 Station workers set out a row of empty cans to catch the drips from the platform edge. When the express rushes by, the vibration makes them all ring at once.
+153 At the flower market, the first task is to catch the rain pooled on the petals. The sweetest-smelling water goes to the person who dyes gift wrap.
+154 Once the stars are reflected in the water on the roof, the observer lends the children boots. The hardest part is getting to the far bank without stepping on a star.
+155 After the rain a rainbow puddle appeared outside the workshop. A neighbor ran over, worried about the drains. They lifted out the window glass and only the colors disappeared.
+156 A latecomer’s rain boot squeaked during the concert. A percussionist answered at exactly the same pitch, and a little laugh went all the way around the hall.
+157 They lay the rain-speckled pears on cloth, one by one. Count the damp circles as they dry and you can check how many went into the box.
+158 Each umbrella at the harbor has a tiny boat-shaped tag on its handle. If somebody forgets one, you can tell which shore to return it to.
+159 Some readers wait for rain to borrow this picture book. Hold the last, transparent page over wet cobbles and the fish in the drawing float just right.
+160 The café staff cut one narrow channel to gather the water running down the lighthouse steps. A paper boat tells people at the foot of the hill that the café is open.
+161 One evening a tailwind sped the mill up until the round stamp on each loaf grew a tail. The line for these special loaves was still there the next morning.
+162 From one seat you can watch the very end of a long train disappear around the bend. People who find goodbyes hard can come here without showing a ticket.
+163 One shop made a comet’s tail of long sprays of little flowers. Whoever gets the last blossom adds it to another bunch, so the tail keeps growing all day.
+164 A café opened to watch for a visitor to the sky that comes once a century. Every day off, the owner and regulars gather to discuss its continuing absence.
+165 A diagonal streak of white used to bring a crystal’s price down. Now it comes with a little stand so you can discuss which end should be the head of the comet.
+166 The band plays one breathlessly short tune many times in an evening. Even for a latecomer, the moment of arrival is the start of the first piece.
+167 Each pear’s tissue wrapper has one long ribbon of paper left on it. As the lid opens, the ribbon stirs and the wind from harvest day reaches you.
+168 A boat with a tail of scrap cloth became a favorite among people waiting to sail. Just before departure the captain changes it for a showier one.
+169 Chasing a fallen bookmark down the tower stairs, the librarian found one open book after another. Every reader had gone outside to look at the sky.
+170 A mural in the café shows a light streaking out to sea for just an instant. Whenever someone says they’ve seen it, another line goes on the wall.
+171 They set a second weathercock above the blades. The biggest crowds come on days when the person on the ground and the person on the roof give different answers.
+172 One regular chooses a carriage by the little flag on the roof. At a downwind window the smell of the morning’s first bread lingers long after the train pulls away.
+173 This florist leaves one leaf on the stem of every order. On the walk home, wherever the leaf flips over, you’ve found the windiest corner.
+174 An old telescope tube shows the wind direction on the observatory roof. Looking up at a tube that can no longer magnify anything, newcomers first grasp the size of the sky.
+175 A crystal hung as a window sign spun until its cord came undone. Now the craftsperson who fits little swivels is in demand all along the street.
+176 At an open-air concert the conductor’s score blew over. Now the people standing upwind are given little flags to warn of the next gust.
+177 All the scarecrows in the orchard face different ways. Once a day each owner turns their scarecrow toward the cloud they find most interesting.
+178 On the pier a large weather vane shows where the boats are headed. A smaller one, for those waiting, points toward the waiting room with the gentlest breeze.
+179 One reader starts only at the page that the wind opens at the top of the tower. On days it’s likely to be the ending, the librarian quietly suggests short stories.
+180 On windy nights the soup shop ties up its door curtain. That reveals the keeper’s little window, where they wave the pot before putting the fire out.
+181 Each knock of the mallet joining the blades is an order for one loaf. A baker who missed the signal once came over with ten at the same time.
+182 For two seconds as trains draw level, a window across the station reflects the inside of the other carriage. Two schools hold pictures up to that window.
+183 At this stall each visitor gets just one breath of the scent of a newly opened flower. There was a quarrel over who went first, so now the staff draw lots.
+184 An empty frame hangs in the café to rest tired eyes between observations. With each blink, a tiny star outside the window comes back.
+185 Signal the moment you can no longer hear the crystal ring. If you outlast the shopkeeper, you get a turn at the final polishing yourself.
+186 Somebody once sneezed very loudly in the only beat of silence in a piece. A tiny nose-shaped symbol still marks that place in the score.
+187 So the first scent of a perfectly ripe pear won’t escape, they press one glass at a time in front of you. Even in mid-conversation the juicer’s hands keep moving.
+188 Just before the wind fills the sail, the deck gives a little creak. Put a hand on the end of the pier and you can feel that beat without going aboard.
+189 Open an old book in the tower and a small weight falls out with a clink. It’s a bookmark left by an earlier reader, telling you where to carry on.
+190 Under the lighthouse pier is a stone that rings just once between waves. The children on the beach crouch down to wait for the next note.
+191 One bakery makes round loaves with a bite already missing. A delivery worker first noticed that the edge of the bite gets the toastiest in the oven.
+192 In the half-moon café above the tracks, window seats trade places with the back row every month. Only the tables move. The chair legs have their own marks.
+193 A wreath arrives half filled with white flowers. You finish it in any color you like. More and more families hang it up just as it is, in the shape of the moon.
+194 To find the pale evening moon, hold up a sheet of blue paper with a little circle cut out. On the back is the time the last owner spotted it.
+195 They polished both faces of a broken crystal and put them in separate lamps. Lit from opposite ends of the bridge, the patterns meet on the handrail.
+196 People with one wooden clapper missing look for their other half in the audience. The longer the search, the harder they laugh when the two notes match.
+197 They drew a face at each tip of a crescent of pear to show where to start eating. Opinions were divided. Now only one end is smiling.
+198 Some days they hoist a half-mended sail to see where the moon peeks through. A child who finds a pinhole gets a drawstring bag made from the scraps.
+199 This book club stops halfway. Everyone invents the rest, then checks it by the following week. Whoever was furthest off gets to choose the next book.
+200 Two half-round benches stand on the slope to the lighthouse. One faces the sea, the other the lighted houses. The people on them trade places each evening.
+201 One family gives away heavy paperweights made from the old mill shaft. It was someone from this house who held down a traveler’s map at the window in a gale one spring.
+202 Cords are wound in order of length at the unpacking table outside the station. When you move in, you leave one. When you set off, you choose one to take.
+203 The first hello is a tiny pot for growing a single flower by the door. By the time you know what color the flower is, you’ll know the face of whoever left it.
+204 On your first climb up the tower, you get a slip of paper showing only the direction of your old town. At night you look together for the nearest star in that direction.
+205 In spring the workshop gathers drinking glasses broken during moves. It turns the pieces into round ornaments and hangs them in the owners’ new windows.
+206 Open the door to a new home and you’ll hear a little tune of welcome. The landlord has quietly timed the handover of the key to the band’s walk down the street.
+207 A family planted a young pear tree by the orchard gate, then realized they’d be gone before it bore fruit. There’s a book here for passing on the care of a tree.
+208 Unloading a boat, the boatman draws a house on the first box alone. By the next trip a little garden and even the washing have appeared.
+209 An empty shelf at the secondhand bookshop awaits newcomers. Leave a favorite book there and someone will put a kindred book beside it.
+210 Someone complained that the soup at the Sea Breeze Café tasted different from home. Next morning they were put in charge of a pot. The new soup still bears their old address.
+211 Flour drifting through a little mill window makes a pillar of light in the air. The sweeper saves the last stroke of the broom until the children come.
+212 The station luggage rack has a transparent bottom. Look up and you’ll see the little faces travelers have drawn on the backs of their destination tags.
+213 Hold the market’s wrapping paper up to the light and the faintest leaf veins appear. Some people spend longer looking for a pattern than choosing flowers.
+214 Two observers trace clouds on a pane of glass. By the time one finishes drawing the edge the other has pointed out, the shape has changed.
+215 Almost flawless crystals get a tiny deliberate mark. Once, the whole workshop went looking for one that had been sitting on the bench all along.
+216 On nights when they tune glass bowls with a little water at a time, every pitcher in the café ends up on stage. The audience gets its tea first.
+217 Cloth used to strain fruit juice dries under the eaves like a sheer, scented curtain. Every shop uses the same cloth, but each one is a different yellow.
+218 A big fish follows the little window in the bottom of the boat. To keep everyone from crowding one side, the crew put a picture of a fish in the opposite window.
+219 A second expression is drawn on the tissue guarding each old illustration. The game is to find the most people who smile only when the two pictures overlap.
+220 A clear tube is fixed to the pier railing. Every time the tide rises, the blue float inside seems to climb all the way to the distant rooftops.
+221 When the blades were replaced they made the old ones into a round table. Only when cutting bread does everyone instinctively line the knife up with a joint in the wood.
+222 Make a circuit of the station collecting stamps to complete a circle on the back of your ticket stub. If you’re rushing for the gate, you can finish next time.
+223 Only after closing do the flowers form a circle like the moon. The last vendor adjusts the pots one by one for the first worker passing through next morning.
+224 On a full moon some people watch the darkest part of the sky. They wait for their eyes to adjust, heads bowed, both hands wrapped around cups from the café.
+225 Drill a round hole in a crystal and a tiny landscape takes up residence inside. On delivery day the maker asks the owner to face their favorite direction.
+226 Once, in the old theater in the round, the audience traded places with the players. Now there are days when the conductor turns away from the band to conduct.
+227 A ring of little hollows for pears runs around the orchard table. Put a hand on an empty spot and a pear rolls over from the next seat.
+228 A shipwright’s model of a round sail caught far too much wind, so it became a roof. It’s the most popular patch of shade in the harbor.
+229 The moon never appears in the picture book read under the round window. Turn the open last page toward the window and finish reading together.
+230 Café chairs line the rail around the lighthouse. Once during the meal, the diners looking out to sea and those looking into town trade seats.
+231 A flour sack blew into a garden three doors down. The hill back was so steep that more and more people now halve the load and take two trips.
+232 A timetable blown against a window turned out to be easiest to read from outside the station. They fitted the new sign facing that way.
+233 The market has a shelf for pots that have lost their labels. Sometimes nobody claims one until the flowers open. Sometimes two people claim it at once.
+234 A sheet of cloud sketches blew away during an observation. When it came back there was another cloud in the corner, just as the finder had seen it.
+235 One night someone forgot to take down a blue crystal ornament. The sleepless neighbor came over in the morning. The quiet clasp they made together is the shop’s bestseller.
+236 The night the concert sign blew over, only the regulars came. Next morning somebody drew a map for first-time visitors on the back.
+237 In a race to gather fallen pears, someone went home with another picker’s basket too. Next morning every picker wrote a name in huge letters on the bottom.
+238 The prouder sailors are of their knots, the more they count on a friend who can undo them. Years of rope marks cover the workbench for two outside the shop.
+239 A page flew out of an open window, circled the tower and came back. It was an old map from between the pages of a book. Not one roof you can see today was on it.
+240 When the headwind made the café sign unreadable, the owner took a pot of samples to the corner. Some regulars still wait there even on calm days.
+241 While two friends watched bubbles rise in the bread dough, they promised to open a shop together before the bread was done. So far they’ve got the sign.
+242 Whitecaps are visible from the train only on the short crossing of the bridge. The station staff move heavy bags away from the windows for the children.
+243 At a stall full of tiny white flowers you get to choose just one color. By the time the bouquet reaches you, a flower of that color is peeping through the white.
+244 An old star chart with round bubble stains covers a café table in the observatory. It was left behind by someone who spent nights looking for that cluster of stars.
+245 To keep the foam from stone cutting out of the sea, the workshop circulates the same water again and again. An apprentice counts the windows while it clears.
+246 They brought in a huge drum to outplay the waves, but the night it stayed silent was the hit of the season. Now one low note sounds between waves.
+247 For lovers of foam on pear juice, the shop sets out a little whisk. They say the price includes the time you spend whipping it up yourself.
+248 A keeper of records traces the white wake of each departing boat on paper. The first person to recognize a wake is usually from the household waiting for that boat.
+249 At the library tower, readers introduce a long story in the time it takes one wave to pass. The better you know the book, the faster you run out of time.
+250 Every wave washes the white letters off the message board below the lighthouse. The most widely read message, written over and over, was “I’ll go on ahead.”
+251 When the sound of grinding flour blends with the surf, even the quietest voices take on a lilt. For the all-important price each person writes a figure on paper.
+252 The tune announcing arrivals kept getting lost in the surf. Children outside the station put gestures to it. Now you can spot your connection without straining to hear.
+253 The florist on the beach hides a little shell in every bouquet. Whoever finds it comes back next time they pass to let the florist hear it.
+254 In just one corner of the stargazing garden, the sea sounds far away. The observer and the carpenter take turns sitting there to see whether it’s the wind or the wall.
+255 Put an ear to a crystal’s rim and you’ll hear boats passing under the workshop. Children guess the color of the next boat and race ahead to the bridge to check.
+256 The sound of the surf runs right through the café record. Visitors love having the sea so close even with the windows shut, so the owner keeps playing that take.
+257 Two siblings insist that only seaward pears have darker skins. Every year they hide which way the boxes face for a taste test. Every year their opinions switch.
+258 When the waves are high, put two fingers on the rail to feel your partner’s rhythm. Even far apart you can start hauling the rope on the same breath.
+259 The hollow walls amplify the surf, so people who want quiet read on the benches outside. Only when there’s a picture book about waves is the inside packed.
+260 Wind sang down the little pipe the lighthouse keeper uses to order a late supper. The kitchen made an extra bowl and gave it to the first crew home.
+261 A pumpkin-colored pot in the window used to mark the bakery. When too many similar pots appeared, the baker came out wearing the lid as a hat.
+262 So many yellow hats lined up at the gate that nobody could tell whom to welcome. Each family has its own way of raising and lowering a hat as a signal.
+263 A visitor came for yellow blossoms out of season and went away disappointed. Now the florist tends little bags of seeds that must stay sealed until next spring.
+264 One night they ran short of yellow for a star chart, so a coffee stain stood in for the sun. A trace of the aroma still clings to the paper stars.
+265 Even the dogs come to the workshop when sheets of amber glass are lifted from their molds. The very same bell announces the making of sweets.
+266 Just one yellow chair stands empty on the stage. Guest players keep their instruments hidden until the moment they sit down.
+267 Deep yellow pears sold first and nobody came near the green ones. They painted the two fruits side by side on a sign. Now there’s a line to compare the flavors.
+268 A yellow handprint on the sail helps those waiting find their ship. Follow the prints added year by year and you can watch a small child grow up.
+269 Ten yellow cords trail from the market’s lending ledger. Each of ten lovers of old books uses one to mark a single favorite.
+270 The person scrubbing pots beside the lighthouse wears yellow cloth around one sleeve. From a distant boat, that tiny movement looks like a delighted wave of welcome.
+271 They put nesting material on top of the mill but only the breadcrumbs below disappeared. The nest was under the bakery awning. The first chicks grew up to the sound of the oven.
+272 The departure whistles here have different pitches for trains going each way. On mornings when both arrive together, a skylark comes to add a third note.
+273 A florist learned to whistle after noticing that birdsong carried further than a vendor’s call. The whistling got so good that customers kept looking up at the sky.
+274 The clock tower has ten round windows at different heights. On cloudy mornings a report on the sky passes down from one person to the next, starting at the top.
+275 To keep from startling the birds, the maker dots the surfaces of the crystals by the window. Arranged in order, the dots form a flower visible only from above.
+276 On days when no one in the choir can reach the high note alone, three voices build it together. At rehearsal time the rooftops fill with listeners.
+277 Someone painted a morning sky on the top rung of the orchard ladder. By the time they climbed down to fetch the others, the view had changed.
+278 Apprentices learning to hail the harbor from the masthead first call out their own names. That way the people waiting below will remember them.
+279 At the top of the tower is a slim, unbound book of songs carried in on the wind. Each morning someone in town adds a verse.
+280 A line across the rest stop on the lighthouse stairs marks the level of the sea. Climbers catch their breath, then turn to compare it with the real thing.
+281 The windmill once made just one turn per gust. Every artisan in town fixed a part. When even the person counting the turns got dizzy, it was done.
+282 A station attendant missed a shooting star while tying a shoelace on the platform. A thin strip of seaweed streaked across the next day’s lunch box.
+283 Once a year the market stays open all night for a flower that fades by morning. Every year the shopkeepers fall asleep first.
+284 A class teaches people to make a wish in a single breath. The longest wish was for a friend to listen while they practiced.
+285 Polishing a black stone said to have fallen from the sky revealed an old shop’s mark on the back. It sits in the window labeled “The Stone That Came Home.”
+286 One note in a new piece races across the stage. From the balcony, the best part is watching a wave of faces turn to follow it.
+287 Light flashed between the trees one night. It came from the hand mirror of someone counting fruit. No one has heard their wish yet.
+288 One family names its boats for the direction of a falling star. A boat launched on a cloudy night still wears a blank nameplate.
+289 At closing time a book comes sailing down the stairs. The librarian built a slide for a child who longed to read a book from the highest shelf.
+290 A child insisted the long ribbon on the pier was a star’s tail. When its owner turned up, they each took a little piece from the ends.
+291 The cloths on the kneading bench take a lovely wisteria dye. Once the shades marked proofing order, a new baker spotted the next batch ahead of the owner.
+292 Ticket sleeves change color with the length of a layover. Anyone given the darkest shade also gets directions to a nearby walking path.
+293 Wisteria hides both faces at the flower stall. Making a bouquet by voice alone, the florist discovered how an old customer’s tastes had changed.
+294 Washing the observatory’s navy cover turned the water a beautiful violet. A cloth that had worked all its life in the dark finally showed its colors.
+295 Only the fingertips holding the crystal turn lilac in the final polish. The master knows how far an apprentice has come by how small the round marks get.
+296 Dozens of pieces of cloth make up the stage curtain. Before the show, people whisper guesses about which part the most talkative family stitched.
+297 Wisteria for shade and pears for fruit grew into one great tangle. Each spring the gardeners wait for the colors of the flowers to divide the work.
+298 Every time a sail comes back faded by the sea breeze, the dyer leaves a stripe of the old color. Sailors from the oldest ships wear matching stripes.
+299 The evening reading circle lasts as long as it takes to dye a bookmark. The first reader to finish spins the thread for the next one.
+300 Each family sends warm towels of a different color to the lighthouse. The littlest diner remembers which house to take each one back to on the way home.
+301 Flour from each bank is baked on the other. There is just one moment when both millers have their hands free, as they trade sacks on the bridge.
+302 Two lunch sellers working opposite sides of the train met at the same window. Ever since, one brings the rice and the other the side dishes.
+303 Florists across the street sell bouquets in pairs of stems. The owners have never got along, but every morning they meet to decide which two go together.
+304 A little bridge supports a viewing platform over the garden channel. Two people can look through it at once, one for stars, one for their reflections.
+305 A mirror on each wall turned the workshop’s colored glass into a river stretching into the distance. The shortest apprentice spotted it first.
+306 Two musicians face each other in the café and begin the same tune at different speeds. When they fall into step, the guests clap along.
+307 A pear branch stretched across the canal. At the narrowest point they built a bridge for two, so the picker and the catcher could meet.
+308 The floating bridge of boats tied together grows a little longer every day of the festival. Before long a traveler opens a shop on the very last boat.
+309 Libraries on opposite banks keep the two volumes of a story apart. Readers eager for the ending get the ferry schedule from the librarian.
+310 Boat crews call one shimmering light the lighthouse. People on shore call it the diner. From the middle of the channel the two reflections become one.
+311 A little gutter catches the dew falling from the blades. The flower at the bottom is so blue that everyone passing bends down for a closer look.
+312 Only early tickets carry a picture of blue grass. When regulars on later trains asked for one, the station staff stamped the same picture on lunch boxes.
+313 The flower market saves the morning’s color on paper with each pot it sells. Bring it back next year and the florist will find a blue to match.
+314 After a dawn watch, the observer walks through the dewy garden. A straight line of footprints tells the morning shift that the star has been found.
+315 Freshly polished crystals line the dawn window, wrapped in the order their dew dries. Only the big one that stays till last has a little name.
+316 At morning rehearsal the players wait for the blue lines on the score to dry, then play together once. A brand-new piece has its brief moment on stage.
+317 A fruit sorter tired of dripping sleeves stitched covers the exact length of each arm. Growers from the next orchard come over to be measured too.
+318 Plant-dyed blue sails only fly at dawn. Once the white sails go up before noon, few people recognize the very same boat.
+319 A reading circle writes the morning it starts each book in blue ink. The longer the book takes, the closer those first letters fade to the color of the sky.
+320 The cook reads the beads of water on the lighthouse wall to decide how far to open the windows. When the air inside matches the air outside, the signs vanish.
+321 Sawdust settles thick on a little stool at the edge of the workshop. Even the master can now tell who carved what today from the marks left on the seat.
+322 At one bend in the forest every passenger looks out the same window. The carpenter repairing the station bench carves a different animal on its back each day.
+323 So many people dozed off holding bouquets that the shady seats got slim tubes of water. Sometimes the flowers stay behind after their owners wake.
+324 In the stargazing garden, stars appear one by one through gaps in the leaves. Shift your seat a little and a different star gets there first.
+325 A crystal in the window cast too much light on the resting artisans’ faces. These days a model of the next commission gets the sunny seat.
+326 Tap the log bench and the note changes with your seat. A game begun at intermission grew so popular you can still hear it outside once the show starts.
+327 A retired grower’s chair edged closer to the trees each day. Pointing out the next pear to pick from that chair is now a daily occupation.
+328 When a great sail’s shadow overtakes the trees’ shade, visitors swap seats at the workshop door. A good seat makes it easy to tell which ship will leave first.
+329 One narrow window in the tower has room for a single chair. The countless little nicks in its back are said to mark every book finished there.
+330 The old lighthouse chair moved to a corner of the diner. A veteran keeper still reaches for the signal cord out of habit and finds the menu.
+331 At supper under the windmill, shadows of the blades take turns crossing each bowl. The child left in charge counts three before cutting the bread.
+332 Beside the train times, the station board lists how many people can join you for dinner tonight. On empty days the attendant adds a name of their own.
+333 Empty boxes for night flowers serve as a supper table until the shop opens. A faint whiff of broth whenever a lid lifts is the shop’s little secret.
+334 The café staff eat halfway up the long hill to the lookout. When a latecomer appears in the distance, everyone moves one seat closer.
+335 At dusk the lighting shop tests a new lamp over a mouthful of plain white rice. If the rice doesn’t look delicious, they pick a new color for the shade.
+336 The delivery rider learned one phrase waiting backstage before the show. No one on the street knows the tune’s name, but everyone can sing the last line.
+337 After the fruit ships out, each grower brings one tiny pear leaf to dinner. On the back is the name of the tree that caught the finest breeze that day.
+338 Before the night boat sails, the crew takes in a little rope with every dish returned. By the time the last bowl leaves the deck the pier is within reach.
+339 After the tower closes, a reader arrives with a picture book too big for the return slot. The night librarian makes room for one more at supper.
+340 Lunch reaches the lighthouse keeper on a tray that slides along the railing. The empty bowl comes back with a drawing of today’s sea inside.
+341 Ten tiny blades joined a big one that barely stirred in light air. Now the shop sign spins most merrily on days when you can barely feel a breeze.
+342 A model depot at the ticket window lets lost children point to the spot they came from. Grown-ups quietly reach over to check where they’re going too.
+343 A florist puts one big bud in each tiny pot. The paper model of the bloom to come always grows rather taller than the roof of the shop.
+344 Turn a miniature garden to find tonight’s stars. For those who look for home first, even the roofs get a fresh coat in the right color every year.
+345 Before you order a grand chandelier, a little one arrives to try on your desk. A surprising number of customers fall in love with the sample.
+346 At the concert of tiny instruments, the seats come right up to the stage. One rumbling stomach can sound like a great bass drum.
+347 Prunings become the handles of baskets. At the end of the week the children open a shop that delivers just one little fruit in each basket.
+348 The shipwright floats a little boat in a tub with stones arranged exactly as they are in the harbor. It’s a rehearsal for the first day at the helm.
+349 A little shelf holds books the size of a fingertip. One is completely blank. Readers who think of what happens next take their idea to the front desk.
+350 A cook who lost count of the spoonfuls of salt set out tiny saucepans to compare flavors. The little colored bowls at each table date from that day.
+351 In the pond at the foot of the windmill the blades seem to move just a little sooner. Children wait at the water’s edge to catch the first turn.
+352 A second track seems to run beyond the platform. Hold a picture up to a window reflected in the water and it appears inside the moving train.
+353 One florist shapes bouquets upside down over a basin. Sit at the table in the house where the flowers arrive and you see just what the florist saw.
+354 The biggest mirror in the observatory is a black tray of water. It feels every footstep. The more stargazers gather, the harder it is for the stars to settle.
+355 A hundred scratched hand mirrors line the back of the shop. The mirror mender joined up their scratches into one path from the harbor to home.
+356 Only the audience on the far bank sees the conductor’s hands upside down. An apprentice who practiced watching them learned to conduct splendidly in reverse.
+357 A huge pear floated in the orchard channel and vanished at a child’s touch. Someone showed the would-be fruit picker where to look on the highest branch.
+358 Painting a boat’s name at the waterline, the shipwright asks a child opposite to read it. Boats whose names change in reflection go by both.
+359 Follow the shelves reflected in the tower floor to a little library hidden from the entrance. Its sign appears only when the floor is freshly polished.
+360 A pole stands between the water beacon and the diner window. On calm nights the watch changes when its shadow touches the light in the opposite window.
+361 A wind vane and a pot of sun-loving flowers share a stand. In the brief moment they face the same way, the baker lowers a yellow banner from upstairs.
+362 Everyone who came to see the train was looking the other way. One huge flower nodded above the baskets to show which ones had come from the orchard.
+363 Two stalls began boasting of the market’s tallest flower on the very same day. Set side by side, the flowers turned to face each other.
+364 One star, two fingers pointing slightly different ways from opposite ends of the garden. An observer lays out two long threads to help work out where they meet.
+365 A wall of crystals holds tiny reflections of the faces in the square. Whenever everyone looks away, a stagehand steals into the picture.
+366 In one game the next instrument sounds wherever the audience turns. If a single person looks back, a little flute answers from an unexpected corner.
+367 The year they used sunflowers to lay out the pear orchard, the rows began to bend. That winding path is now the quickest way to carry fresh fruit home.
+368 As one boat leaves, people ashore turn to watch for the next arrival. A mirror hangs on the stern for the one person who never turns away.
+369 When a reader laughs out loud, every head turns to see the spine of the book. A little title card now stands beside the most cheerful reader’s seat.
+370 Just one chair in the lighthouse diner faces away from the sea. Its view is a little window framing the cook at work stirring the pot.
+371 While the mill door is shut, the iron ring holding the blades hums low. A miller who kept imitating the sound became the bass voice of the town.
+372 Waiting out the rain on a train, passengers put on a puppet show with empty lunch boxes. When the sun came out, a letter asking for the ending stayed with the conductor.
+373 Flowers moved to the back during a storm bloomed so thickly the shop could barely open. A makeshift aisle leads in, asking visitors to bow a little lower at each step.
+374 An observer sketched a flash in the sky and a distant boom answered. The jagged line in the log is where the tip of the brush jumped.
+375 Window ornaments ring in time with the thunder. Trying to concentrate, an artisan wrapped them in cloth one at a time, leaving a curious white procession.
+376 Small vibrating panels under the seats help visitors uneasy with loud sounds. Some people come just to hear the drums through the soles of their feet.
+377 One night a delayed shipment led the growers to simmer a crate of pears into a sweet drink. They still use the ladle that served everyone in the waiting room.
+378 Crews stranded in port drew lots to decide who would sail first. They still tell of the winner passing the ticket to a boat in a hurry next door.
+379 An old story is read aloud only between claps of thunder. On the walk home the children fill in what happened during the rumbles.
+380 The diner seat farthest from the bright window has a box with a little light inside. Anyone frightened by the noise can open and close it at their own pace.
+381 Before sunset, everyone pitches in to fold the sacks drying by the windmill. The last one gets the first order slip for tomorrow.
+382 Each evening the kiosk collects newspapers folded on commuters’ knees. By morning the little squares of paper sit beneath freshly roasted sweet potatoes.
+383 A florist began pressing petals in cloth to save their fading colors. Give that cloth to the apprentice who struggles with bouquets and no one ties a finer bunch.
+384 The observatory curtains fold away from east to west in the order dusk falls. When the last comes down the glass reflects a face that has been waiting.
+385 A street-corner lamp holds only shards of orange glass. A plain box by day, it seems to give even the faraway town a rosy glow at dusk.
+386 Two people fold the orchestra banner until only the composer’s name shows. The players step behind it and bow slightly. That’s how the final performance ends.
+387 They gently slip the white bags off pears still warm from the westering sun. On the edge of each bag a sketch of a bend in a branch helps them meet again next year.
+388 Two sailors argued over folding a sail, then tried one method on each side. Both departures and returns got faster. The winner is still in doubt.
+389 A picture book in the tower is said to hold the colors of sunset even when opened again. It only works on the shelf directly opposite the window.
+390 The diner staff fold the long doorway curtain after counting the boats home. On days when one is missing a neighbor helps count again from the start.
+391 One by one, children grind wheat at a round table made from an old millstone. When the last child finishes, they all name the single loaf together.
+392 An old wheel laid on its side makes a great clock in the waiting room. At year’s end the regulars bring tickets to mark the hours for the coming year.
+393 A great hoop of vines frames the market entrance. This year a flower finally reached the top, put there by a child who once couldn’t reach it with both arms raised.
+394 A year’s work traced the sun’s path on the lookout floor. At the crossing, footprints left in different seasons line up exactly.
+395 At a crystal-rounding contest, one little stone slipped free and rolled halfway round the hall. The thick boot of an usher at the entrance brought it to a stop.
+396 The concert hall’s curved wall carries a whisper clear across the room. Just before curtain up, a quiet “You’ll be fine” reached unexpected ears. Several heads nodded.
+397 Ripe fruit forms a giant sun, sold one piece at a time from the edges in. The people who laid it out at dawn share the very last piece.
+398 Dozens of sailors left their grip on the circular rail around the workbench. Trace the whole ring and you’ll find equal numbers of left and right hands.
+399 One child tests how much a reader can finish on one circuit of the tower’s traveling bookshelf. The librarian keeps the bookmark for the inevitable second lap.
+400 Walk around the lighthouse landing and there’s a place where the sun rises twice. The first gleam comes from the harbor windows reflected on the sea.
+401 Break bread at the foot of the windmill and a gap reveals a sliver of the far bank. Here alone the seats rise in two tiers for those waving off the school boat.
+402 On days they polish the clear platform roof, the lunch boxes get little windows too. Their maker blushes at just how easy it is to spot a favorite side dish.
+403 The florist sets bright pots on clear saucers and waits for water to reach the bottom. Impatient customers tend the next pot along while they wait.
+404 A game caught on of looking down all the way to the observatory. The children discovered a long row of tiny star-shaped mosses beside the path.
+405 A half-polished telescope found a home at the crystal workshop on the hill. They say the first person to look through it caught the master opposite sticking out a tongue.
+406 The choir crouched in a row at the back of the stage so the audience could see the sea. That year even the horns of passing ships went into the score.
+407 Someone traces leaf shadows in pencil on the tissue wrapped around pears. Stick it to the window after eating and a little orchard grows in a distant town.
+408 Glasses on loan at the pier have a blue right lens and a clear left one. Once, two people argued over whether to watch the glittering waves or the boat beyond.
+409 Readers slip a transparent sheet into each book they return. Layer the sheets and strangers discover they paused at the same line. The conversation takes off.
+410 When the lighthouse shadow cuts straight across the table, the bowls brim with clear broth. The little fish painted on the bottom swim right through the shadow.
+411 Each windmill blade got a different color. Spinning, they looked white. “We match,” said the flour-covered baker, and no one has repainted them since.
+412 One minute before departure the attendant calls out the colors of the cars in order. Miss one and a child in the waiting room holds a breath until it’s called.
+413 Two shops sold the same flower under different color names. At dusk someone who bought both brought back a bouquet labeled “Halfway to Making Up.”
+414 Someone picks one of seven cloths to match the night sky and hangs it by the window till dawn. When the last indigo fades from sight, the café serves fresh pastries.
+415 Test pieces of polished crystal line the workshop window. In sunlight a narrow rainbow falls on the floor and the sweeper chases it from one end with a broom.
+416 Players take turns reading a child’s score written in colors. The very same orange brings a sunset to one mind and the fire under a kettle to another.
+417 Each picking height has its own basket color. Someone who claimed the high branches for years had to hurt a knee to learn how sweet the pears grew low down.
+418 The seven windsocks over the harbor were once torn sails on different boats. After a storm the crews shared their cloth, then each brought along a spare strip.
+419 Each floor stamps loans in a different ink. A reader who climbed to an unfamiliar shelf to collect all seven colors now writes book recommendations there.
+420 On soup day the vegetables cook by color. The server with the last purple course was nowhere to be found until a pot lid lifted and a giggle gave away the hiding place.
+421 One strand from the first dough and one from the last twist into a single long loaf. Each end tastes different. The middle marks where to swap.
+422 One bench serves passengers waiting for the last train and the first. A curious race has begun over who will reheat the hot-water bottle between them first.
+423 One pot pairs a day flower closing its petals with a night flower opening its own. Florists hurry across the street for the brief moment both are in bloom.
+424 The stargazer leaves one window ajar on the way out. The keeper of the town’s earliest birdsong records reads the wind from the width of the gap.
+425 A master trimmed lamp wicks short. An apprentice liked them long. Now both lamps stand outside the shop and customers choose the shadow they like best.
+426 Someone arriving for morning practice takes up the last note of the night orchestra. Even the morning it came out as a breath drew warm applause.
+427 They count the pears at dawn before the dew dries. On days the count goes up by one, the person who spotted a fruit in the shadows is the star of lunch.
+428 White thread marks a boat leaving in darkness, black a boat returning in daylight. A hat with both threads keeps the memory of a first solo round trip.
+429 The morning librarian tucked a paper sunrise into a book left open when the night librarian fell asleep. Now every loan near closing time comes with one.
+430 Only as the diner sign turns can you order both the night stew and the clear morning soup. Two regulars always sit together to trade half of each.
+431 Sugar crystals slip through holes in the baking mold and gleam on the stone counter. While they cool, customers join the stars without touching a single one.
+432 Lost buttons go on display sewn to black cloth. A loop of thread still marks the place where one big button waited three years for its owner.
+433 Sand brushed off shoes outside the greenhouse sparkles with mica. The florist’s child gathered up the glints and stuck them to the price tags of night flowers.
+434 On cloudy nights a club kicks pebbles into constellations. At the first sign of clear skies the observer looks a little wistful and goes back to the telescope.
+435 The jar of little stars made from workshop scraps is heavy in one hand. Almost empty after the first year, it filled as soon as an apprentice arrived.
+436 Sheet music scattered on the concert hall stairs. Played in the order the pages were found, it became the town’s little suite. One step still has a very long rest.
+437 Tiny early pears are simmered whole in syrup and threaded on a stick. Hold the empty stick up to the night sky to find the next little pear among the stars.
+438 Against a sail wet with sea spray the harbor lights break into tiny points. Every family photograph taken before departure captures a summer sky full of stars.
+439 A navy mat on the repair desk catches flakes of foil from old spines. Stars gathering along the edge tell you which years brought the thickest books.
+440 Little stars of dough finish the soup. Fish up one that sank to the bottom and the staff will lean over and say “Welcome home” to your spoon.
+441 Cooling off behind the mill, a baker fanned a fresh loaf with a big leaf. Now fans from all over town gather just as the bread comes out of the oven.
+442 People seeing off a train wave leafy tips at the windows. The breeze keeps waving long after they stop, keeping loneliness away until the train rounds the bend.
+443 A basket holds leaves stripped from cut flowers for anyone to take home. One customer came back with a bouquet of bare stems and asked for every leaf it could hold.
+444 For days the stargazers debated cutting a branch that blocked their view. They kept it and marked the dates when the moon would pass through the gap.
+445 The workshop tracing leaf veins on the backs of crystals keeps even the grooves cut by mistake. Turn the leaf upside down and someone finds a new road.
+446 At the front of the orchestra sits a player with two leaves to rub together. Only the rain piece calls for them, but the player takes a bow on sunny days too.
+447 Old baskets shield young pear leaves from strong winds. When one orchard ran out of baskets from the previous generation, another rolled over from next door.
+448 One day a green sail blended so well with the trees that everyone missed the boat’s return. Ever since, a big white butterfly rides the top of each homebound sail.
+449 After years of forgetting a young leaf pressed inside a bookmark, a reader went looking for the tree. The bookmark came home with two much bigger leaves.
+450 Leaf signs point to the coolest spots along the shady path to the lighthouse. A child helping at the diner turns them once in the morning and once at noon.
+451 One morning the windmill shimmered double beyond the oven. The miller boasted of doing twice the work and still gets teased for needing help to finish the giant loaf.
+452 Station staff take their time over puddles shimmering on the noon tracks. Once the water was real, and two of the stationmaster’s socks hung in the window to dry.
+453 A tiny hole in the awning sends a fleck of sunlight dancing over the flowers. When it comes to rest on a bud, the florist puts a little sign in that pot.
+454 Observers sketch each star’s quiver before checking the telescope. The shakiest drawing of all dates to a night when a cat stretched at their feet.
+455 A shop kept a pane that stretches faces. Even the most serious discussions end in giggles. A curtain goes up just on days when there’s a deal to be made.
+456 Clap on the stone steps in the blazing sun and an answer comes from uphill a moment later. A napper at the concert hall’s back door claps along, half asleep.
+457 White cloth spread to extend the shade hid the line between two orchards. Both families still split the cold treats made from fallen pears equally.
+458 A harbor child drew a boat floating above the horizon on a map. The mapmaker let it stay and added a tiny note, “At this height in the afternoons only.”
+459 A basement reading room open only on hot days holds nothing but stories of snow. After readers went back for light jackets, lap blankets appeared at the desk.
+460 The lighthouse diner once held a race to see whose ice bowl would melt first. Two people deep in conversation had great pools on their plates before anyone else.
+461 On afternoons when the sweep of the blades falls in time with the waves, the baker opens the back window. A longer spell of kneading makes a slightly bigger loaf by morning.
+462 One seat in the seaside waiting room faces away from the tracks. Sit there and you’ll be first to pick out a distant train between the sounds of the waves.
+463 Moving salt-shy flowers one row back left a narrow strip of space outside. Wave lovers took turns sitting there and soon the market had a rest stop.
+464 A notebook measures the time a star takes to cross the window in breaking waves. Just one stormy page has two huge words scrawled across it, “Lost count.”
+465 Little panes of glass match the blue of the sea at each tide height. The day a single pink pane joined them, everyone knew why the artisan had come home late.
+466 At the waterfront hall the bass player rests for each big wave. A calm tide means more work, so on quiet mornings the player brings two flasks.
+467 In the dappled shade of Surfside Orchard, a little awning keeps your letters dry. A little glass of juice quietly appears beside anyone still there after the rain.
+468 An expert can fold a sail into as many ridges as there were waves at sea, they say. A returning apprentice made just one. Everyone envied that calm passage.
+469 Every time the waves drown out the storyteller, the listeners take a step closer. On rough days they read the last line together, noses over the very same page.
+470 As the waves change their tune against the quay, the diner windows close one by one. The last stays a finger’s width open to hear the call of the homebound boat.
+471 Strings from flour sacks are braided into one long cord from mill to bakery door. A lost courier followed it all the way there before the sky grew light.
+472 Untie a station lunch box and a golden thread gleams inside the knot. Reluctant to cut such a discovery, many passengers ask the next seat for help.
+473 The florist measures an extra length of bouquet string around the customer’s wrist. The person who gives the flowers wears the only other knot just like it.
+474 When the star tracker’s thread snapped, a café apron grew a little shorter. The mender and the lender still come after closing time to see the same star.
+475 Slender gold frames join pieces of broken glass into a window. A year later, the person who broke the middle pane put the brightest color of all in its place.
+476 Trace the mending on the curtain to feel the size of the old stage. The first day a young actor could reach the edge, they secretly stretched up on tiptoe again.
+477 Pickers shoulder their pear baskets and take the long way round a dewy spiderweb. Even the champion of the shortcut walked out to see it at sunrise once.
+478 Sailors stitch the windows of their homes into their sails. When the boats gather in port at night, another little row of houses seems to light up offshore.
+479 At the end of a rebound book, the binder leaves a tiny loop of thread. The next reader returned the book with a few thoughts tied to the loop.
+480 Once each evening, noodles drying beneath the lighthouse turn gold in the setting sun. For children too eager to wait, the cook boils the little ends.
+481 When the baker made autumn leaf bread in summer, the regulars called it a little early. A lightly browned trial batch is now the summer favorite.
+482 At the end of the platform is a place where windblown leaves spin in circles. The station sweeper always leaves one last leaf to wait for the next train.
+483 From below, the flower price tags look like leaves. Ever since a very small customer said “It’s a forest here too,” the florist has drawn veins on every one.
+484 Shadows of trees in every season are carved into the lookout rail. Visitors who come for the summer stars find a reason to return when the leaves fall.
+485 Through the red pane, the street turns to autumn even in midsummer. The new owner tried a cooling blue, but the line soon formed at the red window again.
+486 The orchestra gathered mountains of paper to practice the sound of footsteps in leaves. The best sound came at cleanup. Next day the cleaner had a chair in the orchestra.
+487 One tree in the corner of the orchard always turns a little early. A brother and sister who moved far away still keep their date to eat the first pear under it.
+488 Sailors press a homecoming leaf in a book for the whole voyage. The longer the trip, the paler the leaf. Those who waved goodbye can tell at a glance.
+489 One spring book slipped onto a shelf of stories that begin in autumn. When a reader pointed it out, the librarian set both volumes side by side and showed the sequel.
+490 At the back of the diner, leaves seem to lie just beneath the wood of a table. When regulars give up a seat, they call the next person by the name of its leaf.
+491 Each morning a baker drew a sample of the crust for a friend away fixing the windmill. When the two flipped through the pages at last, they could see the heat of the oven.
+492 Passengers sent drawings one stop at a time to an attendant who dreamed of riding to the end of the line. On a rare day off, the attendant’s first drawing was of the station back home.
+493 An empty pot at the edge of the greenhouse lets seeds from far away rest awhile. When they sprout, the sender gets a drawing of the roots seen from beneath the pot.
+494 A step stool waits in line with the stargazers. Each person at the telescope glances at the height of the next and quietly sets the stool to the right step.
+495 After leaving the workshop, each apprentice sends back a pane in the color of their first window. Each year the little skylight gains a color new to the island.
+496 A little folding chair from a long-ago tour sits in the wings. When the last player takes a seat, even the audience knows that everyone is here.
+497 For each pear traveling far, the growers mark another on the same branch. When word of its arrival comes, they chill the twin and eat it that same evening.
+498 Harbor children entrusted an empty box to a boat with no return cargo. When they next lifted the lid, one child swore it smelled of a faraway beach.
+499 For letter writers at the top of the tower, someone turns the desk a little toward the window. In the fan of marks left by the chair legs lie all the old destinations.
+500 At Farwater Lighthouse, a mailbag means one more chair at the diner. Anyone looking up at the end of a letter has someone in that seat to talk to.

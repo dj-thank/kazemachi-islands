@@ -1,0 +1,165 @@
+/* Only one world owns the viewport and input at a time. */
+body.atPort>:not(#walking):not(#view):not(#skyPort):not(#boot):not(#social):not(#notice){display:none!important}
+#goHarbor{cursor:pointer;user-select:none;outline-offset:3px;color:var(--nav)}
+#goHarbor:hover,#goHarbor:focus-visible{outline:2px solid #0aa7a8;background:#f7ffff}
+#goHarbor #meta{font-size:0;letter-spacing:0}
+#goHarbor #meta:before{content:'↶ 大環港へ   ·   ' attr(data-number);font-size:11px;font-weight:bold;letter-spacing:.045em;white-space:pre;color:#007681}
+@media(max-width:870px){#goHarbor #meta:before{font-size:9px}}
+#skyPort{--harbor:#12364e;--portink:#007978;--pad:clamp(14px,1.85vw,36px);position:fixed;inset:0;pointer-events:none;color:var(--harbor);z-index:3;user-select:none}
+#skyPort :is(button,dialog,input){pointer-events:auto}
+#skyPort svg{width:21px;height:21px;flex:none;display:block}
+#skyPort .glass{background:#fffffff5;box-shadow:0 5px 20px #10506f13,0 1px 3px #00546f13;border:1px solid #cfe5ed;border-radius:18px}
+#skyPort button{padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;white-space:nowrap;touch-action:manipulation;min-height:40px}
+#skyPort button:hover{background:#e0f3f4;color:#005f69}
+#skyPort .sky-brand,#skyPort .sky-utilities{position:absolute;top:var(--pad);display:flex;align-items:center}
+#skyPort .sky-brand{left:var(--pad);padding:10px 19px 10px 11px;gap:10px}
+#skyPort .sky-brand .sky-emblem{width:46px;height:46px}
+.sky-brand>div>span,.sky-kicker{font-size:10px;font-weight:750;letter-spacing:.15em;color:var(--portink);display:block}
+.sky-brand strong{display:block;letter-spacing:.09em;font-weight:780;font-size:21px;line-height:1.45}
+#skyPort .sky-utilities{right:var(--pad);gap:3px;padding:5px}
+#skyPort .sky-utilities button,#closePier,#stepNext,#stepBack{width:41px}
+#portPause[aria-pressed=true]{background:#ffead0;color:#854409}
+#airTools{position:absolute;bottom:var(--pad);left:var(--pad);display:flex;align-items:flex-start;flex-direction:column;gap:8px}
+#portHint{color:#365870;text-shadow:0 1px 1px white;font-size:12px;border-radius:12px;background:#f6fcffde;padding:4px 10px;letter-spacing:.016em;font-weight:600}
+.sky-views,.sky-dest{display:flex;align-items:center;gap:3px}
+#skyPort .sky-views{padding:5px}
+#skyPort .sky-views button{padding:2px 13px;font-size:13px;min-height:46px}
+#skyPort .sky-views button:last-child{padding:2px 11px}
+#skyPort button[aria-current=true]{background:var(--portink);color:white}
+.sky-dest{position:absolute;right:var(--pad);bottom:var(--pad);gap:9px}
+#skyPort #chooseTown{box-shadow:0 7px 22px #10395730,0 1px 5px #1039571c;background:#103752;color:white;min-height:62px;padding:9px 13px 9px 21px;border-radius:19px;gap:21px;text-align:left}
+#skyPort #chooseTown:hover{background:#006e79}
+#chooseTown>span:last-child{width:36px;height:36px;border-radius:50%;background:#ffc343;color:#123852;display:grid;place-items:center}
+#portRange{font:700 10px/1.5 system-ui;letter-spacing:.16em;color:#9de5df;display:block}
+#chooseTown b{font-size:17px;line-height:1.44;letter-spacing:.1em}
+#skyPort #recentCity{color:#075f6e;background:#faffffff;padding:8px 14px;max-width:200px;border-radius:15px;box-shadow:0 2px 12px #18507917;border:1px solid #cfe5ed;overflow:hidden;text-overflow:ellipsis}
+#skyPort #recentCity:hover{background:#e2ffff}
+#portTip{position:absolute;z-index:2;padding:7px 12px;white-space:nowrap;transform:translate(-50%,-100%);background:#12364ef0;color:white;box-shadow:0 3px 16px #0e446827;border-radius:11px;font-size:13px;font-weight:750}
+#portTip::after{content:'';position:absolute;bottom:-6px;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#12364ef0;border-bottom:0}
+#deckTools,#pilotPanel{display:flex;align-items:center;gap:4px;padding:6px;position:absolute;left:50%;top:var(--pad);transform:translateX(-50%);max-width:94vw}
+#skyPort #walkAhead,#skyPort #exitStreet,#skyPort #holdPilot,#skyPort #stopPilot{padding:0 13px;font-size:13px}
+#skyPort :is(#walkAhead,#stopPilot){background:#124361;color:white}
+#skyPort :is(#walkAhead,#stopPilot):hover{background:#007d86}
+#pilotName{font-weight:750;font-size:13px;padding:0 9px;white-space:nowrap}
+.tripTrack{height:5px;width:72px;border-radius:8px;background:#d5e6e9;overflow:hidden}
+#pilotFill{display:block;border-radius:inherit;transform-origin:left;width:100%;height:100%;background:#00a49b}
+#skyPort.hiddenUi>*:not(#restorePort){display:none!important}
+#skyPort #restorePort{position:absolute;top:12px;right:14px;width:39px;min-height:39px;opacity:.48;border-radius:12px}
+#skyPort #restorePort:hover{opacity:.95}
+#pierDialog{margin:auto max(12px,var(--pad)) auto auto;background:#fffffffa;box-shadow:0 12px 80px #0c496c27;border-radius:25px;width:min(438px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 32px);padding:22px 21px 17px;color:inherit;border:1px solid #cde4ef;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#pierDialog::backdrop{background:#113b5836}
+.pier-heading,.pier-count,.pier-filter,.pier-tabs{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pier-heading{margin-bottom:14px}
+.pier-heading h2{font-size:22px;letter-spacing:.06em;margin:3px 0 0}
+#closePier{border:1px solid #ddebf1}
+#pierList{display:flex;flex-direction:column;gap:11px}
+.pier-filter{position:relative}
+.pier-filter span{position:absolute;left:13px;opacity:.7;pointer-events:none}
+#skyPort .pier-filter svg{width:17px;height:17px}
+#portSearch{width:100%;background:#f5fafb;border-radius:13px;border:1px solid #c6dfe7;height:45px;font-size:14px;padding:0 12px 0 39px}
+.pier-tabs{gap:2px;background:#eef6f8;border-radius:13px;padding:3px}
+#skyPort .pier-tabs button{font-size:12px;flex:auto;min-height:34px;border-radius:10px}
+.pier-count{padding:1px 5px;font-size:12px;font-weight:650;color:#466980}
+#sealSummary{color:#007b74}
+#harborResults{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;height:clamp(120px,calc(100dvh - 339px),550px);scrollbar-width:thin;scrollbar-color:#99beca #f4fafc}
+#skyPort .townEntry{gap:11px;min-height:62px;padding:6px 10px 6px 7px;flex:none;text-align:left;justify-content:flex-start;width:100%;white-space:normal}
+.townEntry img,.cityBadge{width:65px;height:48px;flex:none;border-radius:9px;object-fit:cover}
+.cityBadge{display:grid;place-items:center;font:800 12px system-ui;letter-spacing:.12em;color:white;background:#286782}
+.townEntry>div{flex:1;min-width:0}
+.townEntry strong,.townEntry em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.townEntry strong{font-size:14px;line-height:1.65}
+.townEntry em{font-size:11px;color:#4d6d80;line-height:1.5;font-style:normal;font-weight:500}
+.townEntry strong b{color:#007976;font:700 13px system-ui;margin-right:10px}
+.townEntry>span:last-child{font-size:14px;color:var(--portink)}
+#skyPort #skyAtlas{min-height:41px;color:var(--portink);border:1px solid #c5dfe6;font-size:13px}
+#skyPort #pierPlaces{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+#skyPort #pierPlaces button{flex-direction:column;align-items:flex-start;gap:6px;padding:13px 14px;border:1px solid #d6e7ed;min-height:77px}
+#skyPort #pierPlaces button svg{width:22px;color:#009896}
+#skyPort #pierPlaces button[aria-current=true] svg{color:white}
+#pierGuide{font-size:13px;user-select:text}
+#pierGuide p,#pierGuide dd{color:#426177;line-height:1.7}
+#pierGuide dt{font-weight:bold;margin-top:10px}
+#pierGuide dd{margin:2px 0 0}
+#pierGuide h3{font-size:16px;margin:4px 0}
+#pierGuide p{margin:7px 0 13px}
+#pierGuide kbd{font:650 12px system-ui;padding:1px 5px;border-radius:5px;border:1px solid #c7dee7;background:#f4fafb}
+#pierGuide .sky-note{font-size:12px;padding:10px 12px;border-radius:12px;background:#e8f6f7;margin:15px 0 0}
+.postmark{float:right;color:var(--portink)}
+@media(max-width:1025px){
+ #skyPort #recentCity{display:none}
+ #skyPort #pilotPanel,#skyPort #deckTools{top:calc(var(--pad) + 75px)}
+}
+@media(max-width:775px){
+ #skyPort{--pad:11px}
+ #skyPort .sky-brand{gap:6px;padding:7px 11px 7px 8px;border-radius:15px}
+ #skyPort .sky-brand .sky-emblem{width:35px;height:35px}
+ .sky-brand>div>span{font-size:8px;letter-spacing:.07em}
+ .sky-brand strong{font-size:16px}
+ #skyPort .sky-utilities{gap:0;padding:4px;border-radius:14px}
+ #skyPort .sky-utilities button{width:35px;min-height:35px}
+ #skyPort svg{width:18px;height:18px}
+ #skyPort .sky-views{padding:4px;gap:1px}
+ #skyPort .sky-views button{font-size:11px;min-height:46px;padding:2px 8px;flex-direction:column;gap:2px}
+ #portHint{font-size:11px}
+ #skyPort #chooseTown{padding:7px 11px 7px 13px;min-height:55px;gap:10px;border-radius:17px}
+ #chooseTown b{font-size:14px}
+ #chooseTown>span:last-child{width:28px;height:28px}
+ #skyPort #pilotPanel,#skyPort #deckTools{top:calc(var(--pad) + 57px)}
+ #skyPort #walkAhead,#skyPort #exitStreet,#skyPort #holdPilot,#skyPort #stopPilot{padding:0 10px;font-size:12px}
+ #pilotName{font-size:12px;padding:0 5px}
+ .tripTrack{width:46px}
+}
+@media(max-width:520px){
+ #skyPort{--pad:10px}
+ #airTools{width:calc(100% - 2 * var(--pad));align-items:center;gap:5px}
+ #skyPort .sky-views{width:100%;justify-content:space-around;border-radius:16px}
+ #skyPort .sky-views button,#skyPort .sky-views button:last-child{flex:1;padding:3px 4px;min-width:0}
+ #skyPort .sky-views button:last-child{flex:.71}
+ #skyPort .sky-views button:nth-child(3){flex:1.23}
+ #skyPort .sky-dest{bottom:calc(var(--pad) + 65px)}
+ #skyPort #chooseTown{min-height:49px;padding:6px 11px 6px 15px;gap:13px}
+ #airTools #portHint{align-self:flex-start;white-space:pre-line;max-width:calc(100vw - 168px);margin-bottom:4px;line-height:1.62;font-size:11px;background:#fff9}
+ #pierDialog{padding:17px 13px 12px;margin:auto}
+ #skyPort .pier-tabs button{font-size:11px}
+ #skyPort .townEntry{gap:7px}
+ #skyPort .townEntry img,#skyPort .cityBadge{width:53px;height:41px}
+ #pilotName{max-width:109px;text-overflow:ellipsis;overflow:hidden}
+ .tripTrack{display:none}
+ #portSearch{font-size:16px}
+ #skyPort #deckTools,#skyPort #pilotPanel{gap:2px;padding:4px}
+}
+@media(max-width:365px){
+ #skyPort .sky-utilities button{width:31px;min-height:34px}
+ #skyPort .sky-brand{gap:3px;padding:6px 9px 6px 5px}
+ #skyPort .sky-brand .sky-emblem{width:32px;height:32px}
+ #skyPort .sky-views button{font-size:10px}
+}
+@media(max-height:520px){
+ #skyPort{--pad:8px}
+ #portHint{display:none}
+ #skyPort .sky-brand{padding:5px 9px;gap:6px}
+ #skyPort .sky-brand .sky-emblem{width:32px;height:32px}
+ .sky-brand strong{font-size:15px}
+ .sky-brand>div>span{font-size:8px}
+ #skyPort .sky-utilities{padding:3px}
+ #skyPort .sky-utilities button{width:34px;min-height:34px}
+ #skyPort .sky-views{padding:3px;gap:1px}
+ #skyPort .sky-views button{min-height:36px;font-size:11px;padding:2px 7px;gap:3px;flex-direction:row}
+ #skyPort .sky-views button:last-child{padding:2px 5px}
+ #skyPort .sky-views button svg{width:16px;height:16px}
+ #skyPort #deckTools,#skyPort #pilotPanel{top:calc(var(--pad) + 48px);padding:3px}
+ #skyPort #deckTools button,#skyPort #pilotPanel button{min-height:32px}
+ #skyPort #chooseTown{min-height:44px;padding:5px 10px 5px 14px;gap:12px}
+ #portRange{display:none}
+ #skyPort #recentCity{display:none}
+ #pierDialog{padding:12px 14px;border-radius:16px}
+ .pier-heading{margin-bottom:8px}
+ .pier-heading h2{font-size:16px;margin-top:0}
+ #pierTitle,.pier-heading>div{display:inline-block}
+ .sky-kicker{display:none}
+ #pierList{gap:7px}
+ #harborResults{height:max(79px,calc(100dvh - 251px))}
+ #portSearch{height:34px}
+ #skyPort #skyAtlas{min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){#skyPort button{transition:none}}

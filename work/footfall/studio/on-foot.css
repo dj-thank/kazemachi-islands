@@ -1,0 +1,271 @@
+/* The game has two older HUDs, both tied to their own camera. Keep their
+   layout and focus out of the way until the normal camera is restored. */
+body.onFoot:not(.inChat)>:not(#view):not(#walking):not(#boot),body.onFoot.inChat>:not(#view):not(#walking):not(#boot):not(#social):not(#notice){display:none!important}
+body.onFoot.inChat #walking{visibility:hidden}
+body.onFoot.inChat #view{cursor:default!important}
+body.onFoot.inChat #social:not([hidden]){position:fixed;display:flex;flex-direction:column;right:max(13px,env(safe-area-inset-right));top:max(13px,env(safe-area-inset-top));bottom:max(13px,env(safe-area-inset-bottom));overflow:auto;width:min(416px,100vw - 26px);padding:16px;max-height:none;margin:0;z-index:14;border-radius:22px;box-shadow:0 8px 38px #00233c33}
+body.onFoot.inChat #social #log{max-height:none}
+#social #radioCall{display:none}
+body.inChat #social #radioCall{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;background:#e4f7f0;color:#08605a}
+#social #radioCall span{font-size:12px;font-weight:650;margin-right:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#social #radioCall button{font-weight:650;color:#00605c;border-radius:10px;padding:7px 10px;white-space:nowrap}
+#social #radioCall #radioBack{color:white;background:#047972}
+body.onFoot.inChat #notice:not([hidden]){display:block!important;z-index:16;pointer-events:none;bottom:12px;top:auto;left:50%;transform:translateX(-50%);max-width:min(94vw,340px);text-align:center}
+@media(max-width:490px),(max-height:520px){
+ body.onFoot.inChat #social:not([hidden]){right:8px;top:8px;bottom:8px;width:min(385px,100vw - 16px);padding:11px;gap:5px}
+ #social #radioCall button{font-size:11px;padding:6px}
+}
+body.onFoot #view{touch-action:none;cursor:grab!important;outline:none}
+body.onFoot #view:active{cursor:grabbing!important}
+#walking {--p:clamp(12px,1.78vw,29px);position:fixed;inset:0;pointer-events:none;z-index:9;color:#15374a;font-family:"Yu Gothic UI","Hiragino Sans","Meiryo",system-ui,sans-serif;user-select:none;-webkit-user-select:none;line-height:1.42}
+#walking button,#walking input,#footMenu,#footPad{pointer-events:auto}
+#walking button{min-height:38px;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:7px;padding:7px 11px;border-radius:13px;font-weight:700;font-size:13px;color:#14384a;letter-spacing:.02em}
+#walking button:hover{background:#dff4f0;color:#00776e}
+#walking button:focus-visible,#walking input:focus-visible{outline:3px solid #009e99;outline-offset:2px}
+#walking button:active{transform:translateY(1px)}
+#walking svg{display:block;flex:none}
+#walking button svg{width:19px;height:19px}
+#walking button>span{line-height:1.38}
+#walking .fpGlass,#footMapBox{color:#12364c;background:rgba(255,255,255,.953);border:1px solid rgba(164,205,218,.68);box-shadow:0 4px 18px #0931511c,0 1px 4px #082b4016;border-radius:18px}
+#footPlace,#footActions,#footBack{position:absolute;display:flex;align-items:center}
+#footPlace{top:max(var(--p),env(safe-area-inset-top));left:max(var(--p),env(safe-area-inset-left));gap:10px;padding:9px 18px 9px 10px}
+#footPlace b{display:block;font-size:18px;letter-spacing:.055em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+#footPlace small,#footMenu small{display:block;font-size:11px;letter-spacing:.114em;color:#00786e;font-weight:700}
+#footMark{width:41px;height:41px}
+#footActions{top:max(var(--p),env(safe-area-inset-top));right:max(var(--p),env(safe-area-inset-right));gap:1px;padding:5px}
+#footRate{font:700 10px system-ui,sans-serif;letter-spacing:.038em;color:#08796f;white-space:nowrap;padding:2px 13px 2px 8px;border-right:1px solid #cce1e6;margin-right:3px}
+#footRate b{font-size:16px;letter-spacing:0;font-variant-numeric:tabular-nums;color:#12364b}
+#walking #footLight{color:#b86209}
+#walking #footBack{font-size:12px;border-radius:13px;top:calc(max(var(--p),env(safe-area-inset-top)) + 70px);left:max(var(--p),env(safe-area-inset-left))}
+#footDot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.7px #164358bb,0 1px 5px #0d2f3f80}
+#footMapBox{position:absolute;left:max(var(--p),env(safe-area-inset-left));bottom:max(var(--p),env(safe-area-inset-bottom));width:clamp(108px,10.8vw,158px);aspect-ratio:1/1;overflow:hidden;background:#effcfc;border:4px solid #fff;border-radius:50%}
+#footMap{width:100%;height:100%;display:block;position:absolute;inset:0}
+#footBottom{position:absolute;bottom:max(var(--p),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:12px;align-items:center}
+#walking #footHelp{display:flex;align-items:center;border-radius:17px;gap:14px;padding:6px 16px 6px 6px;transition:opacity .2s}
+#walking #footHelp>span{display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;font-weight:700}
+#walking kbd{background:#f1f7f8;border:1px solid #c6dbe1;border-bottom-width:2px;border-radius:6px;padding:3px 5px;font:700 12px/1.15 system-ui,sans-serif;color:#285169}
+#walking #footLock{font-size:12px;min-height:32px;border-radius:11px;color:#006c65;background:#ddf7f1}
+#walking #footAct{color:white;background:#12384e;border:1px solid #edf9ffad;box-shadow:0 5px 18px #102d4933;padding:10px 15px;gap:11px;border-radius:24px;min-height:47px;line-height:1.4;font-size:14px}
+#walking #footAct:hover{background:#08596a}
+#walking #footAct kbd{padding:4px 7px;color:#193747;background:#ffbf38;border-color:#ffbf38;min-width:23px;border-radius:7px;letter-spacing:0}
+#walking #footNum{letter-spacing:.08em;font:700 12px/1 system-ui;color:#a3e8df}
+#walking #footNum:empty,#walking #footTouch,#walking[data-input=touch] #footHelp,#walking[data-input=touch] #footAct kbd,#walking[data-input=touch] #footMapBox,#walking[data-quiet] #footHelp,#walking[data-clean] #footMain{display:none}
+#walking[data-input=touch] #footTouch{display:block}
+#footMessage{position:absolute;top:22%;left:50%;transform:translateX(-50%);padding:9px 20px;background:#12384eef;color:#fff;border-radius:24px;font-weight:700;font-size:13px;max-width:min(86vw,480px);text-align:center}
+#walking #footPad,#walking #footJump{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));user-select:none;touch-action:none;border-radius:50%;backdrop-filter:blur(4px)}
+#footPad{left:max(21px,env(safe-area-inset-left));width:116px;height:116px;border:2px solid #ffffffe8;background:#16394a33;box-shadow:inset 0 1px 8px #09395245,0 3px 12px #10334e1f;display:grid;place-items:center}
+#footPad:before{content:"";position:absolute;inset:10px;border-radius:50%;border:1.8px dashed #ffffffae}
+#footKnob{width:47px;height:47px;border:4px solid white;background:#008f87d9;box-shadow:0 2px 7px #163a504d;border-radius:50%}
+#walking #footJump{right:max(25px,env(safe-area-inset-right));width:65px;height:65px;color:#006962}
+#walking #footJump svg{width:29px;height:29px}
+#footSwipe{position:absolute;right:25px;bottom:111px;background:#15384bd4;color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:6px 11px}
+#walking[data-quiet] #footSwipe{display:none}
+#walking[data-input=touch] #footBottom{bottom:44px;left:calc(50% + 20px)}
+#walking[data-input=touch] #footAct{font-size:13px;min-height:43px}
+#footMenu{position:fixed;inset:0;margin:auto;width:min(495px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:none;border-radius:25px;padding:21px 23px 16px;box-shadow:0 15px 75px #0c2e4845;color:#16384b;background:#fff;scrollbar-width:thin}
+#footMenu::backdrop{background:#052d465c;backdrop-filter:blur(4px)}
+#footMenu header,#footMenu footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#footMenu h2{font-size:22px;letter-spacing:.055em;line-height:1.5;margin:3px 0 0}
+#walking #footClose{border-radius:50%;background:#eff6f8;padding:9px}
+#footTabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:#eef5f6;padding:4px;border-radius:14px;gap:3px;margin:17px 0}
+#footTabs button{min-height:33px;font-size:13px;color:#315466}
+#footTabs button[aria-pressed=true]{background:#fff;color:#00756f;box-shadow:0 1px 4px #0c435422;border-radius:11px}
+#footSpots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#footSpots button{border:1px solid #d7e6eb;display:flex;justify-content:flex-start;padding:10px 13px;gap:11px;text-align:left}
+#footSpots button svg{width:26px;height:26px;color:#00847d}
+#footSpots small,#footPlaces small{font-size:11px;color:#547489;letter-spacing:.015em;font-weight:500}
+#footSpots b{font-size:14px;letter-spacing:.045em}
+#footSearchBar{display:flex;gap:8px;align-items:center;background:#f6f9fa;color:#46677b;border:1px solid #cfe2e9;border-radius:12px;padding:3px 12px;margin:18px 0 8px}
+#footSearch{min-width:0;flex:1;border:0;background:transparent;font-size:14px;padding:8px 0;color:#16384b;outline-offset:2px}
+#footCount{font-size:12px;white-space:nowrap;font-weight:700}
+#footPlaces{max-height:clamp(138px,26dvh,268px);min-height:98px;overflow-y:auto;overscroll-behavior:contain;padding-right:3px;scrollbar-color:#82bcbb transparent;scrollbar-width:thin}
+#footPlaces button{display:flex;justify-content:flex-start;width:100%;gap:12px;padding:9px 11px;text-align:left}
+#footPlaces button small{margin-left:auto;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:right;min-width:0}
+#footPlaces button b{overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:53%}
+#footPlaces button[data-done] i::after{content:"✓";color:#007c68;margin-left:4px}
+#walking #footMapBox{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#footMapBox:focus-visible{outline:3px solid #f8aa14;outline-offset:2px}
+#walking #footMenu[data-chart]{width:min(634px,calc(100vw - 24px))}
+#footMenu .skyChartLegend,#footMenu .chartGuide,#footMenu .skyChartTrip{display:flex;justify-content:space-between;gap:10px;align-items:center;line-height:1.5}
+#footMenu .skyChartLegend{font-size:12px;font-weight:700;letter-spacing:.025em;margin-bottom:9px}
+#skyChartCount{font:700 12px system-ui;color:#0d776e;white-space:nowrap}
+.skyChartGlass{overflow:hidden;position:relative;background:#0a3547;border-radius:18px}
+#airMap{display:block;width:100%;height:clamp(210px,min(46dvh,100dvh - 425px),452px);touch-action:none;cursor:crosshair;outline-offset:-4px}
+#airMap:focus-visible{outline:2px dashed #77ffdc;border-radius:18px}
+#footMenu .magnify{position:absolute;top:13px;right:12px;display:grid;gap:6px;pointer-events:none}
+#walking .magnify button{font-size:19px;min-height:34px;width:34px;background:#f4fdffed;padding:0;border-radius:50%;color:#123b4c}
+#walking .magnify button:disabled{opacity:.45}
+#footMenu .chartGuide{font-size:12px;color:#496873;margin:6px 0 10px}
+#footMenu .chartGuide>div{display:flex;gap:5px}
+#footMenu .chartGuide button{padding:6px 10px;font-size:12px;min-height:31px;background:#eff6f7;color:#00716b;border-radius:10px}
+#footMenu .skyChartTrip{padding:11px 15px;background:#e6f6f3;border-radius:16px;margin:9px 0 13px}
+#footMenu .skyChartTrip>div:first-child{display:grid;grid-template-columns:1fr;gap:2px;align-items:center;min-width:0}
+#footMenu .skyChartTrip :is(b,span){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#footMenu .skyChartTrip b{font-size:16px}
+#footMenu .skyChartTrip span{color:#426774;font-size:12px}
+#footMenu .skyChartTrip small{color:#06756d;font:700 12px system-ui;letter-spacing:.01em}
+#walking #skyChartGo{background:#00796e;color:white;padding:10px 16px;border-radius:13px}
+#walking #skyChartGo:hover{background:#065956}
+#walking .chartButtons{display:flex;flex:0 0 auto;align-items:stretch;gap:6px}
+#walking #skyChartPin{font-size:13px;color:#096961;border:1px solid #63b4a6;background:white;padding:9px 12px;white-space:nowrap;border-radius:13px}
+#walking #skyChartPin:hover{background:#cbf9e8}
+#walking #skyChartPin[hidden]{display:none}
+@media(max-width:570px),(max-height:575px){
+ #walking .chartButtons{display:grid;gap:4px}
+ #walking .chartButtons :is(#skyChartPin,#skyChartGo){min-height:32px;font-size:12px;padding:5px 11px;justify-content:center}
+ #walking #footChartBody #airMap{height:clamp(205px,min(46dvh,100dvh - 398px),414px)}
+}
+@media(max-width:440px){
+ #walking #footTabs button{font-size:12px;padding-inline:2px}
+ #walking .skyChartLegend,#walking #skyChartCount,#walking .chartGuide{font-size:10px}
+ #walking .skyChartTrip{padding:10px;gap:7px}
+ #walking .skyChartTrip b{font-size:14px}
+ #walking .skyChartTrip span,#walking .skyChartTrip small{font-size:11px}
+ #walking #skyChartGo{font-size:12px;padding:9px}
+ #walking #footPlaces button{gap:8px;padding:8px 5px;font-size:12px}
+ #walking #footPlaces small{font-size:10px}
+ #walking .chartGuide button{font-size:11px;padding:5px 7px}
+}
+@media(max-height:575px) and (min-width:545px){
+ #walking #footChartBody:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:8px 12px;align-items:start}
+ #walking .skyChartGlass{grid-column:1;grid-row:1/4}
+ #walking .skyChartLegend,#walking .chartGuide,#walking .skyChartTrip{grid-column:2;margin:0;flex-direction:column;align-items:start;gap:5px}
+ #walking .skyChartTrip{overflow:hidden;padding:9px}
+ #walking .skyChartTrip>div:first-child{max-width:100%}
+ #walking #footChartBody #airMap{height:248px}
+ #walking #skyChartGo{font-size:12px;min-height:32px;padding:6px 12px;width:100%}
+}
+#footPlaces button i{font:bold 12px/1 system-ui;background:var(--tint);border-radius:7px;padding:7px 8px;letter-spacing:.05em}
+#footMenu [aria-current=true]{background:#e2f6f2;color:#006c69}
+#footPlaces p{font-size:13px;color:#537189;text-align:center;margin:20px 0}
+#footCommands{display:grid;grid-template-columns:1fr 1fr;gap:8px 11px;font-size:13px}
+#footCommands p{margin:0 0 5px;grid-column:1/-1;line-height:1.72;color:#325a70}
+#footCommands b{display:inline-block;width:54px;color:#00756f;font:700 13px system-ui,sans-serif}
+.footSetting{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-size:13px;font-weight:700}
+.footSetting input{flex:1;min-width:45px}
+.footSetting output{width:47px;text-align:right}
+#footMenu input{accent-color:#00857b;user-select:auto}
+.footChecks{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;gap:9px;line-height:1.6}
+.footChecks label{font-size:13px;display:flex;align-items:center;gap:7px}
+.footChecks input{width:16px;height:16px;margin:0}
+#footQuick{margin:14px 0 0;display:flex;gap:3px;flex-wrap:wrap}
+#footQuick button{color:#00756f;background:#ebf7f5}
+#footMenu footer{margin-top:14px;padding-top:12px;border-top:1px solid #dce9ed}
+#walking #footResume{color:white;background:#0a776f;padding:9px 19px;min-height:42px}
+#walking #footResume:hover{background:#095551}
+#walking #footMenu button:focus-visible{outline:2px solid #009388;outline-offset:-2px}
+#walking [hidden]{display:none!important}
+#walking #footMenu:not([open]){display:none}
+#footStartTown{font:bold 12px system-ui;color:#007d75;letter-spacing:.04em}
+#skyPort #footStart{color:#006e66;background:#dcf6f1;font:bold 12px system-ui}
+#footStartTown,#footStart{touch-action:manipulation}
+@media (max-width:950px){
+ #walking #footHelp{gap:8px;padding-right:10px}
+ #walking #footHelp>span:last-child{display:none}
+ #footMapBox{width:94px}
+}
+@media (max-width:720px){
+ #walking #footHelp>span:nth-child(n+3){display:none}
+ #footActions button span{display:none}
+ #footActions button{padding:7px 9px}
+ #footPlace{padding:7px 10px;gap:6px}
+ #footPlace b{font-size:15px;max-width:34vw}
+ #footPlace small{font-size:10px;letter-spacing:.03em}
+ #footMark{width:32px;height:32px}
+ #footActions{padding:4px}
+ #footBack{top:calc(var(--p) + 59px)!important}
+}
+@media (max-width:540px){
+ #walking{--p:9px}
+ #footActions button{min-height:34px;padding:7px}
+ #footRate{padding:1px 7px 1px 5px;font-size:9px}
+ #footRate b{font-size:13px}
+ #footPlace{gap:5px;padding:6px 9px 6px 7px;max-width:calc(100% - 202px)}
+ #footPlace b{max-width:calc(100vw - 259px);font-size:14px}
+ #footPlace small{font-size:9px;letter-spacing:0;white-space:nowrap}
+ #footMapBox{width:76px;bottom:83px}
+ #footBottom{bottom:12px}
+ #walking[data-input=touch] #footBottom{bottom:154px;left:50%}
+ #walking #footHelp{padding:5px 9px 5px 5px}
+ #footSpots button{padding:7px 9px;gap:7px}
+ #footSpots button svg{width:20px;height:20px}
+ #footSpots b{font-size:13px}
+ #footMenu{padding:16px 14px}
+ #footCommands{font-size:12px;gap:7px}
+ #footCommands b{width:48px;font-size:12px}
+ #footSearch{font-size:16px}
+ #footMenu h2{font-size:19px}
+ #footTabs{margin:11px 0}
+ #footMenu footer{margin-top:9px;padding-top:10px}
+ #walking #footMenu footer button{padding:7px 11px}
+ #footQuick button{font-size:12px;padding:7px}
+ #footStartTown{padding:6px 5px;font-size:11px}
+}
+@media(max-width:374px){
+ #footMark{display:none}
+ #footPlace{max-width:calc(100vw - 184px);padding:6px 10px}
+ #footPlace b{max-width:calc(100vw - 208px)}
+ #footRate{font-size:8px}
+ #footQuick button svg{display:none}
+ #footSpots button{gap:5px;padding:7px}
+ #footSpots button svg{width:18px;height:18px}
+ #footCommands div{font-size:11px}
+}
+@media(max-height:490px){
+ #walking{--p:8px}
+ #footPlace{padding:5px 10px 5px 6px;gap:6px}
+ #footPlace small{font-size:9px}
+ #footPlace b{font-size:14px}
+ #footMark{width:32px;height:32px}
+ #footActions{padding:3px}
+ #footActions button{min-height:32px;padding:5px 8px;font-size:12px}
+ #footActions button span{display:none}
+ #walking #footBack{top:59px!important}
+ #footRate b{font-size:14px}
+ #footMapBox{width:73px}
+ #walking #footHelp{gap:6px;padding:3px 6px 3px 4px}
+ #walking #footHelp>span:nth-child(n+3){display:none}
+ #walking #footAct{font-size:12px;min-height:37px;padding:5px 12px}
+ #footBottom{gap:6px}
+ #walking #footPad{width:98px;height:98px;bottom:13px}
+ #walking #footJump{width:56px;height:56px;bottom:14px}
+ #walking[data-input=touch] #footBottom{bottom:17px;left:50%}
+ #footSwipe{bottom:84px}
+ #footMenu{padding:13px 16px}
+ #footMenu header small{display:none}
+ #footMenu h2{font-size:17px}
+ #footTabs{margin:8px 0}
+ #footSpots button{padding:6px}
+ #footSpots small{display:none}
+ #footSearchBar{margin:8px 0 4px}
+}
+@media(max-width:375px){
+ #walking[data-input=mouse] #footMapBox{bottom:143px;width:67px}
+}
+@media(min-height:490px){
+ #walking[data-input=touch] #footMapBox{display:block;top:auto;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 129px);right:auto;left:max(var(--p),env(safe-area-inset-left));width:clamp(68px,18vw,116px);border-width:3px}
+}
+@media(max-width:600px) and (min-height:490px){
+ #walking[data-input=touch] #footMapBox{left:max(var(--p),env(safe-area-inset-left));bottom:218px}
+}
+@media(max-width:440px) and (max-height:490px){
+ #walking #footPad{left:10px;width:76px;height:76px}
+ #walking #footKnob{width:33px;height:33px}
+ #walking #footJump{right:11px;width:48px;height:48px}
+ #walking #footJump svg{width:23px;height:23px}
+ #walking[data-input=touch] #footBottom{max-width:calc(100% - 166px);left:calc(50% + 13px)}
+ #walking[data-input=touch] #footAct{max-width:100%;font-size:12px;padding:5px 9px;gap:6px}
+ #walking[data-input=touch] #footDest{overflow:hidden;text-overflow:ellipsis}
+ #footSwipe{bottom:74px;right:11px;font-size:10px}
+}
+@media(max-width:342px){
+ .controls button:not(#chat){min-width:25px;padding-inline:3px}
+}
+@media(min-width:661px) and (max-width:870px) and (max-height:560px){
+ #goHarbor{top:5px;padding-block:5px}
+}
+@media(min-width:871px) and (max-height:445px){
+ #goHarbor{top:9px;padding-block:4px}
+}
+@media(prefers-reduced-motion:reduce){#walking *{transition:none!important}}
+

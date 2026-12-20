@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+scripts/Kazemachi-Voice/
+*.part
+*.wav
+*.gguf
+*.dll
+*.exe
+*.zip
+.env*

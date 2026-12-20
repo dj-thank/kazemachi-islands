@@ -1,0 +1,51 @@
+#walking[data-yo-duet] #yo-player{
+ inset:0;padding:0;background:linear-gradient(180deg,#07173282,transparent 28%,transparent 55%,#070f2cbe);
+ pointer-events:none;display:block
+}
+#walking #yo-duet{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:var(--yo-pad) var(--yo-pad) var(--yo-safe);color:#fff9e2;box-sizing:border-box}
+#walking #yo-duet header{display:flex;justify-content:space-between;gap:17px;align-items:flex-start;text-shadow:0 1px 5px #011020}
+#walking #yo-duet header small{color:#ffe588;letter-spacing:.083em;font-size:.802rem;font-weight:670;display:block}
+#walking #yo-duet header b{display:block;letter-spacing:.04em;font:620 clamp(22px,2.37vw,44px)/1.37 var(--yo-serif)}
+#walking #yo-duet .yo-duet-options,#walking #yo-duet footer,#yo-pads,#yo-curtain,#yo-motif{display:flex;align-items:center;justify-content:center;gap:9px}
+#walking #yo-duet footer{flex-direction:column;gap:8px}
+#walking #yo-duet button{pointer-events:auto}
+#yo-motif{filter:drop-shadow(0 2px 9px #1a0c3370)}
+#yo-motif i{height:36px;min-width:49px;display:grid;place-items:center;font:710 .854rem/1 var(--yo-text);letter-spacing:.047em;background:#0d2041eb;padding:2px 8px;color:var(--brass);border:1px solid color-mix(in srgb,var(--brass) 67%,#432350ad);border-radius:12px}
+#yo-motif i[data-voice=past]{color:#121d36;background:var(--brass)}
+#yo-motif i[data-voice=now]{background:var(--brass);color:#141536;box-shadow:0 0 0 2px #fff8df,0 0 24px var(--brass)}
+#yo-solo{font-size:.981rem;letter-spacing:.05em;font-weight:620;color:#fffcea;text-shadow:0 2px 4px #080525,0 1px 12px #051436}
+#walking #yo-pads button[data-yo^="tone-"]{transition:none;font:690 1.1rem/1.1 var(--yo-text);display:flex;align-items:center;justify-content:center;gap:10px;min-width:126px;border-radius:24px;border-color:var(--brass);color:var(--brass);background:#101c40db;text-shadow:none;box-shadow:0 3px 0 color-mix(in srgb,var(--brass) 66%,#0c193ad9);min-height:53px}
+#walking #yo-pads button[data-yo^=tone-]:not([aria-disabled=true]):hover,#walking #yo-pads button[data-yo^=tone-].on{color:#0d1831;background:var(--brass);box-shadow:0 0 38px color-mix(in srgb,var(--brass) 58%,transparent)}
+#walking #yo-pads button[aria-disabled=true]{cursor:default}
+#walking #yo-pads #yo-repeat{font-size:.872rem;min-height:53px;border-color:#aebacf95}
+#walking #yo-curtain button{font-size:1rem;min-height:51px;padding:13px 27px;letter-spacing:.039em}
+#walking #yo-curtain button:last-child{background:#ffe09b;color:#281f35;border-color:#fff6e0a6}
+@media(max-width:660px){
+ #walking #yo-duet header{gap:9px}
+ #walking #yo-duet header small{font-size:.636rem}
+ #walking #yo-duet header b{font-size:1.1rem;line-height:1.32}
+ #walking #yo-duet .yo-duet-options{gap:5px}
+ #walking #yo-duet .yo-duet-options button{font-size:.787rem;padding:9px 12px;min-height:42px}
+ #walking #yo-pads button[data-yo^="tone-"],#walking #yo-pads #yo-repeat{min-width:0;flex:1;padding:9px 6px;min-height:48px;font-size:.88rem;gap:3px;white-space:nowrap}
+ #walking #yo-pads{width:100%;gap:6px}
+ #walking #yo-pads kbd,#walking #yo-pads svg{display:none}
+ #yo-solo{font-size:.842rem}
+ #walking #yo-curtain button{font-size:.896rem;padding:11px 21px;min-height:48px}
+ #yo-motif i{min-width:40px;height:30px;font-size:.813rem}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #walking #yo-duet header b{font-size:1.054rem}
+ #walking #yo-duet header small{font-size:.716rem}
+ #walking #yo-duet footer{display:grid;grid-template-columns:1fr auto;justify-content:space-between;gap:7px}
+ #walking #yo-duet #yo-motif{grid-column:1;grid-row:1;justify-self:start;gap:5px}
+ #yo-motif i{min-width:38px;height:26px;font-size:.749rem}
+ #yo-pads,#yo-curtain{grid-column:2;grid-row:1/3;gap:6px}
+ #walking #yo-pads button[data-yo^=tone-],#walking #yo-pads #yo-repeat,#walking #yo-curtain button{min-width:69px;min-height:41px;font-size:.87rem;padding:8px 14px}
+ #walking #yo-pads svg,#walking #yo-pads kbd{display:none}
+ #yo-solo{grid-column:1;grid-row:2;font-size:.82rem;letter-spacing:0}
+}
+@media(max-width:364px){
+ #walking #yo-duet [data-yo=camera]{display:none}
+ #walking #yo-curtain button{font-size:.8125rem;padding:10px 15px}
+}
+#walking #yo-duet [hidden]{display:none!important}

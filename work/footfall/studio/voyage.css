@@ -1,0 +1,69 @@
+/* Interaction cues. The old photo and deck layouts continue to own their space. */
+.guide{width:min(536px,94vw);max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+#preferences{display:grid;gap:7px;padding:12px;background:#f0f6f8;border-radius:14px}
+#preferences label,#soloTrip{font-weight:700;cursor:pointer}
+#preferences input{accent-color:#00777d;vertical-align:middle;width:17px;height:17px}
+#sound[aria-pressed="true"]{color:#8d3042;background:#ffedf0}
+#social .offlineOnly{display:none!important}
+.joinMode{display:flex;align-items:center;gap:9px;line-height:1.48}
+#soloTrip{flex-shrink:0;min-height:34px;padding:5px 10px;border-radius:12px;font-size:12px;background:#e4f5f3;color:#006360;border:1px solid #b7deda}
+#soloTrip[aria-pressed="true"]{background:#153f56;color:white}
+#soloInfo{font-size:11px;color:#405b70}
+#people button{display:grid;grid-template-columns:33px auto;align-items:center;text-align:left;gap:0 7px;flex-shrink:0}
+#people button img{grid-row:span 2}
+#people button small{font-size:11px;line-height:1.4;letter-spacing:0;color:#00676a}
+#people button span,#people button small{display:block;white-space:nowrap;max-width:min(220px,60vw);text-overflow:ellipsis;overflow:hidden}
+#people button:hover,#people button:focus-visible{background:#e6f8f9}
+@media(max-height:560px){.joinMode{gap:6px}#soloInfo{max-width:100%;line-height:1.35}#soloTrip{padding:4px 6px}#social{display:block}#social>:not([hidden]){margin-bottom:5px}#social #log{max-height:165px}}
+
+
+#travel #homeward{background:#153852;color:white;white-space:nowrap;border:1px solid #f5feff}
+#travel #homeward:hover{background:#006167}
+#pinStem{position:fixed;pointer-events:none;height:2px;background:#163d57;transform-origin:left center;z-index:1;box-shadow:0 0 0 1px #ffffffd9}
+#pinStem::before{content:"";position:absolute;left:0;top:50%;width:9px;height:9px;transform:translate(-50%,-50%);background:#ffcd56;border:3px solid #103b52;box-shadow:0 0 0 1px white;border-radius:50%}
+#landHere,#finishFlight{position:fixed;z-index:2;transform:translate(-50%,-50%);border-radius:18px;background:#12374e;color:white;border:2px solid white;box-shadow:0 3px 10px #07355240;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12px;line-height:1.1;font-weight:750;min-height:34px;gap:4px;padding:3px 11px 3px 5px}
+#landHere{left:clamp(44px,var(--x,50%),100vw - 44px);top:clamp(24px,var(--y,50%),100dvh - 24px)}
+#landHere.skyLabel{left:clamp(min(135px,45vw),var(--x,50%),100vw - min(135px,45vw))}
+#landHere:hover,#finishFlight:hover{background:#005e66}
+#landHere svg{width:19px;height:23px;flex-shrink:0}
+#landHere.skyLabel{border-radius:22px;min-height:45px;padding:6px 17px 6px 9px;font-size:14px;letter-spacing:.03em}
+#landHere.skyLabel svg{width:24px;height:28px}
+#landHere.offAxis{border-style:dashed}
+#landHere.offAxis::after{content:'';width:13px;height:13px;background:#ffdb69;clip-path:polygon(0% 5%,100% 50%,0 95%,25% 50%);transform:rotate(var(--angle,0rad));margin-left:2px}
+#landHere.offAxis svg{display:none}
+#landHere.offAxis{padding-left:12px}
+#finishFlight{left:50%;bottom:10%;min-height:44px;font-size:15px;padding:7px 17px}
+#landHere:focus-visible,#homeward:focus-visible,#finishFlight:focus-visible,#soloTrip:focus-visible{outline:4px solid #f6aa24;outline-offset:3px}
+@media(min-width:661px) and (max-width:1080px){#travel #homeward span{display:none}}
+@media(max-width:660px){
+ #travel button,#travel #star,#travel #homeward{width:32px;min-width:0}
+ #travel #homeward span{display:none}
+ #landHere.skyLabel{font-size:12px;padding:4px 12px 4px 6px;min-height:37px}
+ #landHere{font-size:11px;min-height:33px}
+ #finishFlight{bottom:18%}
+}
+@media(max-width:395px){
+ #travel button,#travel #star,#travel #homeward{width:29px}
+ .controls button:not(#chat){min-width:28px;padding:5px 4px}
+}
+@media(max-width:342px){#travel button,#travel #star,#travel #homeward{width:27px}#travel{gap:1px;left:6px}.controls{right:6px}}
+
+
+
+#tags span.traveller{width:max-content;padding:5px 10px 6px;border:1.5px solid #fff;box-shadow:0 3px 9px #10334f42;line-height:1.45;font-size:12px;background:#0c4956;color:white}
+#tags span.isMe{background:#163952;color:#fff3bc}
+#tags span.traveller::before{content:"◆";margin-right:5px;font-size:10px;color:#5de1ca}
+#tags span.isMe::before{color:#ffcf58}
+@media(max-width:600px){#tags span.traveller{font-size:11px;padding:4px 7px}}
+
+
+/* The gate, platform and stage are in the lower centre of the frame. */
+@media(min-width:1141px){
+ body.venue:not(.folded) #venue{left:auto;right:22px;transform:none}
+ body.venue:not(.folded) #notes{left:calc(50% - 30px);right:auto;transform:translateX(-50%);white-space:nowrap}
+ body.venue:not(.folded) #hint{max-width:min(495px,calc(100vw - 490px))}
+}
+@media(min-width:1141px) and (max-width:1280px){
+ body.venue:not(.folded) #notes{display:none!important}
+}
+

@@ -1,0 +1,131 @@
+/* Coordinate the original town shortcuts and the festival bar. They live
+   in separate containers so old tabs keep their actions and focus order. */
+#walking{--rack-top:calc(max(var(--p),env(safe-area-inset-top)) + 65px);--rack-left:max(var(--p),env(safe-area-inset-left));--rack-right:max(var(--p),env(safe-area-inset-right))}
+#walking:not([data-yo-pier]):not([data-yo-ending]):not([data-yo-walk]) #yo-hud{top:var(--rack-top);right:var(--rack-right);transform:none;bottom:auto}
+#walking #kz-root #kz-compass{left:calc(var(--rack-left) + 119px);right:auto;top:var(--rack-top)}
+#walking #footMain #footBack{top:var(--rack-top)}
+#walking[data-flying] #yo-breeze{display:flex;flex-direction:row;top:var(--rack-top);right:var(--rack-right)}
+#walking #footMain #pilotStatus strong{white-space:nowrap}
+#walking #kz-root #kz-compass #kz-visit{min-width:0}
+#walking #kz-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#walking[data-yo-walk][data-yo-pier] #yo-hud{transform:none;right:var(--yo-pad);bottom:auto;top:var(--yo-pad)}
+#walking[data-yo-pier] #footMain #skyQuick{bottom:var(--yo-safe);top:auto!important;right:var(--yo-pad)}
+#walking[data-yo-pier][data-input=touch] #footMain #skyQuick{top:calc(52px + var(--yo-pad))!important;bottom:auto;right:var(--yo-pad)}
+#walking[data-yo-pier][data-input=touch] #footMain #skyQuick #takeoff{width:42px;min-width:42px;height:42px;padding:0;justify-content:center}
+#walking[data-yo-pier][data-input=touch] #footMain #takeoff span{display:none}
+#walking[data-flying][data-input=touch] #footMain #speaking{bottom:240px}
+#walking #footMain #skyQuick button{align-items:center}
+@media(max-width:1140px),(max-height:610px),(pointer:coarse){
+ #walking:not([data-yo-pier]):not([data-yo-walk]):not([data-yo-ending]) #kz-root #yo-hud button:not([hidden]) :is(kbd,span){display:none}
+ #walking:not([data-yo-pier]) #kz-root #yo-hud button:not([hidden]){width:42px;min-width:42px;min-height:42px;padding:0;gap:0}
+ #walking #kz-root #yo-hud{gap:5px}
+ #walking #footMain #footActions span:not(#footRate){display:none}
+ #walking:not([data-yo-pier]) #footMain #skyQuick{top:calc(var(--rack-top) + 53px)!important;bottom:auto;right:var(--rack-right);gap:5px}
+ #walking[data-flying] #footMain #skyQuick{flex-direction:column}
+ #walking #footMain #skyQuick button{min-height:40px;padding:0 11px;justify-content:center}
+ #walking #footMain #skyQuick button kbd{display:none}
+ #walking:not([data-flying]) #footMain #skyQuick{flex-direction:column}
+ #walking:not([data-flying]):not([data-yo-pier]) #footMain #skyQuick button{min-width:40px;width:40px;padding:0}
+ #walking:not([data-flying]) #footMain #skyQuick button span{display:none}
+ #walking #footMain #skyQuick button svg{min-width:18px}
+ #walking #footMain #skyQuick #takeoff{min-height:40px}
+ #walking #footMain #footMessage{max-width:min(460px,60vw)}
+ #walking #kz-root #kz-compass{max-width:calc(100vw - 416px)}
+ #walking #kz-root #kz-compass #kz-watch{flex:none}
+}
+@media(max-width:760px){
+ #walking[data-yo-pier] #kz-root #yo-hud{flex-wrap:nowrap;right:var(--rack-right);top:var(--yo-pad);bottom:auto;transform:none;max-width:54vw}
+ #walking #kz-root #yo-hud :is(#yo-stride,#yo-book,#yo-photo,#yo-mail,#yo-x) :is(span,kbd){display:none}
+ #walking[data-yo-pier] #kz-root #yo-hud button{padding:0;min-width:41px;width:41px;min-height:41px}
+ #walking #kz-root #yo-hud #yo-mail{display:none}
+ #walking #kz-root #kz-compass{left:calc(var(--rack-left) + 56px);max-width:calc(100vw - 267px)}
+ #walking #footMain #footBack{overflow:hidden;font-size:0;padding:0;gap:0;width:41px;height:38px;justify-content:center}
+ #walking #footMain #footBack svg{width:19px;height:19px;flex:none}
+ #walking #kz-root #yo-hud #yo-atlas{display:none}
+ #walking[data-yo-english] #footMain #footBack{color:#ffe8b2}
+ #walking #footMain #footSwipe{font-size:11px}
+}
+@media(max-width:639px){
+ #walking{--rack-top:calc(max(10px,env(safe-area-inset-top)) + 56px)}
+ #walking #kz-root #kz-compass{left:auto;right:var(--rack-right);max-width:calc(100vw - 78px)}
+ #walking:not([data-yo-pier]):not([data-yo-ending]):not([data-yo-walk]) #yo-hud{top:calc(var(--rack-top) + 46px);max-width:none;flex-wrap:nowrap}
+ #walking:not([data-yo-pier]):not([data-flying]) #footMain #skyQuick{top:calc(var(--rack-top) + 46px)!important;left:var(--rack-left);right:auto;flex-direction:row}
+ #walking[data-yo-pier] #footMain #skyQuick{right:var(--rack-right)}
+ #walking[data-flying] #footMain #skyQuick{top:calc(var(--rack-top) + 48px)!important;flex-direction:row}
+ #walking[data-flying] #footMain #skyQuick button{font-size:12px}
+ #walking #footMain #footMessage{max-width:calc(100vw - 36px);top:calc(var(--rack-top) + 98px);bottom:auto;font-size:12px}
+ #walking[data-yo-pier] #footMain #footMessage{top:max(132px,21vh)}
+ #walking #kz-root #yo-hud{gap:4px}
+ #walking:not([data-yo-pier]) #kz-root #yo-hud button:not([hidden]){min-width:40px;width:40px;min-height:40px}
+ #walking #footMain #footSwipe{max-width:52vw;line-height:1.3;white-space:normal}
+}
+@media(max-width:374px){
+ #walking #kz-root #yo-hud #yo-photo{display:none}
+ #walking #kz-root #kz-compass #kz-day{display:none}
+ #walking #footMain #footPlace{max-width:36vw}
+ #walking #footMain #footActions button{min-width:30px}
+ #walking #footMain #footSwipe{bottom:107px;right:13px;max-width:49vw}
+ #walking:not([data-flying]):not([data-travel]) #footMain #speaking{bottom:202px;max-width:71vw;left:59%;font-size:12px}
+}
+@media(max-height:520px) and (min-width:570px){
+ #walking{--rack-top:calc(max(8px,env(safe-area-inset-top)) + 49px)}
+ #walking #footMain #skyQuick:not([hidden]){gap:3px}
+ #walking:not([data-yo-pier]) #footMain #skyQuick{top:calc(var(--rack-top) + 45px)!important;bottom:auto;right:var(--rack-right)}
+ #walking:not([data-yo-pier]) #footMain #skyQuick button{width:37px;min-width:37px;min-height:37px;padding:0}
+ #walking[data-flying] #footMain #skyQuick button{min-width:88px;width:auto;padding:0 9px}
+ #walking #footMain #footMessage{top:calc(var(--rack-top) + 46px);bottom:auto;font-size:12px;padding-block:6px}
+ #walking #footMain #speaking{font-size:12px}
+ #walking[data-input=touch][data-flying] #footMain #speaking{bottom:162px}
+ #walking #footMain #footSwipe{bottom:63px;left:auto;right:var(--rack-right);max-width:31vw}
+ #walking #kz-root #yo-hud #yo-mail{display:none}
+ #walking #kz-root #yo-hud button{min-height:38px}
+ #walking #footMain #footHelp{max-width:56vw}
+}
+
+
+@media(max-height:520px) and (min-width:570px){
+ #walking #footMain #footSwipe{right:calc(var(--rack-right) + 70px);bottom:calc(var(--p) + 23px);max-width:20vw;font-size:11px;padding:5px 7px;line-height:1.32;white-space:normal;text-align:center}
+}
+@media(max-height:520px) and (min-width:721px) and (pointer:fine){#walking{--rack-top:calc(max(var(--p),env(safe-area-inset-top)) + 66px)}}
+@media(max-height:520px) and (max-width:799px){
+ #walking #footMain #footSwipe{right:var(--rack-right);bottom:78px;max-width:35vw}
+}
+@media(min-width:640px) and (max-width:680px){
+ #walking #kz-root #kz-compass #kz-day{display:none}
+}
+#walking .yo-stationer{display:flex;justify-content:center;align-items:center;margin:6px 0 20px;min-height:135px}
+#walking #yo-photo-card{display:block;max-width:100%;max-height:clamp(193px,51vh,780px);height:auto;width:auto;box-shadow:0 9px 29px #04081d4f;border-radius:2px}
+#walking #yo-page .yo-card-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+#walking #yo-page .yo-card-note{margin:14px 0 0;text-align:center;font-size:.812rem;color:#d7eeeb}
+#walking #yo-page .yo-card-row button{min-height:44px;padding:9px 17px;font-size:.947rem}
+@media(max-width:584px){
+ #walking #yo-page .yo-card-row button{font-size:.792rem;padding:8px 11px}
+ #walking #yo-page .yo-card-row button svg{display:none}
+ #walking #yo-photo-card{max-height:41vh}
+}
+@media(max-width:500px){
+ #walking #yo-entry #yo-settings{gap:5px}
+ #walking #yo-entry #yo-settings button{padding:8px 11px;min-height:40px;min-width:40px;font-size:.81rem}
+}
+/* A meeting has one tap target. On phones its name is the prompt.
+   Keep the spoken arrival cue in the accessibility tree and put other
+   walking directions in the free lane beneath the upper controls. */
+#walking[data-input=touch] #footAct{-webkit-tap-highlight-color:transparent}
+#walking[data-input=touch]:has(#footAct:not([hidden])) #kz-root #kz-note[data-sender]{
+ clip-path:inset(50%);max-width:1px;max-height:1px;overflow:hidden;white-space:nowrap;padding:0;pointer-events:none
+}
+#walking[data-input=touch]:has(#kz-note[data-sender]:not([hidden])) #footMain #footAct{
+ background:linear-gradient(125deg,#ffeabc,#ffc66e);border-color:#fff6de;color:#173343;box-shadow:0 0 0 3px #173343c9,0 4px 15px #0c233b30;min-height:44px;line-height:1.32
+}
+#walking[data-input=touch]:has(#kz-note[data-sender]:not([hidden])) #footMain #footAct svg{color:inherit}
+@media(max-width:810px) and (min-height:521px){
+ #walking #kz-root :is(#kz-track,#kz-note){top:calc(var(--rack-top) + 99px);bottom:auto;max-width:min(calc(100vw - 32px),405px);pointer-events:auto}
+ #walking #kz-root #kz-note{pointer-events:none}
+ #walking:has(#kz-note:not([hidden]):not([data-sender]),#kz-track:not([hidden])) #footMain #footMessage{visibility:hidden}
+}
+@media(max-width:810px) and (min-width:640px) and (min-height:521px){
+ #walking #kz-root :is(#kz-track,#kz-note){top:calc(var(--rack-top) + 56px);max-width:62vw}
+}
+@media(max-height:520px){
+ #walking #kz-root :is(#kz-track,#kz-note){bottom:calc(88px + env(safe-area-inset-bottom));max-width:min(49vw,380px);font-size:11.5px}
+}

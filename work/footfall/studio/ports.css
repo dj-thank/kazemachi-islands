@@ -1,0 +1,136 @@
+/* Three direct destinations. The centre stays free for the moving city. */
+#goRail{--ink:#007e85;--shade:#d9f5f3}#goMarket{--ink:#b7295a;--shade:#ffe1e9}#goHall{--ink:#6641b9;--shade:#ece5ff}
+#express,#venue,#tripBanner{position:fixed;z-index:2;background:#fffffff5;border:1px solid #d2e3ed;box-shadow:0 5px 22px #183e5714,0 2px 5px #2851710d;border-radius:19px}
+#express{display:flex;gap:3px;top:20px;left:clamp(265px,34vw,calc(100vw - 912px));padding:4px}
+#express button{color:var(--ink);display:flex;position:relative;align-items:center;gap:8px;border-radius:15px;padding:6px 14px;text-align:left;line-height:1.22;font-size:13px;white-space:nowrap}
+#express button:hover{background:var(--shade)}#express button[aria-current=location]{background:var(--ink);color:white}
+#express svg{width:22px;height:22px;stroke-width:1.75;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#express small{color:inherit;letter-spacing:.12em;line-height:1.2;font-size:10px;opacity:.9}
+#express b{position:absolute;background:var(--shade);border:2px solid white;color:var(--ink);font-size:10px;padding:3px 7px;top:calc(100% - 4px);border-radius:12px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#venue{bottom:25px;left:calc(50% + 36px);width:min(418px,calc(100vw - 24px));transform:translateX(-50%);padding:11px 14px 14px;--accent:var(--sea)}
+#venue header,#venue .row,.headline{display:flex;align-items:center;gap:6px}
+#venue header{justify-content:space-between;height:25px}
+.headline{gap:9px;font-size:14px}
+.headline i{width:9px;height:9px;background:var(--accent);border-radius:50%;flex-shrink:0}
+#attendance,#venue .row span{font-size:12px;color:#44637c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#venue .row span{margin-right:auto}
+#venue #ticket{color:var(--nav);font-size:13px}
+#venue button,#venue select{white-space:nowrap;font-size:13px;border:1px solid #d6e5ed;border-radius:11px;padding:8px 11px;line-height:1.45}
+#venue button:hover{background:#ebf4f8}
+#venue button.main{color:white;background:var(--accent);border-color:var(--accent)}
+#venue button.main:hover{filter:brightness(.93)}#venue button:disabled{opacity:.45;cursor:default}
+#venue #fold{line-height:1.1;font:bold 20px system-ui;border:0;min-width:30px;padding:0 6px 4px}
+#venue .row{margin-top:8px}
+#routes .dest{flex:1;display:flex;gap:7px;justify-content:center;align-items:center;border-color:transparent}
+#routes .dest small{font-size:10px;color:inherit}
+#routes #trainMarket{background:#ffebf0;color:#a72755}#routes #trainHall{background:#eeeaff;color:#633cb1}
+#trainMarket:hover,#trainHall:hover{box-shadow:inset 0 0 0 1px currentColor}
+#offers select{min-width:0;flex:1}
+#gardens button,#timbres button,#score button{position:relative;flex:1;padding:8px 1px}
+#gardens button,#timbres button{font-size:12px}#gardens button:before,#timbres button:before{content:'';display:inline-block;width:8px;height:8px;border-radius:8px;background:var(--ink);margin-right:5px;vertical-align:1px}
+#gardens button[aria-pressed=true],#timbres button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#gardens button.picked:before{content:'✓';font-size:10px;line-height:14px;width:14px;height:14px;vertical-align:1px;color:#fff}
+#score button{background:#f0f5f9;border:0;font:700 12px/1 system-ui;padding:6px 2px 8px}
+#score button:after{content:'';display:block;background:var(--ink);height:8px;width:68%;border-radius:9px;margin:5px auto 0}
+#score button[aria-pressed=true]{background:#e6eff6}
+#score button:hover{box-shadow:0 0 0 2px var(--ink)}
+#score button.beat{background:#153955;color:white}
+#timbres button.tone{background:color-mix(in srgb,var(--ink) 18%,white)}
+#tripBanner{top:14%;background:#16375aeb;color:white;border:none;padding:8px 19px;font-size:14px;font-weight:700;left:50%;transform:translateX(-50%);white-space:nowrap}
+#notice{z-index:5;top:21%;left:50%;bottom:auto;max-width:min(86vw,530px);text-align:center}
+body.concert #notes,body.drawer #venue,body.panel #venue,body.flying #venue,body.flying #notes,body.flying #hint,body.flying .where{display:none!important}
+body.drawer #express,body.panel #express{display:none}
+body.panel #panel,body.drawer #chart,body.drawer #social{z-index:4}
+.guide{max-height:93dvh;overflow:auto}
+#results button em{font-style:normal;color:#6844b5;font-size:11px;white-space:nowrap}
+#results button{gap:7px}
+@media(min-width:1171px){.controls{gap:0}.controls button{font-size:13px;padding:9px 8px}.controls svg{width:20px;height:20px}}
+@media(min-width:1041px) and (max-width:1210px){.controls button span{display:none}.controls #chat span{display:inline}}
+@media(min-width:871px) and (max-width:1210px){#express{left:44%;transform:translateX(-50%)}#express button{padding:6px 12px}.where span,.where i{display:none}.where{left:12px}#notes{right:12px}}
+@media(min-width:871px) and (max-width:1060px){#express button{padding:6px 10px}#express{left:43%}.controls button{padding:8px 6px}#express svg{width:18px}#express button{gap:5px}}
+@media(max-width:1140px){body.venue:not(.folded) #notes{display:none!important}#venue{left:auto;right:17px;transform:none}#hint{max-width:calc(100vw - 485px)}}
+@media(max-width:870px){
+ #express{left:auto;right:9px;top:65px;gap:2px;padding:3px;border-radius:15px}
+ #express button{border-radius:12px;gap:6px;font-size:12px;padding:6px 10px}
+ #express svg{width:17px;height:17px}#express small{font-size:9px}#express b{font-size:9px}
+ #venue{bottom:12px;right:9px;width:min(383px,calc(100vw - 290px));padding:9px 11px 11px}
+ #venue .row{gap:4px;margin-top:6px}
+ #venue button,#venue select{font-size:12px;padding:8px 9px}
+ #venue .headline{font-size:13px;gap:7px}
+ #venue #attendance,#venue .row span{font-size:11px}
+ #hint{max-width:calc(100vw - 425px)}
+ .where button{padding:7px 9px}.where select{max-width:119px}
+}
+@media(max-width:660px){
+ #express{top:101px;left:50%;right:auto;transform:translateX(-50%);padding:3px;border-radius:15px}
+ #express button{font-size:13px;gap:6px;min-width:86px;justify-content:center;padding:6px 10px}
+ #express small{display:inline-block;margin-right:4px;font-size:10px;line-height:1}
+ #express svg{width:16px;height:16px}#express b{font-size:9px;top:calc(100% - 1px)}
+ #travel{top:58px;left:9px;gap:2px}#travel button span{display:none}
+ #travel button,#travel #star{height:36px;width:36px;border-radius:12px;justify-content:center;padding:3px}
+ .controls{left:auto;right:9px;top:58px;padding:2px;border-radius:13px;gap:0}
+ .controls button{padding:5px;min-width:32px;min-height:30px;justify-content:center}
+ .controls svg{width:17px;height:17px}
+ .bar{left:9px;top:8px;gap:5px;padding:5px 9px}.bar svg{width:23px}.bar h1{font-size:14px}
+ #chat{position:fixed;top:12px;right:10px;padding:8px 10px}
+ .where{bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 8px}
+ .where select{max-width:43vw}.where button{padding:5px 9px}
+ #venue{width:min(380px,calc(100vw - 18px));bottom:69px;right:auto;left:50%;transform:translateX(-50%);padding:8px 10px 10px}
+ #venue .row{margin-top:6px}#venue #gardens button,#venue #timbres button{font-size:11px;padding:8px 2px}
+ #venue #score button{min-height:35px}
+ body.venue:not(.panel):not(.drawer) #hint:not([style*="pointer-events: auto"]){display:none}
+ body.venue:not(.panel):not(.drawer) #hint{left:10px;bottom:261px;max-width:calc(100vw - 20px)}
+ #notice{top:175px;width:max-content;font-size:11px;transform:translateX(-50%)}
+ #tripBanner{top:164px;font-size:12px}
+ #chart,#social{top:104px}
+ .drawer #travel,.drawer .where{display:none}
+ #results button{font-size:12px;gap:4px}#results button em{font-size:10px}
+}
+@media(max-width:360px){
+ #travel button,#travel #star{width:31px}.controls button{min-width:29px}
+ #venue .headline{font-size:12px;gap:5px}#venue select,#venue button{padding:8px 6px}
+ #express button{padding:7px 6px;min-width:82px}#express{gap:0}
+ #timbres button:before{margin-right:3px;width:6px;height:6px}
+ #venue #howTo{display:none}#venue #erase{margin-left:auto}
+}
+@media(max-height:560px) and (min-width:661px){
+ #express,#travel{top:61px}#venue{padding:6px 10px 9px}#venue .row{margin-top:4px}
+ #venue button,#venue select{padding:5px 7px}#hint{display:none}
+ #notice{top:40%;max-width:42vw}
+}
+@media(max-height:560px) and (max-width:660px){
+ #venue{bottom:7px;left:auto;right:7px;transform:none;width:min(359px,calc(100vw - 14px))}body.venue .where{display:none}
+ #venue .row{margin-top:4px}#express{top:96px}#venue{padding:5px 9px 8px}
+ #venue button,#venue select{padding:4px 6px}
+ #venue #gardens button,#venue #timbres button{padding:6px 2px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+@media(min-width:661px) and (max-width:755px){
+ .where{padding:5px 6px;gap:3px}.where button{padding:6px 7px}.where select{max-width:103px;font-size:13px}
+ #venue{width:min(376px,calc(100vw - 287px))}
+}
+@media(min-width:601px) and (max-width:660px){
+ body:not(.drawer):not(.panel) #notes{left:50%;right:auto;bottom:73px;width:max-content;transform:translateX(-50%)}
+ body:not(.venue):not(.drawer):not(.panel) #hint{bottom:135px;max-width:calc(100vw - 20px)}
+}
+
+#score button>i{display:flex;justify-content:center;gap:1.5px;position:absolute;top:2px;left:0;right:0}
+#score button>i>i{display:block;width:5px;height:5px;border-radius:50%;box-shadow:0 0 0 .5px #fff}
+#score button:has(>i>i){padding:9px 2px 5px}
+#routes .dest:before{content:'';width:4px;border-radius:3px;height:16px;background:#008f8c;display:inline-block}
+#routes #trainHall:before{background:#ef6343}
+#routes #trainMarket{background:#e0f5f1;color:#12615f}
+#routes #trainHall{background:#ffede4;color:#a03b26}
+@media(max-width:410px){#routes .dest{gap:4px;padding-left:6px;padding-right:6px}}
+
+@media(min-width:661px) and (max-width:1140px){
+ body.venue.folded:not(.concert):not(.panel):not(.drawer) #venue{bottom:85px}
+}
+@media(max-width:660px){
+ body.venue.folded:not(.concert):not(.panel):not(.drawer) #venue{bottom:131px}
+}
+@media(max-height:560px) and (max-width:660px){
+ body.venue.folded:not(.concert):not(.panel):not(.drawer) #venue{bottom:72px}
+ body.venue.folded:not(.concert):not(.panel):not(.drawer) #notes{bottom:7px}
+}
