@@ -1,5 +1,5 @@
 風待ち群島　空に咲く夜　｜　KAZEMACHI ISLANDS
-風の旅券　SHARED SKY　8.0
+風の旅券　SHARED SKY　8.1
 
 先に ZIP を展開し、Kazemachi-Islands.html を Chrome または Edge で開きます。
 街を選んで出発する場合は隣の Departures.html を開きます。街番号、曲名、差出人・受取人で探せます。
@@ -10,7 +10,7 @@ PC 向けです。録音 2,517 件を内蔵しているため、最初の読み�
 「風の旅券」→「いま」→「船に会いに行く」。屋根の上に星鯨号がいます。
 小さな鯨のボタンで灯りを届けると、手元から星が昇ります。船は6分ごとに出航。
 群島の一日は現実の24分です。500の街と大環港で、空と催しが時刻に合わせて変わります。
-二人で試すには、別配布の Kazemachi-Islands-Server-v8.zip を展開し、中の START-HERE.txt を参照します。
+二人で試すには、別配布の Kazemachi-Islands-Server-v8.1.zip を展開し、中の START-HERE.txt を参照します。
 このファイルではひとり旅になり、ほかの旅人や共有の灯りは表示されません。
 
 ◆ 好きな姿で散歩する
@@ -48,7 +48,7 @@ seals in the street to an event. Visit the three connected stops on your relay t
 Move with WASD. Press 0 for first person or follow mode, E to interact, F to fly or land.
 Press 8 for Sound Post. Find 023 to take Hotaru’s letter by train to Dawn Lighthouse.
 Departures.html is an optional Japanese travel desk. Search a town, a song or a correspondent.
-The solo file works offline. For multiplayer, see the separate Kazemachi-Islands-Server-v8.zip.
+The solo file works offline. For multiplayer, see the separate Kazemachi-Islands-Server-v8.1.zip.
 In the Journal, export your pass to transfer your progress. Keep your avatar file separately.
 Some browsers restrict storage for local files.
 

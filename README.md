@@ -1,8 +1,16 @@
 # 風待ち群島　空に咲く夜　｜　Kazemachi Islands
 
-**[ブラウザで遊ぶ](https://kazemachi-islands.aicatchup.chatgpt.site/)**　·　**[ホタルの手紙を預かる](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=radio&town=023&lang=ja)**　·　**[Play in English](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=radio&town=023&lang=en)**　·　[オフライン版と3D素材](https://github.com/dj-thank/kazemachi-islands/releases/latest)
+**[ブラウザで遊ぶ](https://kazemachi-islands.aicatchup.chatgpt.site/)**　·　**[ホタルの手紙を預かる](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=radio&town=023&lang=ja)**　·　**[Play in English](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=radio&town=023&lang=en)**　·　[ゲームと3D素材を保存](docs/ARCHIVE.md)
 
 [星鯨号の寄港地に行く](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=whale&lang=ja)　·　[アバターを選ぶ](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=wardrobe&lang=ja)　·　[遊び方とサーバーの設計](MULTIPLAYER.md)
+
+### この街には、どんな人が住んでいる？
+
+[**5万人の住民台帳**](world/README.md)　·　[501地点を選ぶ](world/towns.md)　·　[人物と小道具の設定画](world/roles.md)　·　[素材をまとめて保存](docs/ARCHIVE.md)
+
+[![トワの姿としぐさ](docs/cast-view-towa.webp)](world/roles.md)
+
+[星降りの花市場](world/people/023/README.md)で温室の屋根を開ける灯坂ホタル。どうして水灯台から引っ越してきたのか、隣のアサヒと何を分け合うのか。[ホタルの記録](world/people/023/01.json#L512-L613)から、街の暮らしと人のつながりをたどれます。
 
 ### 五軒通りで待ち合わせ
 
@@ -97,13 +105,15 @@ WebGL 2 対応の新しいブラウザを推奨します。音声は最初の操
 
 ## 持ち帰る
 
-[リリース](https://github.com/dj-thank/kazemachi-islands/releases/latest)から用途に合う ZIP を選び、先に展開してください。
+[配布物の案内](docs/ARCHIVE.md)から用途に合う ZIP を選び、先に展開してください。人物帳、台帳、立体の模型はそれぞれ単独でも利用できます。
 
-- **Kazemachi-Islands-Offline-v8.zip**　`Kazemachi-Islands.html` 一枚で、ゲームと収録済みの音をオフラインで楽しめます。読み込み時にメモリを使うため、PC向けです。隣の `Departures.html` は出発案内。街の番号、町名、人名、曲名から旅先を選ぶと、その場所で散歩や手紙の旅を始められます。
-- **Kazemachi-Islands-Server-v8.zip**　Node.js 22.13 以上で動く[共有サーバー](MULTIPLAYER.md)。Windows は `Start-Windows.cmd`、ほかの環境では `node server.mjs` で始められます。録音と依存ライブラリを同梱しています。
+- **[Kazemachi-Islands-Streets-v8.1.zip](https://github.com/dj-thank/kazemachi-islands/releases/download/v8.1.0/Kazemachi-Islands-Streets-v8.1.zip)**　街の案内から遊びたいときは、展開したフォルダーの `index.html` から。音を使うときだけファイルを読み込みます。
+
+- **Kazemachi-Islands-Offline-v8.1.zip**　`Kazemachi-Islands.html` 一枚で、ゲームと収録済みの音をオフラインで楽しめます。読み込み時にメモリを使うため、PC向けです。隣の `Departures.html` は出発案内。街の番号、町名、人名、曲名から旅先を選ぶと、その場所で散歩や手紙の旅を始められます。
+- **Kazemachi-Islands-Server-v8.1.zip**　Node.js 22.13 以上で動く[共有サーバー](MULTIPLAYER.md)。Windows は `Start-Windows.cmd`、ほかの環境では `node server.mjs` で始められます。録音と依存ライブラリを同梱しています。
 - **Kohaku.vrm**　測候士コハク。衣装室でコートと帽子を染め替えて「この色で保存」を押すと、自分の色のVRMを持ち出せます。
 - **Fumi.glb**　衣装室で試せる郵便鳥フミの3Dモデル。ゲーム本体の「フミを保存」からも取得できます。
-- **[Kazemachi-Islands-Clockworks-v7.zip](https://github.com/dj-thank/kazemachi-islands/releases/download/v7.0.0/Kazemachi-Islands-Clockworks-v7.zip)**　`index.html` を開くと、日英の[からくり図録](museum/README.md)へ。`models/` に、アニメーション付きの glTF 2.0 形式の模型が入っています。各8秒。連続で動かす場合は [Three.jsのソース](atelier/town-boxes.mjs) からも使えます。
+- **[Kazemachi-Islands-Clockworks-v8.1.zip](https://github.com/dj-thank/kazemachi-islands/releases/download/v8.1.0/Kazemachi-Islands-Clockworks-v8.1.zip)**　`index.html` を開くと、日英の[からくり図録](museum/README.md)へ。`models/` に、アニメーション付きの glTF 2.0 形式の模型が入っています。各8秒。連続で動かす場合は [Three.jsのソース](atelier/town-boxes.mjs) からも使えます。
 
 ## 作る
 
@@ -139,4 +149,4 @@ In town, use **WASD** to walk, **E** to interact, **F** to fly and **8** for Sou
 
 Try Kohaku in the wardrobe, dye the coat and cap, and save the result as a VRM. [Choose an avatar](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=wardrobe&lang=en) or try a compatible GLB / VRM on your device. Other travellers see the preset and colour you chose. Your model stays local. Export your travel pass from the Journal to take your progress to another browser. [Multiplayer, privacy and load tests](MULTIPLAYER.md#english).
 
-[Download the offline game, portable server and both avatars](https://github.com/dj-thank/kazemachi-islands/releases/latest) or [browse 501 animated music boxes](https://github.com/dj-thank/kazemachi-islands/releases/tag/v7.0.0). Unzip first. For development, use Node 22.13+ and the four commands above. [Code license](LICENSE) · [Asset terms and credits](ASSETS.md).
+[Explore 50,000 fictional residents, the 3D collection, the game and server downloads](docs/ARCHIVE.md). Unzip first. For development, use Node 22.13+ and the four commands above. [Code license](LICENSE) · [Asset terms and credits](ASSETS.md).

@@ -1,6 +1,6 @@
 {
   "name": "kazemachi-islands",
-  "version": "8.0.0",
+  "version": "8.1.0",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -10,6 +10,8 @@
     "desk": "node scripts/desk.mjs",
     "departures": "node scripts/departures.mjs",
     "check": "node scripts/check.mjs",
+    "check:residents": "node scripts/check-residents.mjs",
+    "resident": "node scripts/resident.mjs",
     "voice:setup": "node scripts/voice-setup.mjs",
     "voice": "node scripts/build.mjs --voice && node scripts/serve.mjs --voice",
     "portable": "node scripts/build.mjs && node scripts/portable.mjs",

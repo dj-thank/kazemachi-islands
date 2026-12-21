@@ -1,0 +1,1324 @@
+[
+ {
+  "file": "Kitchen/F00.glb",
+  "bytes": 144080,
+  "sha256": "7ec81ddcf2d9e4f20181e6d26729230c6ade8b8d1c71f675c325f37a070f827d",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F01.glb",
+  "bytes": 176528,
+  "sha256": "b84f5e9ee0e3b972a8ca4c37325da93ccfd0a91ca2b4a7e7c72e7ab902a70401",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F02.glb",
+  "bytes": 87416,
+  "sha256": "e5927453004bd18402d5c4d7d0789240b3846827a39f28d9afcc95d66a0b6887",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F03.glb",
+  "bytes": 118816,
+  "sha256": "f1a7f5a85f38c4c89e15ec6686e6edab82647353b0e45e6bf17af3a2f603c344",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F04.glb",
+  "bytes": 243528,
+  "sha256": "b1586d144e2a0e851cc0b46c752bbf7863b3f1c0616613a8c232f09865ae9849",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F05.glb",
+  "bytes": 143448,
+  "sha256": "bfed383868ec7b1fbda972f778fe87a18400ae6c7b3c7ce64339f1c080ce441f",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F06.glb",
+  "bytes": 530888,
+  "sha256": "6ffe5f767b49db343f4ec46bf63cd713f9c05c29d383cb8e8cef495876489c1a",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F07.glb",
+  "bytes": 265736,
+  "sha256": "6625a8d950559dbb7f597459a766a793169ce9b591247d45db0776ab2aa6d0af",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F08.glb",
+  "bytes": 146588,
+  "sha256": "21322e33411b575bfacb512d99ac8ce7b7abf68ea0a4f67256e31abe658abb07",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F09.glb",
+  "bytes": 435184,
+  "sha256": "1ef66f166e09eaccf65a9b89d738dc562b1a8cfee0dca47160bc679d65676cca",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F10.glb",
+  "bytes": 136380,
+  "sha256": "4c9554d00b47e55c0d4f8f1a529ee6af607dd2f147ca953a0bdca7d70c7cc9bb",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F11.glb",
+  "bytes": 176404,
+  "sha256": "e6068c25297f4c0f4491e9bd557ae24ba646ac9b5f069a10074d15c7d750ea00",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F12.glb",
+  "bytes": 171200,
+  "sha256": "155546dd594a57e7bed0afb9344d836ee337954e1e4922e31944b43331badeb8",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F13.glb",
+  "bytes": 169532,
+  "sha256": "cf971476af0adf43d6bb03fe583a5ae2e286d945abfd958e8bbc08c0138af21d",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F14.glb",
+  "bytes": 120256,
+  "sha256": "1df042cbb046a1056b91453096ec344d8a2fc3553e37f585f815a0dc102a468e",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F15.glb",
+  "bytes": 111056,
+  "sha256": "6b97b39a5ed782679732fd9686757b0d38900f5773c0e48bea801f490559105a",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F16.glb",
+  "bytes": 352912,
+  "sha256": "2f33b158865587178fd4d60e06e89a410b80d8a7302991a97e2e8cee4e657796",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F17.glb",
+  "bytes": 137804,
+  "sha256": "2bd29256145100b92bb00a4b4b03671a29f4d8d8d92f053e6480718236f916b4",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F18.glb",
+  "bytes": 269948,
+  "sha256": "e009dc2365aa6e3668803299dc4e5ecdc37eb56c682e792a903f7f0af1ee8bd1",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F19.glb",
+  "bytes": 195104,
+  "sha256": "ea0871275ec9f858288410f5139469b5ff86db63c1b52c7c22d7e9f79f952550",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F20.glb",
+  "bytes": 112080,
+  "sha256": "0ff98f01fee5ba322b92bea41ded7b912fb7b55c8a3b62395cea1c1afe0d2206",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F21.glb",
+  "bytes": 121560,
+  "sha256": "acc021937c6d783afe5a1820e82a1bdea171299f9d0194a54ade8cfc4ff2d615",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F22.glb",
+  "bytes": 109748,
+  "sha256": "ce73418a205f3a91119183b73328412bbec86b3da935c6bdffc58cf4a1953f6f",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F23.glb",
+  "bytes": 312648,
+  "sha256": "8701a6daca03bb3b1fa98d0415dc25093cb00ec67f54a9cebefc754a629c44b7",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F24.glb",
+  "bytes": 97520,
+  "sha256": "00433c79abc9041cae87082eb24f437ee8d47bd71c94462c767d7a0bab3fa143",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F25.glb",
+  "bytes": 144812,
+  "sha256": "70948992167e644684ea8b2d9427c9742dec25bc7c901a389818e46b5f4f96c6",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F26.glb",
+  "bytes": 185288,
+  "sha256": "7a066689eb3211ed87bbaa736a24a4c8f8d3a3d9a604c6a99edd36f582e05823",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F27.glb",
+  "bytes": 271984,
+  "sha256": "ac9b623054e60802c4ed77dfd59ac286f159c37f213631b4078de4663d377fa5",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F28.glb",
+  "bytes": 101776,
+  "sha256": "2057d54326dcd932f4f8112b7fe547893670576297af7dcd71028b4f237838ba",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F29.glb",
+  "bytes": 160156,
+  "sha256": "3f9fedf7f2cde98776a0207218b48ae196d6a50ea2d0d4b6ee5b911bbb80db8e",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F30.glb",
+  "bytes": 179472,
+  "sha256": "ae29986fbf75b0b37426d6d0b6d2a2913e146e21ccd956f17898aac34026c227",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/F31.glb",
+  "bytes": 204056,
+  "sha256": "af78ca85a701169f29aa89e505cf931a5788dd18e6f861dfb9c2f698e9636437",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M00.glb",
+  "bytes": 77744,
+  "sha256": "1b7c4fb613190ba4e559a663be3c65c7e41984dfb5a16da7d07540edde9be41f",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M01.glb",
+  "bytes": 60512,
+  "sha256": "cf5e94de0bc5c83c969a12049283b79ffd713dd384153c5d18f28e928f49a7ce",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M02.glb",
+  "bytes": 10536,
+  "sha256": "f3bca8abd5f51e77cccc8e11d2b11bd499227711120fe403c9081f6e6469b9d8",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M03.glb",
+  "bytes": 107700,
+  "sha256": "1fb2b96078b1657be2a39e85fd177010117c26b72e5596936c2c15d7cd538b9d",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M04.glb",
+  "bytes": 39656,
+  "sha256": "d08e1a48d9583d8867e014f3ff4e7ef89b64802072274ff9c35cf1122b2f3fb4",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M05.glb",
+  "bytes": 25576,
+  "sha256": "a0d0e8d67ef62afaa791d7ec07bf6b4c239ea7759fae699d0c90af10ece2b102",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M06.glb",
+  "bytes": 108752,
+  "sha256": "06820ff4d892aeefd540a5785b081eaf2d011199bbad41cab2de1600a08aa363",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M07.glb",
+  "bytes": 30824,
+  "sha256": "e486327a4e28dea7054d95d7e0c179fd22c2acfa7716147cddb81c7a181fa3c6",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M08.glb",
+  "bytes": 25328,
+  "sha256": "024ccd7937dc161be42257ad11721a4d1b073aa4c9dfc15d8e063fc1587fe3cc",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M09.glb",
+  "bytes": 62192,
+  "sha256": "d9f9625147e9f022bb9a0ab20d540fd748812276199a3163dafaf0126c727f9f",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M10.glb",
+  "bytes": 19788,
+  "sha256": "aaa57bc8407029f770e4bd0875b63d9a151d972bfaa972ac387f5fe6144a72b8",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M11.glb",
+  "bytes": 30216,
+  "sha256": "019992fb898fcbaa60945a5d280a34742050ff0ae414e98e8ed5b4a3b13479d8",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M12.glb",
+  "bytes": 82976,
+  "sha256": "d3e79377433323dcb2752863d9d75a296e55fa75607665342a270e70443ab86b",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M13.glb",
+  "bytes": 34908,
+  "sha256": "ebe58a7bea294c38bcc6375a0125d1f4637ef75ecf2097e10fb6524a109014fc",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M14.glb",
+  "bytes": 35364,
+  "sha256": "3ab2261ff813da7ff9fbbe47a9035a4abcca4055521a5cc96c4d7590399512e6",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M15.glb",
+  "bytes": 48316,
+  "sha256": "f28ba1c003b2e67c29d03673cd41cc649196df7a6238da26fe64240ea3b36ff6",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M16.glb",
+  "bytes": 20040,
+  "sha256": "c59c75dba37bc559e9dc9afcdf608d224162417b13bd5e536868c71816b66da1",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M17.glb",
+  "bytes": 38724,
+  "sha256": "a9d785050db6d8a3eda5c51519679cab30da6f7b39c46fc69229f1559d5d66a1",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M18.glb",
+  "bytes": 43516,
+  "sha256": "d88b9fb15003c2b8b17551492a365883997846a2de966398d6330ee7810d20b6",
+  "animations": []
+ },
+ {
+  "file": "Kitchen/M19.glb",
+  "bytes": 36696,
+  "sha256": "01a924bd42626faa5a4f4519641fbadf50f2c30d5fa03be13a417f54d0c925e6",
+  "animations": []
+ },
+ {
+  "file": "Models/KZ-00007.glb",
+  "bytes": 394568,
+  "sha256": "2986b9d343f4112e1bfde94c184ae5a4636cfb8a9d92a821a98f95433acc86d6",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-00996.glb",
+  "bytes": 325820,
+  "sha256": "3de33c2e69765709d8ae32ca97f83faf1e99edd4d668b33f13f8068eed9e68d3",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-01146.glb",
+  "bytes": 337096,
+  "sha256": "0fd7b4cb9bac2d8054f293d315650ba6cec0fed96cca39550317f56af49ae679",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-01557.glb",
+  "bytes": 295424,
+  "sha256": "7b6ed0cd0734d678e4a5d487f99edf4d9e11fc0e6be6d3c4e09d44985395c414",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-03039.glb",
+  "bytes": 384112,
+  "sha256": "40463fcbd9c03ae7b8c8827ff51fa9493a6c230cee9b60c20640739801f628c2",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-03265.glb",
+  "bytes": 397968,
+  "sha256": "3d1a5cbf9c898a0a923b68b13330b2a127907ab9700223e0277600cd1b5ef8a1",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-03266.glb",
+  "bytes": 307656,
+  "sha256": "e75ff0f2809dda77cdf4ac66be2659dbb606156fdb2a085fa6b2464d8d0b678f",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-03372.glb",
+  "bytes": 299032,
+  "sha256": "12fd4093bd627786402dc33aa314de0b72ee611ee21fd65e09b80e006b92d61e",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-03383.glb",
+  "bytes": 455948,
+  "sha256": "b0755da163c443e0e9160e2e276059353decd2eb609ad9d2f8e13781f63bf8fd",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-03627.glb",
+  "bytes": 305184,
+  "sha256": "98fa258242d75d69e2689ce04ac78bae37ccf6bedc1b153f5397030cbfd1d11b",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-46755.glb",
+  "bytes": 386460,
+  "sha256": "d4ddbd0953570abb07e417c3d3cc6dcce0bd023a1b5cdb723fbeb6621893fc2d",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/KZ-49940.glb",
+  "bytes": 522956,
+  "sha256": "6e6e4ae53d5639ace85b45d194f0613a0807bb0ce85244151fd59b025e3377ac",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/announcement.glb",
+  "bytes": 149344,
+  "sha256": "24ee0398453610df1596d6eb4daa1324017d31586298f6871236ee37ac1e240b",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/bloom.glb",
+  "bytes": 461884,
+  "sha256": "aa657d31c76e38d6fdac8137539656354535e95e3a488f26084195c3af46eff0",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/cart.glb",
+  "bytes": 3584704,
+  "sha256": "e08a9276164bde79eecd34502352c0a987a22e116b78b9e04b22dbbb26ee8007",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/dad.glb",
+  "bytes": 3036084,
+  "sha256": "1449a99e541ea868579e1e18f2dd76d9bbd7e89dc09a2ce54f351c39df5b893f",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/florist.glb",
+  "bytes": 2801372,
+  "sha256": "5f94914321988d378d409ca30f64775021bfdd0009d6fe43cbba2e328b4f50bf",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/flowers.glb",
+  "bytes": 818848,
+  "sha256": "001885681ae2566cf2f47aedf5975c0c58ef5a43c8111058df192c15d0b4421c",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/fox.glb",
+  "bytes": 241156,
+  "sha256": "61e8e6e364e3b3b929fbb53e250fc19918b68a36038750d38f0d6e456c4bcfb7",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/guide.glb",
+  "bytes": 58248,
+  "sha256": "3d10e0cc53979b5afc4eaa6087abafeb0d782c67061c070943a07240fb7454c3",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/juice.glb",
+  "bytes": 641568,
+  "sha256": "53f3943760db6fe9c43e4707859f83da860a27fb838157852a0ad89fb1692cf1",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/lily.glb",
+  "bytes": 333016,
+  "sha256": "180b741e4958e200ee4220308d73aaea71e1bf99025985c4ffc291a1f5628c33",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/mina.glb",
+  "bytes": 3063284,
+  "sha256": "f6e4456ef8659ef5433d2c859d41e3a0338e38566dbaa445480160aa41186009",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/mom.glb",
+  "bytes": 3131360,
+  "sha256": "c59878ca2777b75a1877101fa810a79c924bb3235742a972b15a49bf4cb9ded8",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/penguin.glb",
+  "bytes": 1770180,
+  "sha256": "f283a7fb6b3d1be11571178f6bca8da4bfdae516be138596210387d89f7aa0c5",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/postal.glb",
+  "bytes": 87056,
+  "sha256": "6f1fe17064b3eeabea933b5530761f0b171c94df90ab889df460afea40cdb8b6",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/swift.glb",
+  "bytes": 1202760,
+  "sha256": "f8487c2a9e5fe909591b1ea9cfa1a8e3ef444fe8f62c5df6751b5b0ac9452b2a",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/towa.glb",
+  "bytes": 4224384,
+  "sha256": "00689924a5854ddde42627415861fbb5cedf7bd55b7ea369ac2dcca4a1629d1e",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/traveler.glb",
+  "bytes": 2316928,
+  "sha256": "3bfe465fa9637cc01e8ad876884b798bd4f1231ee932ac7eb03df1c1ccd84ee1",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/whale.glb",
+  "bytes": 5876652,
+  "sha256": "022a76564b66fdecd7702a2b1c5395cc9bf116a9ce01c14b50d98c0012d96b92",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Models/wheel.glb",
+  "bytes": 849732,
+  "sha256": "3b3b91d8cb61f3a8e84ada47ef0a20ebebe12e06226729cb279d448c404620ba",
+  "animations": [
+   "Greeting"
+  ]
+ },
+ {
+  "file": "Tools/J00.glb",
+  "bytes": 12104,
+  "sha256": "2ea329ffbed60151ad5de88c5a030181f802718f30c6a3483f9be5e98be2a8ab",
+  "animations": []
+ },
+ {
+  "file": "Tools/J01.glb",
+  "bytes": 17820,
+  "sha256": "5b6b19e9faa0b54927e349a3b1ea9806365dc6cbac7b2fde2d2fbdb545b6bd89",
+  "animations": []
+ },
+ {
+  "file": "Tools/J02.glb",
+  "bytes": 101176,
+  "sha256": "53670cdff14865851b4aee1445d6bf4b2bf7c195c684ce40ba40aeed92d2b4ac",
+  "animations": []
+ },
+ {
+  "file": "Tools/J03.glb",
+  "bytes": 42360,
+  "sha256": "c20da828026e6bd7078c432c1aa0b444e95a48694364df57ed7c3a2d245497e6",
+  "animations": []
+ },
+ {
+  "file": "Tools/J04.glb",
+  "bytes": 19648,
+  "sha256": "445b5c9dcffb45fefe5cd3601757054d94b495a8db35d84f92dbe2fc7182d29d",
+  "animations": []
+ },
+ {
+  "file": "Tools/J05.glb",
+  "bytes": 55060,
+  "sha256": "51c3a3e26c1a725ab2e0bf9ca3fc344157997e9ba9df303ad1ddb8cf67739640",
+  "animations": []
+ },
+ {
+  "file": "Tools/J06.glb",
+  "bytes": 73768,
+  "sha256": "bf098576f19e6e5caa8d167bb65cd2984bb07e8746e4b1b66bba3496c65fd5a7",
+  "animations": []
+ },
+ {
+  "file": "Tools/J07.glb",
+  "bytes": 10572,
+  "sha256": "10390c8998152e7f02800f8df1d5ae8f62fa6c29853223649f4aeef7f04fc0cd",
+  "animations": []
+ },
+ {
+  "file": "Tools/J08.glb",
+  "bytes": 30828,
+  "sha256": "d10aa748f174bca0c809792b2d433b98e3a61e39c5eeb2f54bed74b43d73a865",
+  "animations": []
+ },
+ {
+  "file": "Tools/J09.glb",
+  "bytes": 19640,
+  "sha256": "808dad6a85ef9856c35e3313ee0dac2653547f949fbdc77efc0f32b9d0b3e14c",
+  "animations": []
+ },
+ {
+  "file": "Tools/J10.glb",
+  "bytes": 27804,
+  "sha256": "88c2a86f616cc571fb2d2dc12042ea8a5c78fe5d0bf24337f9ee321a809ab7d4",
+  "animations": []
+ },
+ {
+  "file": "Tools/J11.glb",
+  "bytes": 42672,
+  "sha256": "e01729c244b67c72d60e86d1d7a0d7af23d4102fdb9c43fa9b179e400d7f15e2",
+  "animations": []
+ },
+ {
+  "file": "Tools/J12.glb",
+  "bytes": 40252,
+  "sha256": "40aef4212270e1b9161bc4bc30314da076df6dc20e1038e293f28b07e58b13ea",
+  "animations": []
+ },
+ {
+  "file": "Tools/J13.glb",
+  "bytes": 114384,
+  "sha256": "c1d44b027021a332f0480d6ed64df7bd3acc9daab5fc85794ca9388f5042681f",
+  "animations": []
+ },
+ {
+  "file": "Tools/J14.glb",
+  "bytes": 31988,
+  "sha256": "beba64270dc3b593c51cc6b82543843ea6fd1e48977a9a10fd46bdee57bebd19",
+  "animations": []
+ },
+ {
+  "file": "Tools/J15.glb",
+  "bytes": 22544,
+  "sha256": "97bf2590ffb614f9075b1533761984467b962527e9d7e1eafb78f33f7f40e140",
+  "animations": []
+ },
+ {
+  "file": "Tools/J16.glb",
+  "bytes": 8572,
+  "sha256": "e6179d816e3d6c57f1cf02ab612fa91a06961e3906ba02b01425790775eceb70",
+  "animations": []
+ },
+ {
+  "file": "Tools/J17.glb",
+  "bytes": 47920,
+  "sha256": "e30ea6296bbb1393f3f0995e3e334763375a32e9dd20859a924a6943caa960e6",
+  "animations": []
+ },
+ {
+  "file": "Tools/J18.glb",
+  "bytes": 57244,
+  "sha256": "32b5c9b6a6d1cb078ae9795d7ffa09e0392b06ad6bb641f648bc608f9fc936bf",
+  "animations": []
+ },
+ {
+  "file": "Tools/J19.glb",
+  "bytes": 20652,
+  "sha256": "4dcf30caa6742df77e702ac3c03f528148ad9aa78484ccbe50a83038eb3ae6f1",
+  "animations": []
+ },
+ {
+  "file": "Tools/J20.glb",
+  "bytes": 56888,
+  "sha256": "256c2f36ca5191f256f783749625ac1e45f4cff6cdd1319aa0bf103e2e872163",
+  "animations": []
+ },
+ {
+  "file": "Tools/J21.glb",
+  "bytes": 39368,
+  "sha256": "164e99ff9163ece9008f44ea77ae24c2f06a622ef2c9af074f947caa97995253",
+  "animations": []
+ },
+ {
+  "file": "Tools/J22.glb",
+  "bytes": 60632,
+  "sha256": "efb89fc6aea1c8abf66e33f81abce49b18bed05336348ba573714306f4b85d93",
+  "animations": []
+ },
+ {
+  "file": "Tools/J23.glb",
+  "bytes": 82164,
+  "sha256": "aa9e438379e1790d5bc31904b574483a956e3a1c3412ea1d2ca40aadaa7279ac",
+  "animations": []
+ },
+ {
+  "file": "Tools/J24.glb",
+  "bytes": 45616,
+  "sha256": "f6e0d6c0345a8e23b433363fd0df8b6fe533893023b059c240860f2f80411b59",
+  "animations": []
+ },
+ {
+  "file": "Tools/J25.glb",
+  "bytes": 128124,
+  "sha256": "47a89dde431428a32885786079add0a0392e3399f8ec2df7fd0a9de8f423b52e",
+  "animations": []
+ },
+ {
+  "file": "Tools/J26.glb",
+  "bytes": 51508,
+  "sha256": "ad8bd8f2bd870080a95bce5346dc5c8e854709048183a0cb8c1e3bbc942be7cb",
+  "animations": []
+ },
+ {
+  "file": "Tools/J27.glb",
+  "bytes": 19636,
+  "sha256": "58fa18ac15fa1d376e662120886a9bf04e552ee5604edf44534e39bd40c53b44",
+  "animations": []
+ },
+ {
+  "file": "Tools/J28.glb",
+  "bytes": 109072,
+  "sha256": "36a442c428aa051c9fb56759e1486949315d72328e99653b037a5aed65d4490e",
+  "animations": []
+ },
+ {
+  "file": "Tools/J29.glb",
+  "bytes": 72992,
+  "sha256": "1faaa9e9eb544dda3d8b1f1796ea2bfb200aeed491e0d052390c5aeb6b79d5d0",
+  "animations": []
+ },
+ {
+  "file": "Tools/J30.glb",
+  "bytes": 39672,
+  "sha256": "62cacf081eb7a425a170e7c639e880b7c08a8089b8597e09317bb5186db4967c",
+  "animations": []
+ },
+ {
+  "file": "Tools/J31.glb",
+  "bytes": 18824,
+  "sha256": "ffd8398f031ec56e47486561966bbb84def1dd98d31dd2b8f8f24ea669cf0e3e",
+  "animations": []
+ },
+ {
+  "file": "Tools/J32.glb",
+  "bytes": 65224,
+  "sha256": "4cf1e1fffd602a86d7bb9936e47f1dea90c2524f938522a1306a5a6b529cfe40",
+  "animations": []
+ },
+ {
+  "file": "Tools/J33.glb",
+  "bytes": 43928,
+  "sha256": "ca082534587a66c443ef5fd3de115a62c90547c0f9fe0ede9bd432764a86b7e8",
+  "animations": []
+ },
+ {
+  "file": "Tools/J34.glb",
+  "bytes": 70312,
+  "sha256": "9877cf0f90869d4daa7e9258efa0a2ed0b53f770e83a718f67037431d50d6778",
+  "animations": []
+ },
+ {
+  "file": "Tools/J35.glb",
+  "bytes": 17832,
+  "sha256": "66b47d0620abe00eb291e63caab857f32f1f0b456e72f8557a5793d1d85bfff4",
+  "animations": []
+ },
+ {
+  "file": "Tools/J36.glb",
+  "bytes": 15624,
+  "sha256": "ed450ed7ca4b4abb7db3eec8bc932f64da9accf60a871aff7cfd5a5318ec8399",
+  "animations": []
+ },
+ {
+  "file": "Tools/J37.glb",
+  "bytes": 42988,
+  "sha256": "0e125933ca3ba986765bbe99056c757fa255c2e36e3b6e64074828cae3ca6b77",
+  "animations": []
+ },
+ {
+  "file": "Tools/J38.glb",
+  "bytes": 36728,
+  "sha256": "28eae1f0673caf8949d8f77a6d90e4dce304d4077858f2fe1a982e54caa00c76",
+  "animations": []
+ },
+ {
+  "file": "Tools/J39.glb",
+  "bytes": 72336,
+  "sha256": "b4e11e8afabe6671ca8160d4d4b07907f68e45fff900ef44845fd5358c690aa3",
+  "animations": []
+ },
+ {
+  "file": "Tools/J40.glb",
+  "bytes": 54428,
+  "sha256": "072b690ca754274177813f1bc85846965f52bb00f8cfe1dec015ed0598f44c49",
+  "animations": []
+ },
+ {
+  "file": "Tools/J41.glb",
+  "bytes": 25140,
+  "sha256": "15c817c2fe644a762235d19c293829be8e0a719707b0878483955fec36466672",
+  "animations": []
+ },
+ {
+  "file": "Tools/J42.glb",
+  "bytes": 60352,
+  "sha256": "b8209fccb89574f010d91897e01f4826bd0d41cafe48c08dc610c8c5754626c4",
+  "animations": []
+ },
+ {
+  "file": "Tools/J43.glb",
+  "bytes": 53204,
+  "sha256": "5eda871f1d9d756288355b110a83e0b1b5b213f2dd07d259a6bdd287df643706",
+  "animations": []
+ },
+ {
+  "file": "Tools/J44.glb",
+  "bytes": 47736,
+  "sha256": "e70c8616a8b22402fc6ce34aa9d4deac2ada4aafe425ebca2c457ebf70ae8c63",
+  "animations": []
+ },
+ {
+  "file": "Tools/J45.glb",
+  "bytes": 82388,
+  "sha256": "c84ebb8ded84ea3e449459559a6de3e89156b0440cf26a0e9d4cfff64696b6f5",
+  "animations": []
+ },
+ {
+  "file": "Tools/J46.glb",
+  "bytes": 44524,
+  "sha256": "c7cc6f34ab1621606b9637d1bea2d4c0234e5eb75a66b11aaf4043b2b28a0dfd",
+  "animations": []
+ },
+ {
+  "file": "Tools/J47.glb",
+  "bytes": 15640,
+  "sha256": "c2ddae399e89236522ae045fb46506642432dd5c8b08ff5efaf4d1fe65a583c3",
+  "animations": []
+ },
+ {
+  "file": "Tools/J48.glb",
+  "bytes": 11868,
+  "sha256": "f833bca09bbd5359a7bf5b5e28e3da51ef3aede686bab17d3795ceb8759afa96",
+  "animations": []
+ },
+ {
+  "file": "Tools/J49.glb",
+  "bytes": 57960,
+  "sha256": "bff290469617d16ddf001c914f88ea7115fc82dc957c7e26f3211e97adb0b6d9",
+  "animations": []
+ },
+ {
+  "file": "Tools/J50.glb",
+  "bytes": 11596,
+  "sha256": "e0fb99205eb3db4f146216b30626e9be9dfcc617a933b1b36ebd97bc168a6a78",
+  "animations": []
+ },
+ {
+  "file": "Tools/J51.glb",
+  "bytes": 44472,
+  "sha256": "32c9cfd4132dbe2dd120d71f3250a7628f885525a2c6ba96d0db67874a2d5120",
+  "animations": []
+ },
+ {
+  "file": "Tools/J52.glb",
+  "bytes": 42708,
+  "sha256": "1d76403c3023453b28ae90dfb6b155365fb5a8dd3d21af7432be1c0f8cd68482",
+  "animations": []
+ },
+ {
+  "file": "Tools/J53.glb",
+  "bytes": 83500,
+  "sha256": "8ee687b35aa8bcb5f32dfc2529e501cc84ea832478c8504630f3a17120d62440",
+  "animations": []
+ },
+ {
+  "file": "Tools/J54.glb",
+  "bytes": 26712,
+  "sha256": "7cb31ebc705f96a9199078ad306e0f5434ec28bf890494c5441b4aafc9d2fe06",
+  "animations": []
+ },
+ {
+  "file": "Tools/J55.glb",
+  "bytes": 30712,
+  "sha256": "c20f7dfdf1dd412778cdae95bb4f1977c56743ee41ab219bf0c7a22717e4790d",
+  "animations": []
+ },
+ {
+  "file": "Tools/J56.glb",
+  "bytes": 108192,
+  "sha256": "ea73bebd0b809829ad5e07bb5d0c83d4409affd051a394934e54630447a6904a",
+  "animations": []
+ },
+ {
+  "file": "Tools/J57.glb",
+  "bytes": 84140,
+  "sha256": "61be36b8b8ca14a93803920ec9a8c65b5c9da3da3adf7dd269a6b4a277769d96",
+  "animations": []
+ },
+ {
+  "file": "Tools/J58.glb",
+  "bytes": 39384,
+  "sha256": "b48780217878fed8a7ef031d2437946ede02aae61927a557baec6337e6b9f54a",
+  "animations": []
+ },
+ {
+  "file": "Tools/J59.glb",
+  "bytes": 96708,
+  "sha256": "dfedad76d477dd18d86dd966f7ec33a6638e33b93ab10b2d47a2e8cced6dc97c",
+  "animations": []
+ },
+ {
+  "file": "Tools/J60.glb",
+  "bytes": 69304,
+  "sha256": "8e0959646aa3e42929d4113cc941fbff04fb7037ee8417d1386a02a1653b2621",
+  "animations": []
+ },
+ {
+  "file": "Tools/J61.glb",
+  "bytes": 140712,
+  "sha256": "b1312ce905d77b34f9d28b464e254ad1c285677886259bd3cb5166e6ba1d344b",
+  "animations": []
+ },
+ {
+  "file": "Tools/J62.glb",
+  "bytes": 51556,
+  "sha256": "6c5231e164c27fc8b85db6888a8022f6efa7c3ccedc7f8ff97bfaef33fa0123c",
+  "animations": []
+ },
+ {
+  "file": "Tools/J63.glb",
+  "bytes": 39064,
+  "sha256": "ee080b099cca5721617573a37454e850096d4ee8a842b9c927b53b621de541c4",
+  "animations": []
+ },
+ {
+  "file": "Tools/J64.glb",
+  "bytes": 36240,
+  "sha256": "7a28d40f5f9a99cd95a83d0cf08c78ce8701d0f6ad2583c335394e085ab7847f",
+  "animations": []
+ },
+ {
+  "file": "Tools/J65.glb",
+  "bytes": 73784,
+  "sha256": "472231f768a1ea634f90e1ce82f806cdc0e8628c7646299c66bc4704796b98c1",
+  "animations": []
+ },
+ {
+  "file": "Tools/J66.glb",
+  "bytes": 53096,
+  "sha256": "0ee01cd1a73dd5ca2e6a9c04c42306919d2e7a8a34bdbba9b44ada7dd315e806",
+  "animations": []
+ },
+ {
+  "file": "Tools/J67.glb",
+  "bytes": 42928,
+  "sha256": "f5ee8e35c0ddf30a4b460d873dcbef5db9f858324008caec79f187c9cd680ee5",
+  "animations": []
+ },
+ {
+  "file": "Tools/J68.glb",
+  "bytes": 63224,
+  "sha256": "e95f5751555cbc8a119be2e177c1e188f0c91541d56f3a8659223d59de3c903f",
+  "animations": []
+ },
+ {
+  "file": "Tools/J69.glb",
+  "bytes": 25680,
+  "sha256": "135f4e23c3f69e37d14226c23c28052614b63e717c1fcf02090da9583053ec72",
+  "animations": []
+ },
+ {
+  "file": "Tools/J70.glb",
+  "bytes": 35996,
+  "sha256": "3032259b1b694e3ee5d80c5a041e2a19da6dd54a53fae5fd829a005a35ac14d2",
+  "animations": []
+ },
+ {
+  "file": "Tools/J71.glb",
+  "bytes": 56740,
+  "sha256": "bbf79dfa8797cc9d0b77428f47137bde92948cd391d867cb082aa04b87a1a296",
+  "animations": []
+ },
+ {
+  "file": "Tools/J72.glb",
+  "bytes": 46984,
+  "sha256": "94f39562278561d5291af8adb1972a6767ee60a08bb3a90d1bfdd21fc112258a",
+  "animations": []
+ },
+ {
+  "file": "Tools/J73.glb",
+  "bytes": 15124,
+  "sha256": "4ee0bdb756d896c50bf53a7592014a3285d03d5461c7883c9856d5847e3d4d5c",
+  "animations": []
+ },
+ {
+  "file": "Tools/J74.glb",
+  "bytes": 98280,
+  "sha256": "5081ae7a7897b13254a0f51a20d621dfbe30b69f5b03a1b0c3c75ba60c7642db",
+  "animations": []
+ },
+ {
+  "file": "Tools/J75.glb",
+  "bytes": 62276,
+  "sha256": "c51a1acf63c0d5b70f81bbdfbd874353ad534b5f0b76af34491420a2a7ed2545",
+  "animations": []
+ },
+ {
+  "file": "Windows/W00.glb",
+  "bytes": 206412,
+  "sha256": "cd067d0ba88dd561fdd55abf7a72638c7e96f66e79e944a5394977c33ef008ba",
+  "animations": []
+ },
+ {
+  "file": "Windows/W01.glb",
+  "bytes": 179060,
+  "sha256": "7083b2d0c984ac69ce157404214af0cdcb2b4c96219f454cd315a766de0b733a",
+  "animations": []
+ },
+ {
+  "file": "Windows/W02.glb",
+  "bytes": 183940,
+  "sha256": "a5b0f6a46d8f9eb843373c483d74db3df5f8c27b19f860ecc73c5c82e9a4e59c",
+  "animations": []
+ },
+ {
+  "file": "Windows/W03.glb",
+  "bytes": 152592,
+  "sha256": "975f8672bbb21668e3b567d92b2d87014e15844ed764f5017d2308fa9fdf0e9a",
+  "animations": []
+ },
+ {
+  "file": "Windows/W04.glb",
+  "bytes": 193728,
+  "sha256": "9a27791fcb7f5e689d8e01e1636c3ba5f9d2f759a9de1c46afbd6b376b1e2e6b",
+  "animations": []
+ },
+ {
+  "file": "Windows/W05.glb",
+  "bytes": 162908,
+  "sha256": "7929cbe4df031928e7e8755d6654ed1211f64a40680f7f6a5b1ee726743fed22",
+  "animations": []
+ },
+ {
+  "file": "Windows/W06.glb",
+  "bytes": 215428,
+  "sha256": "cd8b0d5544072d8e0e31ff0ef8e9602ae54a8fca766e03422e187bc0ecbfd3df",
+  "animations": []
+ },
+ {
+  "file": "Windows/W07.glb",
+  "bytes": 177668,
+  "sha256": "4636d60baa36e47bd4db4290c67428acc118e4ebd68afe5aad227c811a96afd6",
+  "animations": []
+ },
+ {
+  "file": "Windows/W08.glb",
+  "bytes": 185976,
+  "sha256": "85cb62f07346ba9906bd9bbdce0721a866ef47d0807fc202a1bf4bf67732f995",
+  "animations": []
+ },
+ {
+  "file": "Windows/W09.glb",
+  "bytes": 173752,
+  "sha256": "66b40c50e93b5cc9eb6106e3eedddded41bba525b6e05d4ca649371fd56d9f06",
+  "animations": []
+ },
+ {
+  "file": "Windows/W10.glb",
+  "bytes": 194136,
+  "sha256": "67c6075c641c0848fdc48064deb681c30c7a1246844aa9c2ac3d450fcf97fff0",
+  "animations": []
+ },
+ {
+  "file": "Windows/W11.glb",
+  "bytes": 162896,
+  "sha256": "7f6e76fe58fbd4cfa50cd463f6b94ea525f5ff2df7f4603da315fd9d8961d37e",
+  "animations": []
+ },
+ {
+  "file": "Windows/W12.glb",
+  "bytes": 205196,
+  "sha256": "a5e086ceb4b015bb69850eb3f2f17b80e4ba65b86d3778c65fa0612a80950a3b",
+  "animations": []
+ },
+ {
+  "file": "Windows/W13.glb",
+  "bytes": 147144,
+  "sha256": "9a4892260f7c0a4d4e5c6e841dc7c145273369f34dc9fafd9777f82089cc4f7d",
+  "animations": []
+ },
+ {
+  "file": "Windows/W14.glb",
+  "bytes": 172436,
+  "sha256": "ececdd03474950236fc65fbd0d53cfe5de1a223314a8b5409be9f1040d24a253",
+  "animations": []
+ },
+ {
+  "file": "Windows/W15.glb",
+  "bytes": 158572,
+  "sha256": "a9d5338e2f67dcb5f71e94aa04b8e811ed83c57cc6f85c524f0ab78565337e86",
+  "animations": []
+ },
+ {
+  "file": "Windows/W16.glb",
+  "bytes": 216760,
+  "sha256": "2d6cd87a41b27fdd7d9a8fe4237d7ff1406e7625ff51a08e7bb3910ed8ae218a",
+  "animations": []
+ },
+ {
+  "file": "Windows/W17.glb",
+  "bytes": 145384,
+  "sha256": "344b7bce6526cb2ecf689751d2e63e8384fdab9b9031755d7a031333b6bcb905",
+  "animations": []
+ },
+ {
+  "file": "Windows/W18.glb",
+  "bytes": 168160,
+  "sha256": "22a32d729ce66bf19e78947df99a3d29441bff6921104c0f2fe6b5d90cda0dd7",
+  "animations": []
+ },
+ {
+  "file": "Windows/W19.glb",
+  "bytes": 166640,
+  "sha256": "0b066c1b1ade07ce6304ca87927cf0ef59769a5e909d2c20752bde40eddda230",
+  "animations": []
+ },
+ {
+  "file": "Windows/W20.glb",
+  "bytes": 177336,
+  "sha256": "3f127b8842f38e3ad4d3d6eb1c56b55e47c302733511322ddc0bc1b9b3f59301",
+  "animations": []
+ },
+ {
+  "file": "Windows/W21.glb",
+  "bytes": 182728,
+  "sha256": "30cea2ba73e78432ffccad361661d556972c2ff56c65615520bb7302090a03db",
+  "animations": []
+ },
+ {
+  "file": "Windows/W22.glb",
+  "bytes": 182308,
+  "sha256": "d730c681d894432940a9bdcc40c2a6bfb30dbeb4b23eb8fe188e4970697c156c",
+  "animations": []
+ },
+ {
+  "file": "Windows/W23.glb",
+  "bytes": 204784,
+  "sha256": "2982f72130041f5b2a6a9dfe74a3d38cea1f412707ebfe7bb93282204680b354",
+  "animations": []
+ },
+ {
+  "file": "Windows/W24.glb",
+  "bytes": 198704,
+  "sha256": "b27d653b61da08d0128c7059636f4a6a83a3a6d9d021ecbb7f27f6bcace014e5",
+  "animations": []
+ },
+ {
+  "file": "Windows/W25.glb",
+  "bytes": 225140,
+  "sha256": "2d5897cdab61ebbdf2c904570cf255e5c48d9496959a80b6e5a8d0814640e519",
+  "animations": []
+ },
+ {
+  "file": "Windows/W26.glb",
+  "bytes": 212956,
+  "sha256": "57eff7702f6f88dc2d4d028d024b4f1e148e2e841c318886dc28b2e02e189162",
+  "animations": []
+ },
+ {
+  "file": "Windows/W27.glb",
+  "bytes": 236608,
+  "sha256": "a61f5be15326a7a8d793b58be3775b6871e5c330231a00d65bc5cc5b22270efd",
+  "animations": []
+ },
+ {
+  "file": "Windows/W28.glb",
+  "bytes": 194908,
+  "sha256": "9331459a85f5c376bf181899fc0c9ae63bf7f4b54faa8909e21b3633a3c09bcd",
+  "animations": []
+ },
+ {
+  "file": "Windows/W29.glb",
+  "bytes": 146160,
+  "sha256": "e128c972629865ab62e497b4f036b2e3b06e70f8ba42b0048a99c7705c0a99ef",
+  "animations": []
+ },
+ {
+  "file": "Windows/W30.glb",
+  "bytes": 164488,
+  "sha256": "c2e754dab925a472bab358380a8a711619ca799b9f874bb63a933296a84d0ce2",
+  "animations": []
+ },
+ {
+  "file": "Windows/W31.glb",
+  "bytes": 196652,
+  "sha256": "2ec19a76c22c7956f0447e14a4366084049fb3cbd270d7dabec0cc373e5ed6e8",
+  "animations": []
+ },
+ {
+  "file": "Windows/W32.glb",
+  "bytes": 203648,
+  "sha256": "4dbbfd01c324dfcbe1e885cc886f00c2a2a9a40c63e44e8499116a4ea8fd6334",
+  "animations": []
+ },
+ {
+  "file": "Windows/W33.glb",
+  "bytes": 155656,
+  "sha256": "ec7fffe47d6fa7305b4f6d87fc943238cd5ed6e6c600993fa1c17ab11577d417",
+  "animations": []
+ },
+ {
+  "file": "Windows/W34.glb",
+  "bytes": 190516,
+  "sha256": "a0b1cf0055ccf3fd823086b64f6f90245ca29a33859ab982a8cc7a3c6fae8dce",
+  "animations": []
+ },
+ {
+  "file": "Windows/W35.glb",
+  "bytes": 159120,
+  "sha256": "23f34c192c5302c8cb91b481c8c94670e644c636d45d73460260cfcfd6284c04",
+  "animations": []
+ },
+ {
+  "file": "Windows/W36.glb",
+  "bytes": 175176,
+  "sha256": "7f36e9f1c399a53a3b3dd9338aa068ad9fffc67393e2edd6089af0f213b5c8d5",
+  "animations": []
+ },
+ {
+  "file": "Windows/W37.glb",
+  "bytes": 382084,
+  "sha256": "2002f60fbd81673b9a050858feb5843f21752ffa3c3649256529d6c4e11be8c1",
+  "animations": []
+ },
+ {
+  "file": "Windows/W38.glb",
+  "bytes": 201784,
+  "sha256": "c1f9d9669d17eaa287f75a9a459956287b6c9220c049aac648b7c953b67596cd",
+  "animations": []
+ },
+ {
+  "file": "Windows/W39.glb",
+  "bytes": 164488,
+  "sha256": "36ebec73e8d2da3ad88f08083bba5f055195d9e52fb939ace12dcac3f16e4547",
+  "animations": []
+ },
+ {
+  "file": "Windows/W40.glb",
+  "bytes": 203904,
+  "sha256": "f0edcdd6e59814028eaf7efa0a37a02072f0ba1c84fd8db30b7415305caac5c5",
+  "animations": []
+ },
+ {
+  "file": "Windows/W41.glb",
+  "bytes": 151428,
+  "sha256": "8268bdc5c2eec140a476fe2a4716afb1ba55eb553b2b639ebe8afa7b04d6a084",
+  "animations": []
+ },
+ {
+  "file": "Windows/W42.glb",
+  "bytes": 167684,
+  "sha256": "9132797892d9ca57b61c10043989b2bcf1b4996092207f28653ea1ee2723cc8c",
+  "animations": []
+ },
+ {
+  "file": "Windows/W43.glb",
+  "bytes": 209808,
+  "sha256": "fc3b62d50225c2b28c94de07f91d6addc69885d3f219a7262e1a06530d81a8ee",
+  "animations": []
+ },
+ {
+  "file": "Windows/W44.glb",
+  "bytes": 190028,
+  "sha256": "4c9d8ac80a358157fc457d1a107c2c79e0ee3568c3508a51d7519fad94be8903",
+  "animations": []
+ },
+ {
+  "file": "Windows/W45.glb",
+  "bytes": 186136,
+  "sha256": "9961241c7216067b17f3b32f9a80e24439237b6d1df45490b8681e74511a68dd",
+  "animations": []
+ },
+ {
+  "file": "Windows/W46.glb",
+  "bytes": 222328,
+  "sha256": "5e5a3c84c1a4e0f95bd9c262e9160128230e7805060145f91526dcc1e4322c74",
+  "animations": []
+ },
+ {
+  "file": "Windows/W47.glb",
+  "bytes": 187644,
+  "sha256": "5e86d677e1789c43601673ef92dbce0c9b6b8e8d9c42e4886dbdfad2c2dce06a",
+  "animations": []
+ },
+ {
+  "file": "Windows/W48.glb",
+  "bytes": 188488,
+  "sha256": "fac3f2e6d7ca2a2fff121ec15be8fce5d9f022c47221ed858d52f5ead850302f",
+  "animations": []
+ },
+ {
+  "file": "Windows/W49.glb",
+  "bytes": 167324,
+  "sha256": "2fc154d2da59985f8f11ec42ce54b20487cfcd6e7590f7d488f0596947e55ef5",
+  "animations": []
+ },
+ {
+  "file": "Windows/W50.glb",
+  "bytes": 192240,
+  "sha256": "0c02ed1cda73ac4996274912c4fd87d38b99177ed5db73fd99b0aab5851ad8fe",
+  "animations": []
+ }
+]

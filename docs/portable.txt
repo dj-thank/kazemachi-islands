@@ -1,5 +1,5 @@
 風待ち群島　空に咲く夜　｜　KAZEMACHI ISLANDS
-風の旅券　SHARED SKY　8.0　サーバー版
+風の旅券　SHARED SKY　8.1　サーバー版
 
 このフォルダーは書き込み可能な場所に展開してください。
 Node.js 22.13 以降が必要です。必要なライブラリと収録音は同梱しています。
@@ -15,6 +15,11 @@ Windows の場合は Start-Windows.cmd を開いてください。
 2. 「船に会いに行く」で二人とも同じ街へ。鯨ボタンから灯りを送りましょう。
 3. そばにいる旅人の星を探し、Shift + G で手を振ります。もう一人が応えると星の橋がかかります。
 4. 9 で旅券を開き、「旅じたく」から姿と色を変えたり、ひとり旅に切り替えたりできます。
+
+■ 名前をつけて街で話す
+通りの案内図の「名前・チャット」で愛称を選びます。名前と街はオンラインの旅人に見えます。
+同じ街の人が2分間読める公開メモに、本名や連絡先は書かないでください。
+ゲームを配布するときは、書き込みのある state/ を含めず、元の ZIP を渡してください。
 
 ■ 待ち合わせて空を飛ぶ
 左下の時計または 9 →「いま」→「待ち合わせ」→「発券してリンクをコピー」。
@@ -45,6 +50,8 @@ Press 9 to find events, other towns and your Journal. Press 0 to switch camera.
 Create a 30-minute ticket under Now > Meet up. Paste the link into the second profile.
 Select Join this trip, then fly nearby with F. Tap Send birds. Use Towns > Party to meet again.
 Ticket holders who join can see each other's current towns. Only share with people you trust.
+Choose Lane map > Name & chat to set a public nickname. Notes are visible in one town for two minutes.
+Keep personal details out of your nickname and notes.
 Ctrl + C stops the server. The default is loopback only. Shared lights persist in state/.
 Use --memory for a temporary database or --auto to select a free port.
 Keep state/ private. Your travel pass and custom model stay in your browser.

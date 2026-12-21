@@ -23,6 +23,10 @@ function scan(dir){
    const b=readFileSync(file)
    sourceBytes+=b.length
    if(/^audio\/[sabcqd][0-9]{3}\.mp3$/.test(p))continue
+   if(/^world\/people\/[0-9]{3}\/(?:0[1-9]|1[0-4])\.webp$/.test(p)){
+    if(b.length<1000||b.length>1400000||b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WEBP'||b.includes(Buffer.from('Exif\0\0'))||b.includes(Buffer.from('GPSLatitude')))failures.push(p+' portrait sheet')
+    continue
+   }
    if(/^docs\/[a-z0-9-]+\.(jpg|webp|png)$/.test(p)){
     if(b.length>1400000||b.includes(Buffer.from('Exif\0\0')))failures.push(p+' image metadata or size')
     continue

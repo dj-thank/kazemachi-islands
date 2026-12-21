@@ -1,0 +1,2181 @@
+{
+ "schema": "Kazemachi.StreetTools/1",
+ "scope": "散歩版の選択肢。映画で確定した出来事とは分ける。",
+ "key": "resident.job = jobs.id / resident.tendency = responses.id",
+ "jobs": [
+  {
+   "id": 0,
+   "code": "J00",
+   "name": "風車の羽根師",
+   "task": "欠けた羽根を一枚ずつ削り直す",
+   "prop": "削りかけの白い羽根",
+   "desk": "風車小屋の作業台",
+   "jp": "うん。いま、風が軽くなった。",
+   "en": "There. The wind feels lighter now.",
+   "model": "Tools/J00.glb",
+   "prompt": "削った羽根、どこに風が来たかわかるようにしたいんだ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "先に糸を結ぶ",
+     "reply": "糸のほうが先に走った。羽根があとから追いかけてる。"
+    },
+    {
+     "via": "friend",
+     "action": "端を白く残す",
+     "reply": "白いとこだけ、もう雲の中だ。"
+    }
+   ],
+   "sha256": "2ea329ffbed60151ad5de88c5a030181f802718f30c6a3483f9be5e98be2a8ab",
+   "bytes": 12104,
+   "triangles": 132
+  },
+  {
+   "id": 1,
+   "code": "J01",
+   "name": "風向計の校正係",
+   "task": "屋根の吹き流しと針の向きを比べる",
+   "prop": "二色の吹き流し",
+   "desk": "堤の風向塔",
+   "jp": "こっちの風、さっきと逆だよ。",
+   "en": "The wind’s turned around on this side.",
+   "model": "Tools/J01.glb",
+   "prompt": "二本の吹き流しが別々の方を向くんだ。どっちを記録する？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "屋根の上",
+     "reply": "上空から先に春が来たって書いておこう。"
+    },
+    {
+     "via": "friend",
+     "action": "足元の風",
+     "reply": "裾の揺れまで拾うなんて。地図に低い風の欄が要るね。"
+    }
+   ],
+   "sha256": "5b6b19e9faa0b54927e349a3b1ea9806365dc6cbac7b2fde2d2fbdb545b6bd89",
+   "bytes": 17820,
+   "triangles": 396
+  },
+  {
+   "id": 2,
+   "code": "J02",
+   "name": "朝焼けのパン職人",
+   "task": "通勤船の汽笛に合わせて窯を開ける",
+   "prop": "焦げ目をつけた小さなパン",
+   "desk": "朝焼けベーカリー",
+   "jp": "もうちょっと。いま、いい音がするから。",
+   "en": "Just a second. Listen to that crust.",
+   "model": "Tools/J02.glb",
+   "prompt": "きょう一つだけ、パンの裏に印をつけられるよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "汽笛の輪っか",
+     "reply": "向こうの便が鳴るまで、この輪からのぞいていこう。"
+    },
+    {
+     "via": "friend",
+     "action": "指先のくぼみ",
+     "reply": "くぼみに、蜂蜜がひとさじ。いいところまで入った。"
+    }
+   ],
+   "sha256": "53670cdff14865851b4aee1445d6bf4b2bf7c195c684ce40ba40aeed92d2b4ac",
+   "bytes": 101176,
+   "triangles": 2848
+  },
+  {
+   "id": 3,
+   "code": "J03",
+   "name": "粉ひき係",
+   "task": "風が強い日は二つ目の臼を回す",
+   "prop": "小麦の粉袋",
+   "desk": "臼の間",
+   "jp": "今日は、あと二袋いけるね。",
+   "en": "We’ll get through two more bags today.",
+   "model": "Tools/J03.glb",
+   "prompt": "袋の底に少しだけ残った粉、どうする？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "手の形を取る",
+     "reply": "親指が二本ある。ああ、私の手がずれてた。"
+    },
+    {
+     "via": "friend",
+     "action": "二つに分ける",
+     "reply": "半分ずつ水を入れたら、耳みたいなパンが二つ。"
+    }
+   ],
+   "sha256": "c20da828026e6bd7078c432c1aa0b444e95a48694364df57ed7c3a2d245497e6",
+   "bytes": 42360,
+   "triangles": 1072
+  },
+  {
+   "id": 4,
+   "code": "J04",
+   "name": "風車塔の塗り手",
+   "task": "屋根の向こうからも見える印を塗る",
+   "prop": "空色の刷毛",
+   "desk": "風車の工房",
+   "jp": "左の塔は、もう乾いてるよ。",
+   "en": "The tower on the left is dry now.",
+   "model": "Tools/J04.glb",
+   "prompt": "空色が乾かないうちに、塔の端を一本だけ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "朝の色を混ぜる",
+     "reply": "一番高いところが、いつまでも朝焼けだね。"
+    },
+    {
+     "via": "friend",
+     "action": "空白を残す",
+     "reply": "塗ってない所、本物の空が映ってる。"
+    }
+   ],
+   "sha256": "445b5c9dcffb45fefe5cd3601757054d94b495a8db35d84f92dbe2fc7182d29d",
+   "bytes": 19648,
+   "triangles": 216
+  },
+  {
+   "id": 5,
+   "code": "J05",
+   "name": "帆糸の撚り手",
+   "task": "細い糸を三本ずつ風にさらす",
+   "prop": "三つ編みの糸",
+   "desk": "撚り糸小屋",
+   "jp": "ゆるいところ、指で探して。",
+   "en": "Run your finger along it for loose spots.",
+   "model": "Tools/J05.glb",
+   "prompt": "最後の一筋。三本のうち、どれを表に出そうか。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "黄色の糸",
+     "reply": "岸にいる人から、なびく糸が見えるって。"
+    },
+    {
+     "via": "friend",
+     "action": "波色の糸",
+     "reply": "一筋だけ、海に続いてるみたい。"
+    }
+   ],
+   "sha256": "51c3a3e26c1a725ab2e0bf9ca3fc344157997e9ba9df303ad1ddb8cf67739640",
+   "bytes": 55060,
+   "triangles": 1592
+  },
+  {
+   "id": 6,
+   "code": "J06",
+   "name": "星図の製本係",
+   "task": "紙を折る場所から星の印を逃がす",
+   "prop": "半分に折った青い紙",
+   "desk": "星図の綴じ場",
+   "jp": "ほら、折り目を開くと、海だよ。",
+   "en": "Open along the fold. There’s the sea.",
+   "model": "Tools/J06.glb",
+   "prompt": "青い紙を一度だけ折るよ。星図の続きはどこに置く？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "表紙の裏",
+     "reply": "開いたとたんに一番星。閉じても忘れないね。"
+    },
+    {
+     "via": "friend",
+     "action": "二つの頁の境",
+     "reply": "本をひらくと、離れていた二つの星が並んだよ。"
+    }
+   ],
+   "sha256": "bf098576f19e6e5caa8d167bb65cd2984bb07e8746e4b1b66bba3496c65fd5a7",
+   "bytes": 73768,
+   "triangles": 1376
+  },
+  {
+   "id": 7,
+   "code": "J07",
+   "name": "星見台の案内係",
+   "task": "背の低い客に足台を貸す",
+   "prop": "傷だらけの踏み台",
+   "desk": "星見台",
+   "jp": "ここなら、ひとりでのぞけるよ。",
+   "en": "You can look through it on your own here.",
+   "model": "Tools/J07.glb",
+   "prompt": "この踏み台、上ってみて。何が見えた？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "いちばん遠い窓",
+     "reply": "私も隣に上がろうかな。向こうから手を振ってる。"
+    },
+    {
+     "via": "friend",
+     "action": "手すりの小さな傷",
+     "reply": "私が背伸びしてた頃につけた傷。まだあったんだ。"
+    }
+   ],
+   "sha256": "10390c8998152e7f02800f8df1d5ae8f62fa6c29853223649f4aeef7f04fc0cd",
+   "bytes": 10572,
+   "triangles": 108
+  },
+  {
+   "id": 8,
+   "code": "J08",
+   "name": "レンズの研磨師",
+   "task": "磨いたガラスに糸を映してゆがみを探す",
+   "prop": "糸を張った黒い枠",
+   "desk": "鏡筒の工房",
+   "jp": "細い線が、まっすぐになった。",
+   "en": "That fine line’s straight now.",
+   "model": "Tools/J08.glb",
+   "prompt": "磨いたレンズの向こうに、糸を一本張るよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "窓の縁と重ねる",
+     "reply": "端から端まで、一本も曲がらなかったね。"
+    },
+    {
+     "via": "friend",
+     "action": "星の列をつなぐ",
+     "reply": "ここ、ほんの少し欠けてる。最後の星をもう一度磨こう。"
+    }
+   ],
+   "sha256": "d10aa748f174bca0c809792b2d433b98e3a61e39c5eeb2f54bed74b43d73a865",
+   "bytes": 30828,
+   "triangles": 612
+  },
+  {
+   "id": 9,
+   "code": "J09",
+   "name": "喫茶室の給仕",
+   "task": "湯気で窓が曇る前に布を配る",
+   "prop": "薄青のクロス",
+   "desk": "夜の喫茶室",
+   "jp": "いちばん奥の席、空いたよ。",
+   "en": "The seat at the very back just opened up.",
+   "model": "Tools/J09.glb",
+   "prompt": "水色の布、誰のそばに敷こうか。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "窓のそばの一席",
+     "reply": "カップをのけると、空の色がもう一つ。"
+    },
+    {
+     "via": "friend",
+     "action": "奥の給仕台",
+     "reply": "いつも見送る側だから。座っていいの？"
+    }
+   ],
+   "sha256": "808dad6a85ef9856c35e3313ee0dac2653547f949fbdc77efc0f32b9d0b3e14c",
+   "bytes": 19640,
+   "triangles": 216
+  },
+  {
+   "id": 10,
+   "code": "J10",
+   "name": "星の時刻係",
+   "task": "屋上の時計と地上の時計を合わせる",
+   "prop": "短い巻き鍵",
+   "desk": "星見台の時計室",
+   "jp": "合った。どっちも同じ音。",
+   "en": "There. They tick together now.",
+   "model": "Tools/J10.glb",
+   "prompt": "時計を合わせる目印をひとつ、お願い。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "星が窓を出るとき",
+     "reply": "窓の外と時計の中、同時に夜になったね。"
+    },
+    {
+     "via": "friend",
+     "action": "最初の欠伸",
+     "reply": "……あ。私のだった。いいよ、いま合わせた。"
+    }
+   ],
+   "sha256": "88c2a86f616cc571fb2d2dc12042ea8a5c78fe5d0bf24337f9ee321a809ab7d4",
+   "bytes": 27804,
+   "triangles": 752
+  },
+  {
+   "id": 11,
+   "code": "J11",
+   "name": "星図の点検係",
+   "task": "二枚の図を重ねて印の位置を調べる",
+   "prop": "小さな透かし台",
+   "desk": "星図の検査机",
+   "jp": "この点、去年より明るいね。",
+   "en": "This spot’s brighter than last year.",
+   "model": "Tools/J11.glb",
+   "prompt": "透かし台に古い地図と新しい地図を重ねたよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "動いた星を探す",
+     "reply": "ほんの爪の先だけ。ちゃんと遠出してたんだね。"
+    },
+    {
+     "via": "friend",
+     "action": "消えた印を拾う",
+     "reply": "この丸、昔ここにあった屋台だ。地図の裏に残そう。"
+    }
+   ],
+   "sha256": "e01729c244b67c72d60e86d1d7a0d7af23d4102fdb9c43fa9b179e400d7f15e2",
+   "bytes": 42672,
+   "triangles": 748
+  },
+  {
+   "id": 12,
+   "code": "J12",
+   "name": "梨の選果係",
+   "task": "実の香りで食べごろを分ける",
+   "prop": "葉を一枚残した梨",
+   "desk": "青果市場の選果台",
+   "jp": "これは今日。こっちは明日のぶん。",
+   "en": "This one’s for today. That one’s for tomorrow.",
+   "model": "Tools/J12.glb",
+   "prompt": "梨の葉、一枚だけ残したよ。どっちを上にする？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "光の当たった側",
+     "reply": "よく熟れた色だ。箱を開けたら、ぱっと朝になるね。"
+    },
+    {
+     "via": "friend",
+     "action": "葉の影があった側",
+     "reply": "ここだけ薄い緑。運ぶ間も、木の上のこと覚えてそう。"
+    }
+   ],
+   "sha256": "40aef4212270e1b9161bc4bc30314da076df6dc20e1038e293f28b07e58b13ea",
+   "bytes": 40252,
+   "triangles": 1060
+  },
+  {
+   "id": 13,
+   "code": "J13",
+   "name": "果樹園のかご編み",
+   "task": "傷がつかないよう底を丸く編む",
+   "prop": "編みかけの籐かご",
+   "desk": "果樹園のかご小屋",
+   "jp": "下から触って。ね、やわらかい。",
+   "en": "Feel underneath. Soft, isn’t it?",
+   "model": "Tools/J13.glb",
+   "prompt": "持ち手を編むところ。ゆるみを一つだけ、どこに残そう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "腕を通す側",
+     "reply": "手袋のままでも、すっと腕が入ったよ。"
+    },
+    {
+     "via": "friend",
+     "action": "かごの底",
+     "reply": "そのへこみに、いちばん小さい実が収まった。"
+    }
+   ],
+   "sha256": "c1d44b027021a332f0480d6ed64df7bd3acc9daab5fc85794ca9388f5042681f",
+   "bytes": 114384,
+   "triangles": 2904
+  },
+  {
+   "id": 14,
+   "code": "J14",
+   "name": "ジュースの仕込み係",
+   "task": "最初の一杯を小さなさじで味見する",
+   "prop": "長い銀のさじ",
+   "desk": "果実のジュース屋",
+   "jp": "今朝のは、少しだけすっぱいね。",
+   "en": "This morning’s batch has a little tang.",
+   "model": "Tools/J14.glb",
+   "prompt": "最後のひとさじ、音を立てていいよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "底からすくう",
+     "reply": "底に残った果肉が、最初のひと口に入った。"
+    },
+    {
+     "via": "friend",
+     "action": "縁をなぞる",
+     "reply": "りん。注文のベルと同じ高さで鳴ったね。"
+    }
+   ],
+   "sha256": "beba64270dc3b593c51cc6b82543843ea6fd1e48977a9a10fd46bdee57bebd19",
+   "bytes": 31988,
+   "triangles": 838
+  },
+  {
+   "id": 15,
+   "code": "J15",
+   "name": "若木の世話係",
+   "task": "枝の広がる向きに支柱を立てる",
+   "prop": "日付を書いた添え木",
+   "desk": "若木の畑",
+   "jp": "空いてるほうに、伸びておいで。",
+   "en": "Go on. There’s room to grow over here.",
+   "model": "Tools/J15.glb",
+   "prompt": "添え木の日付の下、一行だけ空いてる。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "今日の背丈",
+     "reply": "この線、明日はもう追い抜かれるかな。"
+    },
+    {
+     "via": "friend",
+     "action": "今日の天気",
+     "reply": "次に雨が降った日に、またこの字を見に来よう。"
+    }
+   ],
+   "sha256": "97bf2590ffb614f9075b1533761984467b962527e9d7e1eafb78f33f7f40e140",
+   "bytes": 22544,
+   "triangles": 516
+  },
+  {
+   "id": 16,
+   "code": "J16",
+   "name": "果樹のはしご番",
+   "task": "一段ごとに緩みがないか触って調べる",
+   "prop": "細い木のはしご",
+   "desk": "木もれび果樹園",
+   "jp": "いちばん上に、ひとつ残ってる。",
+   "en": "There’s one left at the very top.",
+   "model": "Tools/J16.glb",
+   "prompt": "一番下の段、見えにくいね。どんな印がいい？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "白い帯",
+     "reply": "夕方でも、ここからならよく見える。"
+    },
+    {
+     "via": "friend",
+     "action": "葉の形の目印",
+     "reply": "最後の一段を降りるときだけ、葉っぱが一枚増える。"
+    }
+   ],
+   "sha256": "e6179d816e3d6c57f1cf02ab612fa91a06961e3906ba02b01425790775eceb70",
+   "bytes": 8572,
+   "triangles": 84
+  },
+  {
+   "id": 17,
+   "code": "J17",
+   "name": "ジャムの瓶詰め係",
+   "task": "季節の最初の瓶に収穫日を書く",
+   "prop": "紫色のふたの瓶",
+   "desk": "市場の加工室",
+   "jp": "開けると、夏の匂いがするよ。",
+   "en": "Open it. It smells like summer.",
+   "model": "Tools/J17.glb",
+   "prompt": "ふたをしたら、今日の味に名前をつけよう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "遠回りの午後",
+     "reply": "じゃあ、この瓶だけ、ひと晩長く寝かせようか。"
+    },
+    {
+     "via": "friend",
+     "action": "走って帰る夕方",
+     "reply": "一番に開けたくなるね。明日のパンを取っとこう。"
+    }
+   ],
+   "sha256": "e30ea6296bbb1393f3f0995e3e334763375a32e9dd20859a924a6943caa960e6",
+   "bytes": 47920,
+   "triangles": 948
+  },
+  {
+   "id": 18,
+   "code": "J18",
+   "name": "灯台の窓拭き",
+   "task": "海から来た塩を布で拭き取る",
+   "prop": "白い塩のついた布",
+   "desk": "水灯台の展望窓",
+   "jp": "あの船の旗まで見えるよ。",
+   "en": "I can even see the flag on that boat.",
+   "model": "Tools/J18.glb",
+   "prompt": "潮の跡、白く残ったのはどの辺？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "窓の角",
+     "reply": "磨いたら、角にかくれてた小さな船が見えたよ。"
+    },
+    {
+     "via": "friend",
+     "action": "真ん中の細い線",
+     "reply": "これは向こうの雲だった。ふたりでずいぶん磨いたね。"
+    }
+   ],
+   "sha256": "32b5c9b6a6d1cb078ae9795d7ffa09e0392b06ad6bb641f648bc608f9fc936bf",
+   "bytes": 57244,
+   "triangles": 1116
+  },
+  {
+   "id": 19,
+   "code": "J19",
+   "name": "潮位の記録係",
+   "task": "浮きの高さを手帳に写す",
+   "prop": "濡れた目盛り板",
+   "desk": "波止場の目盛り柱",
+   "jp": "ほら、ここまで水が来た。",
+   "en": "The water came all the way up here.",
+   "model": "Tools/J19.glb",
+   "prompt": "目盛り板の線、一本足すよ。どこを基準にする？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "直前の波",
+     "reply": "一本引いたら、その先まで次の波が来ちゃった。"
+    },
+    {
+     "via": "friend",
+     "action": "桟橋の揺れ",
+     "reply": "足元がちょっと下がると、水のほうが上がって見えるんだ。"
+    }
+   ],
+   "sha256": "4dcf30caa6742df77e702ac3c03f528148ad9aa78484ccbe50a83038eb3ae6f1",
+   "bytes": 20652,
+   "triangles": 228
+  },
+  {
+   "id": 20,
+   "code": "J20",
+   "name": "食堂の煮込み係",
+   "task": "交代の時刻に合わせて弱火で煮込む",
+   "prop": "青銅の大きな鍋",
+   "desk": "潮風食堂",
+   "jp": "いま帰ったの？　あったかいよ。",
+   "en": "Just got back? It’s still warm.",
+   "model": "Tools/J20.glb",
+   "prompt": "お鍋の底で音が変わった。あと何を入れよう？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "小さな芋",
+     "reply": "ひとつだけ浮いてる。これ、味見を頼んだ人の分ね。"
+    },
+    {
+     "via": "friend",
+     "action": "香りの葉",
+     "reply": "ふたを開ける前に、外に列ができちゃった。"
+    }
+   ],
+   "sha256": "256c2f36ca5191f256f783749625ac1e45f4cff6cdd1319aa0bf103e2e872163",
+   "bytes": 56888,
+   "triangles": 1524
+  },
+  {
+   "id": 21,
+   "code": "J21",
+   "name": "灯台の合図係",
+   "task": "見送る船からの応答を数える",
+   "prop": "赤い信号旗",
+   "desk": "水灯台の信号室",
+   "jp": "うん、向こうも手を振った。",
+   "en": "They waved back!",
+   "model": "Tools/J21.glb",
+   "prompt": "赤い旗の影がいちばん遠くまで届くの、どこかな。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "食堂の窓",
+     "reply": "窓の内側で、赤い布巾を振り返してくれた。"
+    },
+    {
+     "via": "friend",
+     "action": "波止場の端",
+     "reply": "床の影まで手を振ってる。夕暮れの合図はここからにしよう。"
+    }
+   ],
+   "sha256": "164e99ff9163ece9008f44ea77ae24c2f06a622ef2c9af074f947caa97995253",
+   "bytes": 39368,
+   "triangles": 1056
+  },
+  {
+   "id": 22,
+   "code": "J22",
+   "name": "レンズ枠の職人",
+   "task": "古い枠に新しい真鍮の留め具を付ける",
+   "prop": "三角の留め具",
+   "desk": "灯室の修理台",
+   "jp": "これでもう、かたかた言わない。",
+   "en": "There. No more rattling.",
+   "model": "Tools/J22.glb",
+   "prompt": "三角の角を一つだけ丸くするんだ。どれがいい？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "指が当たる角",
+     "reply": "持ってみて。ここだけ、手に石けんがついたみたいだよ。"
+    },
+    {
+     "via": "friend",
+     "action": "窓に映る角",
+     "reply": "これで、星の周りに余計なとがりが映らない。"
+    }
+   ],
+   "sha256": "efb89fc6aea1c8abf66e33f81abce49b18bed05336348ba573714306f4b85d93",
+   "bytes": 60632,
+   "triangles": 876
+  },
+  {
+   "id": 23,
+   "code": "J23",
+   "name": "浜の貝殻係",
+   "task": "割れた貝と丸い貝を別の箱に分ける",
+   "prop": "小さな貝の標本箱",
+   "desk": "波止場の標本室",
+   "jp": "耳に当てて。どんな海？",
+   "en": "Hold it to your ear. What’s your sea like?",
+   "model": "Tools/J23.glb",
+   "prompt": "貝を並べた箱が一段空いてる。どんな順で並べる？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "耳に当てた音の順",
+     "reply": "いちばん静かな貝は、いちばんよく人の声がする。"
+    },
+    {
+     "via": "friend",
+     "action": "拾った場所の順",
+     "reply": "並べてから気づいたよ。私、こんなに長く歩いたんだ。"
+    }
+   ],
+   "sha256": "aa9e438379e1790d5bc31904b574483a956e3a1c3412ea1d2ca40aadaa7279ac",
+   "bytes": 82164,
+   "triangles": 1950
+  },
+  {
+   "id": 24,
+   "code": "J24",
+   "name": "温室の水番",
+   "task": "鉢の重さで水をやる順を決める",
+   "prop": "口の細いじょうろ",
+   "desk": "あおぞら温室",
+   "jp": "この子、今朝はよく飲むなあ。",
+   "en": "This one’s thirsty this morning.",
+   "model": "Tools/J24.glb",
+   "prompt": "じょうろから最初の一滴、どこへ届けよう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "土が割れたところ",
+     "reply": "細い割れ目がゆっくり閉じた。足元から飲むんだよ。"
+    },
+    {
+     "via": "friend",
+     "action": "鉢の内側",
+     "reply": "ほら、底を回って、反対側に出てきた。"
+    }
+   ],
+   "sha256": "f6e0d6c0345a8e23b433363fd0df8b6fe533893023b059c240860f2f80411b59",
+   "bytes": 45616,
+   "triangles": 1204
+  },
+  {
+   "id": 25,
+   "code": "J25",
+   "name": "花束の仕立て係",
+   "task": "贈る相手の好きな色を中心に束ねる",
+   "prop": "茎を揃えた花束",
+   "desk": "広場の花屋",
+   "jp": "一本だけ、好きなのを選んで。",
+   "en": "Pick one flower you love.",
+   "model": "Tools/J25.glb",
+   "prompt": "茎の長さをそろえたよ。束ね方を選べる？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "片手でほどける輪",
+     "reply": "片方の手は、誰かとつないだままでいいよ。"
+    },
+    {
+     "via": "friend",
+     "action": "しばらく残る蝶結び",
+     "reply": "花が終わったら、リボンをしおりにしてほしいな。"
+    }
+   ],
+   "sha256": "47a89dde431428a32885786079add0a0392e3399f8ec2df7fd0a9de8f423b52e",
+   "bytes": 128124,
+   "triangles": 3200
+  },
+  {
+   "id": 26,
+   "code": "J26",
+   "name": "植木鉢の修繕係",
+   "task": "ひびに沿って小さな金具を留める",
+   "prop": "二本のかすがい",
+   "desk": "温室の鉢直し小屋",
+   "jp": "このあと、もう一度植えよう。",
+   "en": "Let’s put it back in the soil after this.",
+   "model": "Tools/J26.glb",
+   "prompt": "この鉢、ひびが二本。最初のかすがいをどこに渡す？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "口のすぐそば",
+     "reply": "ひびが小さな階段に見える。私たちが使うのとそっくり。"
+    },
+    {
+     "via": "friend",
+     "action": "底に近い方",
+     "reply": "ここなら土を入れたら見えなくなるね。直した人だけの内緒。"
+    }
+   ],
+   "sha256": "ad8bd8f2bd870080a95bce5346dc5c8e854709048183a0cb8c1e3bbc942be7cb",
+   "bytes": 51508,
+   "triangles": 1196
+  },
+  {
+   "id": 27,
+   "code": "J27",
+   "name": "種の受取係",
+   "task": "受け取った日を小袋の裏に書く",
+   "prop": "並べた種袋",
+   "desk": "市場の種蔵",
+   "jp": "ちっちゃいね。どのくらい大きくなる？",
+   "en": "So tiny. How big will it get?",
+   "model": "Tools/J27.glb",
+   "prompt": "この種袋、降りる駅を書ける余白があるよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "一つ手前の駅",
+     "reply": "ひと駅分だけ歩いて運んだら、道の話を種に聞かせられる。"
+    },
+    {
+     "via": "friend",
+     "action": "終点の駅",
+     "reply": "最後まで乗るんだ。窓の外を向けておこう。"
+    }
+   ],
+   "sha256": "58fa18ac15fa1d376e662120886a9bf04e552ee5604edf44534e39bd40c53b44",
+   "bytes": 19636,
+   "triangles": 216
+  },
+  {
+   "id": 28,
+   "code": "J28",
+   "name": "花市場の荷役",
+   "task": "背の高い切り花を通路の奥に通す",
+   "prop": "腰まで届く花桶",
+   "desk": "花市場の積み場",
+   "jp": "花が先に通りますよ。",
+   "en": "Flowers coming through!",
+   "model": "Tools/J28.glb",
+   "prompt": "花桶が揺れないように、すき間をひとつ埋めて。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "乾いた草",
+     "reply": "着いたら、ほどいて巣箱のそばに置こうか。"
+    },
+    {
+     "via": "friend",
+     "action": "巻いた布",
+     "reply": "ゆるめた布に花びらの色が移ってた。お土産だね。"
+    }
+   ],
+   "sha256": "36a442c428aa051c9fb56759e1486949315d72328e99653b037a5aed65d4490e",
+   "bytes": 109072,
+   "triangles": 2660
+  },
+  {
+   "id": 29,
+   "code": "J29",
+   "name": "ガラス屋根の開閉係",
+   "task": "葉に残る露を見て屋根を少しずつ開く",
+   "prop": "真鍮の歯車",
+   "desk": "あおぞら温室の歯車台",
+   "jp": "今日は、指一本ぶんだけ。",
+   "en": "Just a finger’s width today.",
+   "model": "Tools/J29.glb",
+   "prompt": "屋根の歯車、ひと山だけ回すよ。どの合図を待とう？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "ガラスを露がすべる",
+     "reply": "落ちたしずく、一粒だけ向こう側に朝が入ってる。"
+    },
+    {
+     "via": "friend",
+     "action": "鈴の余韻が消える",
+     "reply": "ほら、灯りを消した部屋だけ、まだ星がある。"
+    }
+   ],
+   "sha256": "1faaa9e9eb544dda3d8b1f1796ea2bfb200aeed491e0d052390c5aeb6b79d5d0",
+   "bytes": 72992,
+   "triangles": 1636
+  },
+  {
+   "id": 30,
+   "code": "J30",
+   "name": "楽譜の写し手",
+   "task": "めくりやすいよう休符のところで改ページする",
+   "prop": "折り返した五線紙",
+   "desk": "音楽堂の譜面室",
+   "jp": "ここでめくれば、両手が空くよ。",
+   "en": "Turn here. You’ll have both hands free.",
+   "model": "Tools/J30.glb",
+   "prompt": "一段だけ、五線紙のはしに場所が余ったよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "ひと呼吸の空白",
+     "reply": "ここで一度息をしたら、客席の雨音が聞こえた。"
+    },
+    {
+     "via": "friend",
+     "action": "誰かへの小さな合図",
+     "reply": "指がふさがってても、隣の目を見て始められる。"
+    }
+   ],
+   "sha256": "62cacf081eb7a425a170e7c639e880b7c08a8089b8597e09317bb5186db4967c",
+   "bytes": 39672,
+   "triangles": 676
+  },
+  {
+   "id": 31,
+   "code": "J31",
+   "name": "小屋の調律師",
+   "task": "空席と満席で変わる響きを聴く",
+   "prop": "木箱入りの音叉",
+   "desk": "音楽堂の舞台",
+   "jp": "さっきより、奥まで届くね。",
+   "en": "That carries farther now.",
+   "model": "Tools/J31.glb",
+   "prompt": "音叉を鳴らしたよ。響きをどこで受けようか。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "木箱のふた",
+     "reply": "木箱を閉じるまで、ここに小さな部屋がもう一つ。"
+    },
+    {
+     "via": "friend",
+     "action": "舞台の板",
+     "reply": "足裏から先に、音が来たのわかった？"
+    }
+   ],
+   "sha256": "ffd8398f031ec56e47486561966bbb84def1dd98d31dd2b8f8f24ea669cf0e3e",
+   "bytes": 18824,
+   "triangles": 384
+  },
+  {
+   "id": 32,
+   "code": "J32",
+   "name": "舞台の袖係",
+   "task": "出番を待つ人に指で残りの小節を伝える",
+   "prop": "白い手袋",
+   "desk": "音楽堂の舞台袖",
+   "jp": "あとふたつ。いってらっしゃい。",
+   "en": "Two bars left. You’re on!",
+   "model": "Tools/J32.glb",
+   "prompt": "白い手袋で、幕の向こうの人に知らせるよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "ゆっくりひらく",
+     "reply": "そーっと始まった。客席の一番後ろまで届いたよ。"
+    },
+    {
+     "via": "friend",
+     "action": "指を二本そろえる",
+     "reply": "二人が同時にお辞儀した。息が合ったね。"
+    }
+   ],
+   "sha256": "4cf1e1fffd602a86d7bb9936e47f1dea90c2524f938522a1306a5a6b529cfe40",
+   "bytes": 65224,
+   "triangles": 1644
+  },
+  {
+   "id": 33,
+   "code": "J33",
+   "name": "楽器の修理係",
+   "task": "指の当たる場所を丸く削る",
+   "prop": "古い木のマウスピース",
+   "desk": "楽器工房",
+   "jp": "いつもの指で、吹いてみて。",
+   "en": "Try it with your usual fingering.",
+   "model": "Tools/J33.glb",
+   "prompt": "年季の入った吹き口だ。残しておきたいのは？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "小さな歯の跡",
+     "reply": "この頃は力が入ってたなあ。あ、私のだ、これ。"
+    },
+    {
+     "via": "friend",
+     "action": "縁を磨いた跡",
+     "reply": "毎日磨いた人の癖が出てる。片側だけ色が違うよ。"
+    }
+   ],
+   "sha256": "ca082534587a66c443ef5fd3de115a62c90547c0f9fe0ede9bd432764a86b7e8",
+   "bytes": 43928,
+   "triangles": 996
+  },
+  {
+   "id": 34,
+   "code": "J34",
+   "name": "音楽喫茶の選曲係",
+   "task": "客の足音を聴いて最初の曲を選ぶ",
+   "prop": "紺のレコード袋",
+   "desk": "音楽喫茶",
+   "jp": "この続き、覚えてる？",
+   "en": "Remember what comes next?",
+   "model": "Tools/J34.glb",
+   "prompt": "レコード袋の隅に、かけてほしい時間を書こうよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "閉店の五分前",
+     "reply": "じゃあ、終わっても針の音が一周するまで、座ってて。"
+    },
+    {
+     "via": "friend",
+     "action": "窓を拭いたあと",
+     "reply": "窓の向こうの人が、足で拍子を取ってる。"
+    }
+   ],
+   "sha256": "9877cf0f90869d4daa7e9258efa0a2ed0b53f770e83a718f67037431d50d6778",
+   "bytes": 70312,
+   "triangles": 1748
+  },
+  {
+   "id": 35,
+   "code": "J35",
+   "name": "合唱の譜面係",
+   "task": "歌う人の順に色の違うしおりを挟む",
+   "prop": "黄と赤のしおり",
+   "desk": "合唱の稽古場",
+   "jp": "赤いところから、一緒にね。",
+   "en": "Join in at the red mark.",
+   "model": "Tools/J35.glb",
+   "prompt": "赤と黄のしおり、休符の手前はどちらにする？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "赤で止まる",
+     "reply": "ぴたっと声が止んだよ。びっくりするくらい一緒に。"
+    },
+    {
+     "via": "friend",
+     "action": "黄で息を吸う",
+     "reply": "みんなの肩が上がって下りるのが見えたね。"
+    }
+   ],
+   "sha256": "66b47d0620abe00eb291e63caab857f32f1f0b456e72f8557a5793d1d85bfff4",
+   "bytes": 17832,
+   "triangles": 268
+  },
+  {
+   "id": 36,
+   "code": "J36",
+   "name": "古書の修復師",
+   "task": "破れた頁の裏に薄紙を貼る",
+   "prop": "透けるほど薄い和紙",
+   "desk": "図書室の修復机",
+   "jp": "ほら、めくっても大丈夫。",
+   "en": "See? You can turn the page now.",
+   "model": "Tools/J36.glb",
+   "prompt": "和紙の下にうっすら見える。何だと思う？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "古い持ち主の名前",
+     "reply": "私と同じ字がひとつある。小さい頃の字に似てる。"
+    },
+    {
+     "via": "friend",
+     "action": "読みかけの折り目",
+     "reply": "ずっとここで、続きが始まるのを待ってたんだね。"
+    }
+   ],
+   "sha256": "ed450ed7ca4b4abb7db3eec8bc932f64da9accf60a871aff7cfd5a5318ec8399",
+   "bytes": 15624,
+   "triangles": 168
+  },
+  {
+   "id": 37,
+   "code": "J37",
+   "name": "移動書架の係",
+   "task": "風で本がずれないよう帯を掛ける",
+   "prop": "留め具つきの革帯",
+   "desk": "図書の塔の書架",
+   "jp": "次の停留所で、何を読もう。",
+   "en": "What shall we read at the next stop?",
+   "model": "Tools/J37.glb",
+   "prompt": "移動書架の帯を締めよう。取っ手をどっちに向ける？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "本を待つ側",
+     "reply": "着くとすぐ、小さな手が二つ、手伝ってくれたよ。"
+    },
+    {
+     "via": "friend",
+     "action": "押して歩く側",
+     "reply": "坂道でちゃんと握れた。ひと区画、遠くまで行こうか。"
+    }
+   ],
+   "sha256": "0e125933ca3ba986765bbe99056c757fa255c2e36e3b6e64074828cae3ca6b77",
+   "bytes": 42988,
+   "triangles": 1152
+  },
+  {
+   "id": 38,
+   "code": "J38",
+   "name": "読み聞かせ係",
+   "task": "続きを聞きたい人の席を半円に並べる",
+   "prop": "絵本用の小さな台",
+   "desk": "図書室の窓辺",
+   "jp": "ここからは、声を小さくしてね。",
+   "en": "Let’s whisper this next part.",
+   "model": "Tools/J38.glb",
+   "prompt": "絵本の台、このくらいの高さでいい？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "もう少し低く",
+     "reply": "床に座った子と、絵の中の子の背がそろった。"
+    },
+    {
+     "via": "friend",
+     "action": "奥を少し上げる",
+     "reply": "一番後ろから、ページをめくる手がよく見える。"
+    }
+   ],
+   "sha256": "28eae1f0673caf8949d8f77a6d90e4dce304d4077858f2fe1a982e54caa00c76",
+   "bytes": 36728,
+   "triangles": 576
+  },
+  {
+   "id": 39,
+   "code": "J39",
+   "name": "古本の道案内",
+   "task": "探している本の表紙の色を尋ねる",
+   "prop": "色鉛筆の棚割り図",
+   "desk": "森の古書店",
+   "jp": "青い背表紙なら、窓の下だよ。",
+   "en": "Blue spines? Under the window.",
+   "model": "Tools/J39.glb",
+   "prompt": "棚の地図に道を一本描いてみよう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "最短の道",
+     "reply": "着いちゃったね。まだ読みたい本、覚えてる？"
+    },
+    {
+     "via": "friend",
+     "action": "表紙がよく見える道",
+     "reply": "一冊探しに来たのに、両手で足りなくなっちゃった。"
+    }
+   ],
+   "sha256": "b4e11e8afabe6671ca8160d4d4b07907f68e45fff900ef44845fd5358c690aa3",
+   "bytes": 72336,
+   "triangles": 1602
+  },
+  {
+   "id": 40,
+   "code": "J40",
+   "name": "珈琲の焙煎係",
+   "task": "豆の色が変わる瞬間に火を弱める",
+   "prop": "小さな焙煎器",
+   "desk": "古本と珈琲",
+   "jp": "この香り、二階にも届いた？",
+   "en": "Can they smell this upstairs too?",
+   "model": "Tools/J40.glb",
+   "prompt": "豆の色が変わる瞬間を見つけたら、教えてね。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "色を覚える",
+     "reply": "見本の木の実より、ほんの少し深い色。今日はここまで。"
+    },
+    {
+     "via": "friend",
+     "action": "音を数える",
+     "reply": "ぱちっ。最初の一粒から何秒か、次は私が測るよ。"
+    }
+   ],
+   "sha256": "072b690ca754274177813f1bc85846965f52bb00f8cfe1dec015ed0598f44c49",
+   "bytes": 54428,
+   "triangles": 1140
+  },
+  {
+   "id": 41,
+   "code": "J41",
+   "name": "絵本の装丁係",
+   "task": "布の背表紙を一冊ずつ折り込む",
+   "prop": "空色の布見本",
+   "desk": "製本室",
+   "jp": "触ってみて。雲みたいでしょ。",
+   "en": "Feel that. Like a cloud, isn’t it?",
+   "model": "Tools/J41.glb",
+   "prompt": "空色の布、絵本のどの面に張ろうか。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "背表紙",
+     "reply": "棚に戻すと青い線。次はひと目で見つかるね。"
+    },
+    {
+     "via": "friend",
+     "action": "見返し",
+     "reply": "物語から帰ってくると、ここから空が始まるよ。"
+    }
+   ],
+   "sha256": "15c817c2fe644a762235d19c293829be8e0a719707b0878483955fec36466672",
+   "bytes": 25140,
+   "triangles": 440
+  },
+  {
+   "id": 42,
+   "code": "J42",
+   "name": "改札の案内係",
+   "task": "乗り換える客と行き先を指でたどる",
+   "prop": "折り目のついた路線図",
+   "desk": "駅の改札口",
+   "jp": "曲がった先が、きみのホーム。",
+   "en": "Your platform’s just around the bend.",
+   "model": "Tools/J42.glb",
+   "prompt": "乗換案内の地図を、ひとつ折って渡すよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "今いる駅で折る",
+     "reply": "開くたび、出発した場所を一番に見つけられる。"
+    },
+    {
+     "via": "friend",
+     "action": "降りる駅で折る",
+     "reply": "着いたらそこが真ん中だ。帰り道は私のところまで。"
+    }
+   ],
+   "sha256": "b8209fccb89574f010d91897e01f4826bd0d41cafe48c08dc610c8c5754626c4",
+   "bytes": 60352,
+   "triangles": 1352
+  },
+  {
+   "id": 43,
+   "code": "J43",
+   "name": "弁当の包み手",
+   "task": "揺れても中身が寄らないよう詰める",
+   "prop": "格子柄の包み布",
+   "desk": "駅のお弁当屋",
+   "jp": "帰りに、布だけ返してね。",
+   "en": "Just bring the cloth back when you return.",
+   "model": "Tools/J43.glb",
+   "prompt": "包み布の結び目から、ちょっとだけ顔を出すなら？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "絵の余白",
+     "reply": "いいね。お客さんが描き足してくれる場所だ。"
+    },
+    {
+     "via": "friend",
+     "action": "小さな駅名",
+     "reply": "包みをほどいても、どこで買ったか忘れないよ。"
+    }
+   ],
+   "sha256": "5eda871f1d9d756288355b110a83e0b1b5b213f2dd07d259a6bdd287df643706",
+   "bytes": 53204,
+   "triangles": 1160
+  },
+  {
+   "id": 44,
+   "code": "J44",
+   "name": "鉄道公園の整備係",
+   "task": "古い台車の車輪に油を差す",
+   "prop": "先の曲がった油差し",
+   "desk": "車庫",
+   "jp": "この音、ずいぶん静かになった。",
+   "en": "Listen. It’s much quieter now.",
+   "model": "Tools/J44.glb",
+   "prompt": "ここの模型列車、油を差す前と後で聴き比べて。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "曲がり角の音",
+     "reply": "きゅっと鳴ったところ、すーっと回れるようになった。"
+    },
+    {
+     "via": "friend",
+     "action": "駅に着く音",
+     "reply": "今度は車輪より先に、ホームの鈴が聞こえたよ。"
+    }
+   ],
+   "sha256": "e70c8616a8b22402fc6ce34aa9d4deac2ada4aafe425ebca2c457ebf70ae8c63",
+   "bytes": 47736,
+   "triangles": 1196
+  },
+  {
+   "id": 45,
+   "code": "J45",
+   "name": "駅の忘れ物係",
+   "task": "拾い物を預かった時刻の順に並べる",
+   "prop": "時刻札の束",
+   "desk": "駅の預かり所",
+   "jp": "どんな色のひもだった？",
+   "en": "What color was the string?",
+   "model": "Tools/J45.glb",
+   "prompt": "忘れ物の時刻札に、もう一言添えてもいい？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "見つけたときの天気",
+     "reply": "にわか雨のあった日。これなら持ち主も思い出せそう。"
+    },
+    {
+     "via": "friend",
+     "action": "座っていた場所",
+     "reply": "窓側って書いたら、すぐ名乗り出てくれたよ。"
+    }
+   ],
+   "sha256": "c84ebb8ded84ea3e449459559a6de3e89156b0440cf26a0e9d4cfff64696b6f5",
+   "bytes": 82388,
+   "triangles": 2060
+  },
+  {
+   "id": 46,
+   "code": "J46",
+   "name": "車掌帽の仕立て屋",
+   "task": "風に飛ばない角度にひさしを直す",
+   "prop": "藍の帽子の型",
+   "desk": "公園脇の仕立て屋",
+   "jp": "ちょっと、横を向いてくれる？",
+   "en": "Could you turn sideways for a moment?",
+   "model": "Tools/J46.glb",
+   "prompt": "藍色の帽子の型に、布を沿わせてみる？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "つばを深く",
+     "reply": "西向きの便でも、まぶしくない。ちょっと格好いい？"
+    },
+    {
+     "via": "friend",
+     "action": "後ろにゆとり",
+     "reply": "髪を結んだまま、するり。こっちも欲しくなった。"
+    }
+   ],
+   "sha256": "c7cc6f34ab1621606b9637d1bea2d4c0234e5eb75a66b11aaf4043b2b28a0dfd",
+   "bytes": 44524,
+   "triangles": 950
+  },
+  {
+   "id": 47,
+   "code": "J47",
+   "name": "行き先板の係",
+   "task": "発車ごとに名札を入れ替える",
+   "prop": "表裏で色が違う行き先板",
+   "desk": "駅のホーム",
+   "jp": "裏に返すと、もう帰り道だ。",
+   "en": "Flip it over, and we’re on our way home.",
+   "model": "Tools/J47.glb",
+   "prompt": "行き先板の裏側、折り返しの合間だけ何色にしよう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "海の色",
+     "reply": "旅に出る側も、戻って来る側も、同じ海を見てる。"
+    },
+    {
+     "via": "friend",
+     "action": "夕日の色",
+     "reply": "板を返した瞬間、あっちの窓まで夕焼けだ。"
+    }
+   ],
+   "sha256": "c2ddae399e89236522ae045fb46506642432dd5c8b08ff5efaf4d1fe65a583c3",
+   "bytes": 15640,
+   "triangles": 180
+  },
+  {
+   "id": 48,
+   "code": "J48",
+   "name": "水晶の研ぎ師",
+   "task": "磨いた面に朝の空を映す",
+   "prop": "角を落とした水晶",
+   "desk": "ガラス工房の水盤",
+   "jp": "曇ってる日は、青が深いんだ。",
+   "en": "The blue gets deeper on cloudy days.",
+   "model": "Tools/J48.glb",
+   "prompt": "角を丸くした水晶をひとつ、机の上で転がして。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "手のひらで止める",
+     "reply": "手のしわが、一筋だけ虹になった。"
+    },
+    {
+     "via": "friend",
+     "action": "白い紙で受ける",
+     "reply": "ほら、虹の端が紙の端からこぼれてる。"
+    }
+   ],
+   "sha256": "f833bca09bbd5359a7bf5b5e28e3da51ef3aede686bab17d3795ceb8759afa96",
+   "bytes": 11868,
+   "triangles": 144
+  },
+  {
+   "id": 49,
+   "code": "J49",
+   "name": "街灯の点検係",
+   "task": "暗くなる前に灯りの向きを直す",
+   "prop": "足もとを照らす試験灯",
+   "desk": "街灯の詰め所",
+   "jp": "ここなら、まぶしくない？",
+   "en": "Is the light easier on your eyes here?",
+   "model": "Tools/J49.glb",
+   "prompt": "この灯り、どこまで照らせたら十分かな。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "靴の先の段差",
+     "reply": "段差の影がくっきり。もう怖くないね。"
+    },
+    {
+     "via": "friend",
+     "action": "帰る人の表情",
+     "reply": "あ、笑ってた。昨日も同じ顔で通り過ぎたのかな。"
+    }
+   ],
+   "sha256": "bff290469617d16ddf001c914f88ea7115fc82dc957c7e26f3211e97adb0b6d9",
+   "bytes": 57960,
+   "triangles": 1540
+  },
+  {
+   "id": 50,
+   "code": "J50",
+   "name": "色ガラスの選別係",
+   "task": "似た色の小片を日なたと日陰で比べる",
+   "prop": "色ガラスの小箱",
+   "desk": "工芸横丁の色見台",
+   "jp": "透かしてみて。全然違うよ。",
+   "en": "Hold them up. See the difference?",
+   "model": "Tools/J50.glb",
+   "prompt": "色ガラスを二枚だけ重ねてみよう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "赤と青",
+     "reply": "夕日が沈んだすぐあとの色だ。忘れないうちに名前をつけて。"
+    },
+    {
+     "via": "friend",
+     "action": "青と黄",
+     "reply": "窓の内側に、若葉の季節が一週間早く来た。"
+    }
+   ],
+   "sha256": "e0fb99205eb3db4f146216b30626e9be9dfcc617a933b1b36ebd97bc168a6a78",
+   "bytes": 11596,
+   "triangles": 120
+  },
+  {
+   "id": 51,
+   "code": "J51",
+   "name": "ランプの傘職人",
+   "task": "光が机の外へこぼれないよう傘を絞る",
+   "prop": "乳白色のガラス傘",
+   "desk": "小さな照明店",
+   "jp": "本の端まで明るいね。",
+   "en": "You can see right to the edge of the page.",
+   "model": "Tools/J51.glb",
+   "prompt": "乳白色の傘、光の境目はどの辺がいい？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "食卓の端まで",
+     "reply": "端の一皿まで照らされた。ここへもう一人呼べるね。"
+    },
+    {
+     "via": "friend",
+     "action": "本の見開きだけ",
+     "reply": "隣で眠ってる人には、この続きがまぶしくない。"
+    }
+   ],
+   "sha256": "32c9cfd4132dbe2dd120d71f3250a7628f885525a2c6ba96d0db67874a2d5120",
+   "bytes": 44472,
+   "triangles": 1080
+  },
+  {
+   "id": 52,
+   "code": "J52",
+   "name": "照明店の配達係",
+   "task": "割れやすい灯りを綿で包む",
+   "prop": "綿を敷いた箱",
+   "desk": "照明店の積み場",
+   "jp": "着いたら、一緒に灯そうね。",
+   "en": "Let’s light it together when we get there.",
+   "model": "Tools/J52.glb",
+   "prompt": "箱に敷いた綿に、旅の間の目印を残そう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "星をひとつ",
+     "reply": "開いた人、夜空を注文したと思うかも。"
+    },
+    {
+     "via": "friend",
+     "action": "手のひらの型",
+     "reply": "受け取る人が、ここに自分の手を合わせてくれたよ。"
+    }
+   ],
+   "sha256": "1d76403c3023453b28ae90dfb6b155365fb5a8dd3d21af7432be1c0f8cd68482",
+   "bytes": 42708,
+   "triangles": 920
+  },
+  {
+   "id": 53,
+   "code": "J53",
+   "name": "影絵師",
+   "task": "壁に映る影を重ねて鳥の形にする",
+   "prop": "関節のある紙の翼",
+   "desk": "影絵小屋",
+   "jp": "ほら、影にも羽がある。",
+   "en": "Look. Even shadows have wings.",
+   "model": "Tools/J53.glb",
+   "prompt": "この紙の翼、どこから曲げると飛んで見える？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "つけ根から",
+     "reply": "影が舞台の端を蹴った。いち、に、で空の上だ。"
+    },
+    {
+     "via": "friend",
+     "action": "先っぽから",
+     "reply": "小さな風を見つけてから飛び立つんだね。"
+    }
+   ],
+   "sha256": "8ee687b35aa8bcb5f32dfc2529e501cc84ea832478c8504630f3a17120d62440",
+   "bytes": 83500,
+   "triangles": 1972
+  },
+  {
+   "id": 54,
+   "code": "J54",
+   "name": "帆布の縫い手",
+   "task": "潮で傷んだ縫い目を二重に縫う",
+   "prop": "太い帆縫い針",
+   "desk": "帆の修理場",
+   "jp": "この継ぎ目、海の色にしよう。",
+   "en": "Let’s make this seam the color of the sea.",
+   "model": "Tools/J54.glb",
+   "prompt": "帆布の縫い目を一つ、ここで変えてみよう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "光をふさぐ折り目",
+     "reply": "朝の真ん中でも、ちゃんと目を閉じられる暗さだね。"
+    },
+    {
+     "via": "friend",
+     "action": "細い光を残す折り目",
+     "reply": "時刻が知りたくなったら、細い線の位置を見るの。"
+    }
+   ],
+   "sha256": "7cb31ebc705f96a9199078ad306e0f5434ec28bf890494c5441b4aafc9d2fe06",
+   "bytes": 26712,
+   "triangles": 700
+  },
+  {
+   "id": 55,
+   "code": "J55",
+   "name": "水先案内",
+   "task": "水面の色を見て船を先導する",
+   "prop": "縁が擦れた小さな海図",
+   "desk": "港の見張り台",
+   "jp": "ほら、あそこから色が変わる。",
+   "en": "See where the color changes over there?",
+   "model": "Tools/J55.glb",
+   "prompt": "海図の端っこが擦れてる。何を描き直す？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "岸の形",
+     "reply": "このくぼみ、泳いでた頃はもっと大きく見えたな。"
+    },
+    {
+     "via": "friend",
+     "action": "初めに見えた屋根",
+     "reply": "船が戻るとき、いちばん早く見える色だ。"
+    }
+   ],
+   "sha256": "c20f7dfdf1dd412778cdae95bb4f1977c56743ee41ab219bf0c7a22717e4790d",
+   "bytes": 30712,
+   "triangles": 678
+  },
+  {
+   "id": 56,
+   "code": "J56",
+   "name": "港の雑貨屋の店番",
+   "task": "客の手に合うロープを出してくる",
+   "prop": "色違いの結び紐",
+   "desk": "港の雑貨店",
+   "jp": "ひと結び、試してみる？",
+   "en": "Want to try tying a knot?",
+   "model": "Tools/J56.glb",
+   "prompt": "荷札を結ぶ二色の紐、どこで交ぜようか。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "持ち手のそば",
+     "reply": "持った人の指の間で色が変わる。ちょっといいね。"
+    },
+    {
+     "via": "friend",
+     "action": "ほどく直前",
+     "reply": "最後に、あの店の包みだってわかるんだね。"
+    }
+   ],
+   "sha256": "ea73bebd0b809829ad5e07bb5d0c83d4409affd051a394934e54630447a6904a",
+   "bytes": 108192,
+   "triangles": 2904
+  },
+  {
+   "id": 57,
+   "code": "J57",
+   "name": "桟橋の綱取り",
+   "task": "船の揺れに合わせて綱を手繰る",
+   "prop": "手になじんだ麻綱",
+   "desk": "係留桟橋",
+   "jp": "足もと、ゆっくりでいいよ。",
+   "en": "Take your time. Watch your step.",
+   "model": "Tools/J57.glb",
+   "prompt": "使い込んだ綱を、今日はどうやって片づける？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "重ねた輪にする",
+     "reply": "この形、桟橋の丸い跡とぴったりだ。"
+    },
+    {
+     "via": "friend",
+     "action": "長い八の字にする",
+     "reply": "昔の相棒の置き方だ。久しぶりに見たな。"
+    }
+   ],
+   "sha256": "61be36b8b8ca14a93803920ec9a8c65b5c9da3da3adf7dd269a6b4a277769d96",
+   "bytes": 84140,
+   "triangles": 2472
+  },
+  {
+   "id": 58,
+   "code": "J58",
+   "name": "帆船の旗職人",
+   "task": "遠くからも読める大きな模様を縫う",
+   "prop": "黄色い三角旗",
+   "desk": "帆布市場",
+   "jp": "向こうの岸から見てくれる？",
+   "en": "Can you check it from the other shore?",
+   "model": "Tools/J58.glb",
+   "prompt": "黄いろい三角旗に、印を一つ入れてみて。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "角に小さな丸",
+     "reply": "強い風に巻かれても、小さな丸だけくるくる回るよ。"
+    },
+    {
+     "via": "friend",
+     "action": "真ん中に白い線",
+     "reply": "風が止んだ瞬間、隣の帆の線とつながった。"
+    }
+   ],
+   "sha256": "b48780217878fed8a7ef031d2437946ede02aae61927a557baec6337e6b9f54a",
+   "bytes": 39384,
+   "triangles": 1056
+  },
+  {
+   "id": 59,
+   "code": "J59",
+   "name": "潮風の洗濯屋",
+   "task": "塩のついた上着を真水ですすぐ",
+   "prop": "しま模様の干し紐",
+   "desk": "港の干し場",
+   "jp": "軽くなったでしょ、この袖。",
+   "en": "Feel how light that sleeve is now.",
+   "model": "Tools/J59.glb",
+   "prompt": "しま模様の紐、よく乾くものから干そう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "小さな靴下",
+     "reply": "片方ずつ順番にふくらんだ。足踏みしてるみたい。"
+    },
+    {
+     "via": "friend",
+     "action": "薄いハンカチ",
+     "reply": "透けたところ、向こうの島も青いしま模様だ。"
+    }
+   ],
+   "sha256": "dfedad76d477dd18d86dd966f7ec33a6638e33b93ab10b2d47a2e8cced6dc97c",
+   "bytes": 96708,
+   "triangles": 1512
+  },
+  {
+   "id": 60,
+   "code": "J60",
+   "name": "駅前の時計番",
+   "task": "通る列車の音で時計の遅れに気づく",
+   "prop": "懐中時計",
+   "desk": "駅前の時計台",
+   "jp": "いまの、ちょうどぴったり。",
+   "en": "Right on time.",
+   "model": "Tools/J60.glb",
+   "prompt": "懐中時計のふたを閉めて、一秒の長さを当ててみて。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "声に出して数える",
+     "reply": "ぴったり。もう少しで声の方に時計を合わせるところだった。"
+    },
+    {
+     "via": "friend",
+     "action": "誰かの歩幅で測る",
+     "reply": "思ったより短い。今日は急ぐ人が多いんだね。"
+    }
+   ],
+   "sha256": "8e0959646aa3e42929d4113cc941fbff04fb7037ee8417d1386a02a1653b2621",
+   "bytes": 69304,
+   "triangles": 1360
+  },
+  {
+   "id": 61,
+   "code": "J61",
+   "name": "道標の描き手",
+   "task": "曲がり角の矢印を描き直す",
+   "prop": "塗料の小瓶",
+   "desk": "道標工房",
+   "jp": "この角、迷いやすいよね。",
+   "en": "Easy to get lost at this corner.",
+   "model": "Tools/J61.glb",
+   "prompt": "標識を塗ったあと、一滴残ったよ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "矢印の先に足す",
+     "reply": "矢印に鼻がついた。曲がる方向を嗅ぎ当てそう。"
+    },
+    {
+     "via": "friend",
+     "action": "道の始まりに落とす",
+     "reply": "小さな丸だ。次の便が帰って来る場所をつくったね。"
+    }
+   ],
+   "sha256": "b1312ce905d77b34f9d28b464e254ad1c285677886259bd3cb5166e6ba1d344b",
+   "bytes": 140712,
+   "triangles": 2844
+  },
+  {
+   "id": 62,
+   "code": "J62",
+   "name": "軒先の郵便係",
+   "task": "雨に濡れた封筒を乾かしてから渡す",
+   "prop": "木の洗濯ばさみ",
+   "desk": "通りの郵便窓口",
+   "jp": "字、ちゃんと読めるよ。",
+   "en": "The writing’s still clear.",
+   "model": "Tools/J62.glb",
+   "prompt": "届いた葉書、風が来る前に留めて。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "絵が見える方",
+     "reply": "端の小さな人が手を振る。これ、私だよ。"
+    },
+    {
+     "via": "friend",
+     "action": "書いた人の名前の方",
+     "reply": "あの字、久しぶり。絵を見なくても、どこか分かる。"
+    }
+   ],
+   "sha256": "6c5231e164c27fc8b85db6888a8022f6efa7c3ccedc7f8ff97bfaef33fa0123c",
+   "bytes": 51556,
+   "triangles": 1272
+  },
+  {
+   "id": 63,
+   "code": "J63",
+   "name": "街の清掃係",
+   "task": "昨日の催しで落ちた紙吹雪を集める",
+   "prop": "竹のほうき",
+   "desk": "清掃用具の倉",
+   "jp": "昨日は楽しかったみたいだね。",
+   "en": "Looks like they had fun yesterday.",
+   "model": "Tools/J63.glb",
+   "prompt": "ほうきの先で集めた葉に、一枚だけきれいなのがある。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "しおりにする",
+     "reply": "次に開いたら、秋が一日だけ戻ってくるよ。"
+    },
+    {
+     "via": "friend",
+     "action": "道しるべにする",
+     "reply": "ちょうど、葉の先が駅の方角だ。"
+    }
+   ],
+   "sha256": "ee080b099cca5721617573a37454e850096d4ee8a842b9c927b53b621de541c4",
+   "bytes": 39064,
+   "triangles": 532
+  },
+  {
+   "id": 64,
+   "code": "J64",
+   "name": "屋根の修理屋",
+   "task": "水の通った跡を探して瓦を直す",
+   "prop": "小さな青い瓦",
+   "desk": "瓦職人の屋根裏",
+   "jp": "ああ、ここから入ったんだ。",
+   "en": "Oh, that’s where it got in.",
+   "model": "Tools/J64.glb",
+   "prompt": "青い瓦の見本を並べよう。真ん中に置くなら？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "雨に濡れた青",
+     "reply": "雨上がりと同じ色。もうちょっと水音を聞いていたいな。"
+    },
+    {
+     "via": "friend",
+     "action": "日向で乾いた青",
+     "reply": "見上げたときに、屋根が空の続きに見えるね。"
+    }
+   ],
+   "sha256": "7a28d40f5f9a99cd95a83d0cf08c78ce8701d0f6ad2583c335394e085ab7847f",
+   "bytes": 36240,
+   "triangles": 996
+  },
+  {
+   "id": 65,
+   "code": "J65",
+   "name": "仕立て直し屋",
+   "task": "古い上着のボタンを付け直す",
+   "prop": "貝ボタン",
+   "desk": "仕立て直しの店",
+   "jp": "ポケットもひとつ、増やしたよ。",
+   "en": "I added a pocket too.",
+   "model": "Tools/J65.glb",
+   "prompt": "貝ボタンを二つ。右と左、どっちを表に？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "虹が見える方",
+     "reply": "コートの前で、ずっと小さな雨が上がってる。"
+    },
+    {
+     "via": "friend",
+     "action": "年輪が見える方",
+     "reply": "この輪の数、前の持ち主と過ごした年にぴったりだよ。"
+    }
+   ],
+   "sha256": "472231f768a1ea634f90e1ce82f806cdc0e8628c7646299c66bc4704796b98c1",
+   "bytes": 73784,
+   "triangles": 1440
+  },
+  {
+   "id": 66,
+   "code": "J66",
+   "name": "坂道の届け屋",
+   "task": "坂の下で荷物を積み替える",
+   "prop": "細い荷締め帯",
+   "desk": "配達の詰め所",
+   "jp": "上まで一緒に歩こう。",
+   "en": "Let’s walk to the top together.",
+   "model": "Tools/J66.glb",
+   "prompt": "荷締め帯の余りを、ちょっとだけ使わせてもらおう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "小さな取っ手",
+     "reply": "坂の途中で、もう一人がそっと持ってくれた。"
+    },
+    {
+     "via": "friend",
+     "action": "角のあて布",
+     "reply": "あの角を曲がっても、焼き菓子がひとつも崩れなかったよ。"
+    }
+   ],
+   "sha256": "0ee01cd1a73dd5ca2e6a9c04c42306919d2e7a8a34bdbba9b44ada7dd315e806",
+   "bytes": 53096,
+   "triangles": 1492
+  },
+  {
+   "id": 67,
+   "code": "J67",
+   "name": "見習いの絵描き",
+   "task": "遠くの屋根を一日一軒描き足す",
+   "prop": "使い込んだ画板",
+   "desk": "画材店の軒先",
+   "jp": "あの窓、昨日は閉まってたよ。",
+   "en": "That window was shut yesterday.",
+   "model": "Tools/J67.glb",
+   "prompt": "画板にはみ出た青、ここから何を描く？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "船が通った跡",
+     "reply": "紙の外まで、もう帰り道ができた。"
+    },
+    {
+     "via": "friend",
+     "action": "雲の下側",
+     "reply": "この青、影に入れた方が明るく見えるんだ。"
+    }
+   ],
+   "sha256": "f5ee8e35c0ddf30a4b460d873dcbef5db9f858324008caec79f187c9cd680ee5",
+   "bytes": 42928,
+   "triangles": 946
+  },
+  {
+   "id": 68,
+   "code": "J68",
+   "name": "路地の水やり係",
+   "task": "日の当たり方で鉢を入れ替える",
+   "prop": "白い小鉢",
+   "desk": "水場の隣の小屋",
+   "jp": "このあいだより、大きくなった？",
+   "en": "Has it grown since last time?",
+   "model": "Tools/J68.glb",
+   "prompt": "白い鉢、どんなものを受けると嬉しいかな。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "朝のしずく",
+     "reply": "一粒だけ。小さな葉っぱには、ちょうどいい。"
+    },
+    {
+     "via": "friend",
+     "action": "夕方のこぼれ水",
+     "reply": "昼の熱がすうっと消えた。ここで一息つこう。"
+    }
+   ],
+   "sha256": "e95f5751555cbc8a119be2e177c1e188f0c91541d56f3a8659223d59de3c903f",
+   "bytes": 63224,
+   "triangles": 1616
+  },
+  {
+   "id": 69,
+   "code": "J69",
+   "name": "手すりの磨き手",
+   "task": "よく手が触れる場所を滑らかに磨く",
+   "prop": "磨き布",
+   "desk": "階段上の踊り場",
+   "jp": "ここ、もう引っかからないよ。",
+   "en": "It won’t catch here anymore.",
+   "model": "Tools/J69.glb",
+   "prompt": "磨いた手すりに手を乗せて。どこがまだざらつく？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "日が当たる上側",
+     "reply": "毎朝、かばんをここに載せる人がいるんだよ。"
+    },
+    {
+     "via": "friend",
+     "action": "指をかける下側",
+     "reply": "ここまで見つけてくれて助かった。指の曲がり方、みんなちがうね。"
+    }
+   ],
+   "sha256": "135f4e23c3f69e37d14226c23c28052614b63e717c1fcf02090da9583053ec72",
+   "bytes": 25680,
+   "triangles": 288
+  },
+  {
+   "id": 70,
+   "code": "J70",
+   "name": "掲示板の世話係",
+   "task": "背の低い人のために下の段を空ける",
+   "prop": "色違いの押しピン",
+   "desk": "広場の掲示板",
+   "jp": "一枚、貼る場所を取ってあるよ。",
+   "en": "I saved you room for one.",
+   "model": "Tools/J70.glb",
+   "prompt": "掲示板の空いた隅に、色つきのピンをひとつ。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "次のお知らせの場所",
+     "reply": "何も貼ってないのに、みんな何だろうって見に来た。"
+    },
+    {
+     "via": "friend",
+     "action": "先日のお礼の場所",
+     "reply": "あとから来た人のためにも、もう少し取っとこうか。"
+    }
+   ],
+   "sha256": "3032259b1b694e3ee5d80c5a041e2a19da6dd54a53fae5fd829a005a35ac14d2",
+   "bytes": 35996,
+   "triangles": 704
+  },
+  {
+   "id": 71,
+   "code": "J71",
+   "name": "音の採集係",
+   "task": "朝と夕の同じ通りを録音する",
+   "prop": "小さな録音機",
+   "desk": "音の記録室",
+   "jp": "これ、何の音だと思う？",
+   "en": "What do you think made that sound?",
+   "model": "Tools/J71.glb",
+   "prompt": "録音機の残り時間は五秒だよ。何を持ち帰る？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "二人の足音",
+     "reply": "一歩ずつずれてて、どっちの足音かすぐわかる。"
+    },
+    {
+     "via": "friend",
+     "action": "待っている間の音",
+     "reply": "静かだと思ったけど、ちいさく鈴が鳴ってるね。"
+    }
+   ],
+   "sha256": "bbf79dfa8797cc9d0b77428f47137bde92948cd391d867cb082aa04b87a1a296",
+   "bytes": 56740,
+   "triangles": 880
+  },
+  {
+   "id": 72,
+   "code": "J72",
+   "name": "朝市の釣り銭係",
+   "task": "古い硬貨を磨いて色を見分ける",
+   "prop": "仕切りのある浅い箱",
+   "desk": "市場の会計台",
+   "jp": "この一枚、すごく古いよ。",
+   "en": "This coin’s really old.",
+   "model": "Tools/J72.glb",
+   "prompt": "釣り銭の箱、ひと区画あけておくなら？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "いちばん手前",
+     "reply": "お釣りを数える間、お客さんの荷物を置けるね。"
+    },
+    {
+     "via": "friend",
+     "action": "真ん中の小窓",
+     "reply": "足りない一枚が下に入り込まない。ありがとう。"
+    }
+   ],
+   "sha256": "94f39562278561d5291af8adb1972a6767ee60a08bb3a90d1bfdd21fc112258a",
+   "bytes": 46984,
+   "triangles": 644
+  },
+  {
+   "id": 73,
+   "code": "J73",
+   "name": "小道具の貸し手",
+   "task": "返った道具の持ち手を確かめる",
+   "prop": "番号札を結んだ木箱",
+   "desk": "小道具置き場",
+   "jp": "今日は、何を作るの？",
+   "en": "What are you making today?",
+   "model": "Tools/J73.glb",
+   "prompt": "木箱に番号札を結ぼう。どこが読みやすい？",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "持ち手の横",
+     "reply": "運んでるうちに、次の人が見つけてくれた。"
+    },
+    {
+     "via": "friend",
+     "action": "ふたのすぐ下",
+     "reply": "重ねてあっても番号が見える。これならすぐ返せるよ。"
+    }
+   ],
+   "sha256": "4ee0bdb756d896c50bf53a7592014a3285d03d5461c7883c9856d5847e3d4d5c",
+   "bytes": 15124,
+   "triangles": 168
+  },
+  {
+   "id": 74,
+   "code": "J74",
+   "name": "夜学の聞き書き係",
+   "task": "教室を出る前に一つ質問を残す",
+   "prop": "角の丸い手帳",
+   "desk": "夜学の記録机",
+   "jp": "ここの読み方、教えてくれる？",
+   "en": "Can you show me how to read this?",
+   "model": "Tools/J74.glb",
+   "prompt": "手帳の余白に、声にならなかったところを残そう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "考えていた長さ",
+     "reply": "空白が一行半。そのあとに続く言葉、ずっと待ってた。"
+    },
+    {
+     "via": "friend",
+     "action": "言いかけた最初の音",
+     "reply": "何度も同じ音から始めてたね。ちゃんと聞いててくれた。"
+    }
+   ],
+   "sha256": "5081ae7a7897b13254a0f51a20d621dfbe30b69f5b03a1b0c3c75ba60c7642db",
+   "bytes": 98280,
+   "triangles": 2586
+  },
+  {
+   "id": 75,
+   "code": "J75",
+   "name": "休憩所の湯沸かし係",
+   "task": "通りの人に二杯目のお茶を注ぐ",
+   "prop": "保温ポット",
+   "desk": "休憩所",
+   "jp": "まだ時間、あるんでしょう？",
+   "en": "You’ve got a little time, haven’t you?",
+   "model": "Tools/J75.glb",
+   "prompt": "保温ポットの最後の一杯。どう分けよう。",
+   "choices": [
+    {
+     "via": "neighbor",
+     "action": "二つの器に半分ずつ",
+     "reply": "もう一杯欲しくなる頃に、次のお湯が沸いたね。"
+    },
+    {
+     "via": "friend",
+     "action": "遅い人の分に残す",
+     "reply": "ふたを開けたとき、眼鏡がちょっと曇って、嬉しそうだった。"
+    }
+   ],
+   "sha256": "c51a1acf63c0d5b70f81bbdfbd874353ad534b5f0b76af34491420a2a7ed2545",
+   "bytes": 62276,
+   "triangles": 1452
+  }
+ ],
+ "responses": [
+  {
+   "id": 0,
+   "label": "負けず嫌い",
+   "line": "そこ、私ならもっと早くできるよ。……一緒にやってみたいな。"
+  },
+  {
+   "id": 1,
+   "label": "見栄っ張り",
+   "line": "知ってた、って言いたかったけど。初めて見たよ、これ。"
+  },
+  {
+   "id": 2,
+   "label": "口が軽い",
+   "line": "わっ、みんなに……いや、二人だけの話にする？"
+  },
+  {
+   "id": 3,
+   "label": "気前のいい収集家",
+   "line": "並べて置いていい？　うちの一枚と似てる所、数えたい。"
+  },
+  {
+   "id": 4,
+   "label": "待ちきれない人",
+   "line": "もう試したくなっちゃった。先に手を出さずに、今日は待つよ。"
+  },
+  {
+   "id": 5,
+   "label": "几帳面な世話焼き",
+   "line": "置くならここ。前のがあったところはそのまま空けときたい。"
+  },
+  {
+   "id": 6,
+   "label": "臆病な先導役",
+   "line": "なにかあったら迎えに行こうと思って、ずっと扉の前にいたよ。"
+  },
+  {
+   "id": 7,
+   "label": "さっぱりした人",
+   "line": "伝言は私が引き受けるよ。あ、今日はひとつだけね。"
+  },
+  {
+   "id": 8,
+   "label": "ひそかな演出家",
+   "line": "次に見せるとき、いきなり裏返してよ。もう一度驚きたい。"
+  },
+  {
+   "id": 9,
+   "label": "頑固な直し屋",
+   "line": "こっちを選んだんだね。私ならもう片方。二枚あったら比べたいね。"
+  },
+  {
+   "id": 10,
+   "label": "独り占めしたがる人",
+   "line": "これも取っておこうかな。棚、一つ空けないと。"
+  },
+  {
+   "id": 11,
+   "label": "気にしすぎる聞き手",
+   "line": "あ、覚えててくれたんだね。この紙、なくしたくないな。"
+  },
+  {
+   "id": 12,
+   "label": "冗談ばかりの人",
+   "line": "よくできてるじゃない。……言っとくけど、ほんとにそう思ってるよ。"
+  },
+  {
+   "id": 13,
+   "label": "借りっぱなしの名人",
+   "line": "少しだけ貸して。今度はちゃんと戻すからさ。"
+  },
+  {
+   "id": 14,
+   "label": "頼まれると弱い人",
+   "line": "いいの、私のところに先に持ってきて。……うん、嬉しいよ。"
+  },
+  {
+   "id": 15,
+   "label": "静かな目立ちたがり",
+   "line": "ここからでもよく見えるよう、表に向けてくれる？"
+  },
+  {
+   "id": 16,
+   "label": "計算の早い商売人",
+   "line": "半分ずつなら、ちょうどだね。端に二人の名前を書いておこう。"
+  },
+  {
+   "id": 17,
+   "label": "仕切りたがり",
+   "line": "私の話、あとでいい？　この続きが気になる。"
+  },
+  {
+   "id": 18,
+   "label": "ひとりが好きな人",
+   "line": "ひとりで見ていたい。……ちょっとだけ、隣にいてくれていいよ。"
+  },
+  {
+   "id": 19,
+   "label": "お節介な案内人",
+   "line": "いまからそこに行っても間に合うかな。歩きながら聞かせてよ。"
+  },
+  {
+   "id": 20,
+   "label": "気分屋の発明家",
+   "line": "待って、これ、逆さにしてみて。違う使い方を思いついたよ。"
+  },
+  {
+   "id": 21,
+   "label": "人見知りの観察者",
+   "line": "この一枚なら覚えていられそう。帰りの目印にしよう。"
+  },
+  {
+   "id": 22,
+   "label": "やきもち焼き",
+   "line": "ほんとは、いつ見せてくれるのか、ずっと気にしてた。"
+  },
+  {
+   "id": 23,
+   "label": "のんびりした完璧主義者",
+   "line": "角がほんの少し曲がってる。……ううん。歩いてきた跡だね。"
+  }
+ ]
+}

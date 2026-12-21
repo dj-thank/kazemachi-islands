@@ -27,7 +27,7 @@
 
 ## 自分の姿で歩く
 
-「アバター」で基本の姿と色を選びます。「郵便鳥フミを試す」か「測候士コハクを試す」で、その場で動きを確かめます。コハクのコートと帽子は色見本のほか、カラーピッカーで自由に染められます。「この色で保存」で、選んだ色の VRM を持ち帰れます。元の [Fumi.glb](https://github.com/dj-thank/kazemachi-islands/releases/download/v8.0.0/Fumi.glb) と [Kohaku.vrm](https://github.com/dj-thank/kazemachi-islands/releases/download/v8.0.0/Kohaku.vrm) も配布しています。「この姿で歩く」で出発。**0** で追従視点と一人称を切り替えます。**F** は飛行と着地です。壁際ではカメラを近づけます。
+「アバター」で基本の姿と色を選びます。「郵便鳥フミを試す」か「測候士コハクを試す」で、その場で動きを確かめます。コハクのコートと帽子は色見本のほか、カラーピッカーで自由に染められます。「この色で保存」で、選んだ色の VRM を持ち帰れます。元の [Fumi.glb](https://github.com/dj-thank/kazemachi-islands/releases/download/v8.1.0/Fumi.glb) と [Kohaku.vrm](https://github.com/dj-thank/kazemachi-islands/releases/download/v8.1.0/Kohaku.vrm) も配布しています。「この姿で歩く」で出発。**0** で追従視点と一人称を切り替えます。**F** は飛行と着地です。壁際ではカメラを近づけます。
 
 ![風待ち衣装室。モデルをドラッグで回し、歩行や飛行を試す](docs/wardrobe.jpg)
 
@@ -75,7 +75,7 @@
 
 ## サーバーを動かす
 
-配布版は `Kazemachi-Islands-Server-v8.zip` を展開し、書き込み可能な場所で `Start-Windows.cmd` または `node server.mjs` を実行します。Node.js 22.13 以上が必要です。通常のウィンドウとプライベートウィンドウでどちらも [星鯨号の乗り場](http://127.0.0.1:4173/?visit=whale&lang=ja) を開けば、一台で二人分を試せます。配布版は既定で `state/harbour.sqlite` を作成します。再配布に使用するのは未使用の元の ZIP です。
+配布版は `Kazemachi-Islands-Server-v8.1.zip` を展開し、書き込み可能な場所で `Start-Windows.cmd` または `node server.mjs` を実行します。Node.js 22.13 以上が必要です。通常のウィンドウとプライベートウィンドウでどちらも [星鯨号の乗り場](http://127.0.0.1:4173/?visit=whale&lang=ja) を開けば、一台で二人分を試せます。配布版は既定で `state/harbour.sqlite` を作成します。再配布に使用するのは未使用の元の ZIP です。
 
 ソースから作る場合も Node.js 22.13 以上を使います。`npm ci` → `npm run build` → `npm test` → `npm run serve` の順で実行します。既定はこの PC の `127.0.0.1:4173` だけで待ち受けます。ポートが埋まっていれば `npm run serve -- --auto` を使ってください。
 

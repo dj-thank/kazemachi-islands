@@ -1,0 +1,526 @@
+{
+ "schema": "Kazemachi.Kitchen/1",
+ "scale": "Y軸上向き。背面は-Z。底の接点を0に合わせた展示用の比率。器の色は部屋の中で変化する。",
+ "models": [
+  {
+   "code": "F00",
+   "series": "好物",
+   "prop": "焼き梨と塩バター",
+   "file": "Kitchen/F00.glb",
+   "n": 1509,
+   "sha256": "7ec81ddcf2d9e4f20181e6d26729230c6ade8b8d1c71f675c325f37a070f827d",
+   "bytes": 144080,
+   "triangles": 3524
+  },
+  {
+   "code": "F01",
+   "series": "好物",
+   "prop": "透明な豆のスープ",
+   "file": "Kitchen/F01.glb",
+   "n": 1607,
+   "sha256": "b84f5e9ee0e3b972a8ca4c37325da93ccfd0a91ca2b4a7e7c72e7ab902a70401",
+   "bytes": 176528,
+   "triangles": 4074
+  },
+  {
+   "code": "F02",
+   "series": "好物",
+   "prop": "生姜の効いた冷やし飴",
+   "file": "Kitchen/F02.glb",
+   "n": 1554,
+   "sha256": "e5927453004bd18402d5c4d7d0789240b3846827a39f28d9afcc95d66a0b6887",
+   "bytes": 87416,
+   "triangles": 1876
+  },
+  {
+   "code": "F03",
+   "series": "好物",
+   "prop": "すもものソーダ",
+   "file": "Kitchen/F03.glb",
+   "n": 1544,
+   "sha256": "f1a7f5a85f38c4c89e15ec6686e6edab82647353b0e45e6bf17af3a2f603c344",
+   "bytes": 118816,
+   "triangles": 2664
+  },
+  {
+   "code": "F04",
+   "series": "好物",
+   "prop": "山椒の小さなパン",
+   "file": "Kitchen/F04.glb",
+   "n": 1603,
+   "sha256": "b1586d144e2a0e851cc0b46c752bbf7863b3f1c0616613a8c232f09865ae9849",
+   "bytes": 243528,
+   "triangles": 6060
+  },
+  {
+   "code": "F05",
+   "series": "好物",
+   "prop": "海苔を巻いた焼き餅",
+   "file": "Kitchen/F05.glb",
+   "n": 1515,
+   "sha256": "bfed383868ec7b1fbda972f778fe87a18400ae6c7b3c7ce64339f1c080ce441f",
+   "bytes": 143448,
+   "triangles": 3408
+  },
+  {
+   "code": "F06",
+   "series": "好物",
+   "prop": "花びらの砂糖漬け",
+   "file": "Kitchen/F06.glb",
+   "n": 1534,
+   "sha256": "6ffe5f767b49db343f4ec46bf63cd713f9c05c29d383cb8e8cef495876489c1a",
+   "bytes": 530888,
+   "triangles": 13356
+  },
+  {
+   "code": "F07",
+   "series": "好物",
+   "prop": "麦茶で炊いたごはん",
+   "file": "Kitchen/F07.glb",
+   "n": 1578,
+   "sha256": "6625a8d950559dbb7f597459a766a793169ce9b591247d45db0776ab2aa6d0af",
+   "bytes": 265736,
+   "triangles": 5900
+  },
+  {
+   "code": "F08",
+   "series": "好物",
+   "prop": "青い瓶のミルク",
+   "file": "Kitchen/F08.glb",
+   "n": 1559,
+   "sha256": "21322e33411b575bfacb512d99ac8ce7b7abf68ea0a4f67256e31abe658abb07",
+   "bytes": 146588,
+   "triangles": 3224
+  },
+  {
+   "code": "F09",
+   "series": "好物",
+   "prop": "黒糖の薄焼き",
+   "file": "Kitchen/F09.glb",
+   "n": 1553,
+   "sha256": "1ef66f166e09eaccf65a9b89d738dc562b1a8cfee0dca47160bc679d65676cca",
+   "bytes": 435184,
+   "triangles": 9024
+  },
+  {
+   "code": "F10",
+   "series": "好物",
+   "prop": "干した蜜柑の皮",
+   "file": "Kitchen/F10.glb",
+   "n": 1556,
+   "sha256": "4c9554d00b47e55c0d4f8f1a529ee6af607dd2f147ca953a0bdca7d70c7cc9bb",
+   "bytes": 136380,
+   "triangles": 3276
+  },
+  {
+   "code": "F11",
+   "series": "好物",
+   "prop": "柚子の香る白玉",
+   "file": "Kitchen/F11.glb",
+   "n": 1625,
+   "sha256": "e6068c25297f4c0f4491e9bd557ae24ba646ac9b5f069a10074d15c7d750ea00",
+   "bytes": 176404,
+   "triangles": 4064
+  },
+  {
+   "code": "F12",
+   "series": "好物",
+   "prop": "豆の入った丸パン",
+   "file": "Kitchen/F12.glb",
+   "n": 1564,
+   "sha256": "155546dd594a57e7bed0afb9344d836ee337954e1e4922e31944b43331badeb8",
+   "bytes": 171200,
+   "triangles": 4164
+  },
+  {
+   "code": "F13",
+   "series": "好物",
+   "prop": "くるみと茸の包み焼き",
+   "file": "Kitchen/F13.glb",
+   "n": 1578,
+   "sha256": "cf971476af0adf43d6bb03fe583a5ae2e286d945abfd958e8bbc08c0138af21d",
+   "bytes": 169532,
+   "triangles": 3892
+  },
+  {
+   "code": "F14",
+   "series": "好物",
+   "prop": "雨上がりの梨水",
+   "file": "Kitchen/F14.glb",
+   "n": 1549,
+   "sha256": "1df042cbb046a1056b91453096ec344d8a2fc3553e37f585f815a0dc102a468e",
+   "bytes": 120256,
+   "triangles": 2700
+  },
+  {
+   "code": "F15",
+   "series": "好物",
+   "prop": "焦がし蜂蜜のトースト",
+   "file": "Kitchen/F15.glb",
+   "n": 1573,
+   "sha256": "6b97b39a5ed782679732fd9686757b0d38900f5773c0e48bea801f490559105a",
+   "bytes": 111056,
+   "triangles": 2580
+  },
+  {
+   "code": "F16",
+   "series": "好物",
+   "prop": "炒った種のふりかけ",
+   "file": "Kitchen/F16.glb",
+   "n": 1559,
+   "sha256": "2f33b158865587178fd4d60e06e89a410b80d8a7302991a97e2e8cee4e657796",
+   "bytes": 352912,
+   "triangles": 7756
+  },
+  {
+   "code": "F17",
+   "series": "好物",
+   "prop": "塩味の焼き林檎",
+   "file": "Kitchen/F17.glb",
+   "n": 1641,
+   "sha256": "2bd29256145100b92bb00a4b4b03671a29f4d8d8d92f053e6480718236f916b4",
+   "bytes": 137804,
+   "triangles": 3086
+  },
+  {
+   "code": "F18",
+   "series": "好物",
+   "prop": "豆乳の朝粥",
+   "file": "Kitchen/F18.glb",
+   "n": 1607,
+   "sha256": "e009dc2365aa6e3668803299dc4e5ecdc37eb56c682e792a903f7f0af1ee8bd1",
+   "bytes": 269948,
+   "triangles": 6040
+  },
+  {
+   "code": "F19",
+   "series": "好物",
+   "prop": "冷たい麦の麺",
+   "file": "Kitchen/F19.glb",
+   "n": 1510,
+   "sha256": "ea0871275ec9f858288410f5139469b5ff86db63c1b52c7c22d7e9f79f952550",
+   "bytes": 195104,
+   "triangles": 4780
+  },
+  {
+   "code": "F20",
+   "series": "好物",
+   "prop": "薄い茶のゼリー",
+   "file": "Kitchen/F20.glb",
+   "n": 1588,
+   "sha256": "0ff98f01fee5ba322b92bea41ded7b912fb7b55c8a3b62395cea1c1afe0d2206",
+   "bytes": 112080,
+   "triangles": 2472
+  },
+  {
+   "code": "F21",
+   "series": "好物",
+   "prop": "檸檬を浮かべた氷水",
+   "file": "Kitchen/F21.glb",
+   "n": 1543,
+   "sha256": "acc021937c6d783afe5a1820e82a1bdea171299f9d0194a54ade8cfc4ff2d615",
+   "bytes": 121560,
+   "triangles": 2376
+  },
+  {
+   "code": "F22",
+   "series": "好物",
+   "prop": "かりかりの芋の端",
+   "file": "Kitchen/F22.glb",
+   "n": 1535,
+   "sha256": "ce73418a205f3a91119183b73328412bbec86b3da935c6bdffc58cf4a1953f6f",
+   "bytes": 109748,
+   "triangles": 2256
+  },
+  {
+   "code": "F23",
+   "series": "好物",
+   "prop": "胡麻の小さな団子",
+   "file": "Kitchen/F23.glb",
+   "n": 1624,
+   "sha256": "8701a6daca03bb3b1fa98d0415dc25093cb00ec67f54a9cebefc754a629c44b7",
+   "bytes": 312648,
+   "triangles": 7392
+  },
+  {
+   "code": "F24",
+   "series": "好物",
+   "prop": "大きな氷と梅の蜜",
+   "file": "Kitchen/F24.glb",
+   "n": 1613,
+   "sha256": "00433c79abc9041cae87082eb24f437ee8d47bd71c94462c767d7a0bab3fa143",
+   "bytes": 97520,
+   "triangles": 2200
+  },
+  {
+   "code": "F25",
+   "series": "好物",
+   "prop": "少し硬めのプリン",
+   "file": "Kitchen/F25.glb",
+   "n": 1550,
+   "sha256": "70948992167e644684ea8b2d9427c9742dec25bc7c901a389818e46b5f4f96c6",
+   "bytes": 144812,
+   "triangles": 3288
+  },
+  {
+   "code": "F26",
+   "series": "好物",
+   "prop": "桃を包んだ夏の餅",
+   "file": "Kitchen/F26.glb",
+   "n": 1496,
+   "sha256": "7a066689eb3211ed87bbaa736a24a4c8f8d3a3d9a604c6a99edd36f582e05823",
+   "bytes": 185288,
+   "triangles": 4648
+  },
+  {
+   "code": "F27",
+   "series": "好物",
+   "prop": "香ばしい栗のおこわ",
+   "file": "Kitchen/F27.glb",
+   "n": 1518,
+   "sha256": "ac9b623054e60802c4ed77dfd59ac286f159c37f213631b4078de4663d377fa5",
+   "bytes": 271984,
+   "triangles": 5860
+  },
+  {
+   "code": "F28",
+   "series": "好物",
+   "prop": "氷をひとかけ入れた珈琲",
+   "file": "Kitchen/F28.glb",
+   "n": 1593,
+   "sha256": "2057d54326dcd932f4f8112b7fe547893670576297af7dcd71028b4f237838ba",
+   "bytes": 101776,
+   "triangles": 2388
+  },
+  {
+   "code": "F29",
+   "series": "好物",
+   "prop": "きつね色のパイの耳",
+   "file": "Kitchen/F29.glb",
+   "n": 1544,
+   "sha256": "3f9fedf7f2cde98776a0207218b48ae196d6a50ea2d0d4b6ee5b911bbb80db8e",
+   "bytes": 160156,
+   "triangles": 2856
+  },
+  {
+   "code": "F30",
+   "series": "好物",
+   "prop": "しその葉のおむすび",
+   "file": "Kitchen/F30.glb",
+   "n": 1527,
+   "sha256": "ae29986fbf75b0b37426d6d0b6d2a2913e146e21ccd956f17898aac34026c227",
+   "bytes": 179472,
+   "triangles": 4376
+  },
+  {
+   "code": "F31",
+   "series": "好物",
+   "prop": "中がとろける塩たまご",
+   "file": "Kitchen/F31.glb",
+   "n": 1551,
+   "sha256": "af78ca85a701169f29aa89e505cf931a5788dd18e6f861dfb9c2f698e9636437",
+   "bytes": 204056,
+   "triangles": 5128
+  },
+  {
+   "code": "M00",
+   "series": "前の家の品",
+   "prop": "何度も畳んだ包み紙",
+   "file": "Kitchen/M00.glb",
+   "n": 2413,
+   "sha256": "1b7c4fb613190ba4e559a663be3c65c7e41984dfb5a16da7d07540edde9be41f",
+   "bytes": 77744,
+   "triangles": 2036
+  },
+  {
+   "code": "M01",
+   "series": "前の家の品",
+   "prop": "ゆがんだ丸いボタン",
+   "file": "Kitchen/M01.glb",
+   "n": 2506,
+   "sha256": "cf5e94de0bc5c83c969a12049283b79ffd713dd384153c5d18f28e928f49a7ce",
+   "bytes": 60512,
+   "triangles": 1092
+  },
+  {
+   "code": "M02",
+   "series": "前の家の品",
+   "prop": "一番小さな木の椅子",
+   "file": "Kitchen/M02.glb",
+   "n": 2471,
+   "sha256": "f3bca8abd5f51e77cccc8e11d2b11bd499227711120fe403c9081f6e6469b9d8",
+   "bytes": 10536,
+   "triangles": 108
+  },
+  {
+   "code": "M03",
+   "series": "前の家の品",
+   "prop": "片隅が欠けた砂糖壺",
+   "file": "Kitchen/M03.glb",
+   "n": 2593,
+   "sha256": "1fb2b96078b1657be2a39e85fd177010117c26b72e5596936c2c15d7cd538b9d",
+   "bytes": 107700,
+   "triangles": 2408
+  },
+  {
+   "code": "M04",
+   "series": "前の家の品",
+   "prop": "窓越しの風景を描いた葉書",
+   "file": "Kitchen/M04.glb",
+   "n": 2546,
+   "sha256": "d08e1a48d9583d8867e014f3ff4e7ef89b64802072274ff9c35cf1122b2f3fb4",
+   "bytes": 39656,
+   "triangles": 544
+  },
+  {
+   "code": "M05",
+   "series": "前の家の品",
+   "prop": "使い込んだ三角定規",
+   "file": "Kitchen/M05.glb",
+   "n": 2365,
+   "sha256": "a0d0e8d67ef62afaa791d7ec07bf6b4c239ea7759fae699d0c90af10ece2b102",
+   "bytes": 25576,
+   "triangles": 300
+  },
+  {
+   "code": "M06",
+   "series": "前の家の品",
+   "prop": "年に一度だけ開く缶",
+   "file": "Kitchen/M06.glb",
+   "n": 2524,
+   "sha256": "06820ff4d892aeefd540a5785b081eaf2d011199bbad41cab2de1600a08aa363",
+   "bytes": 108752,
+   "triangles": 2736
+  },
+  {
+   "code": "M07",
+   "series": "前の家の品",
+   "prop": "古い家の鍵の型",
+   "file": "Kitchen/M07.glb",
+   "n": 2502,
+   "sha256": "e486327a4e28dea7054d95d7e0c179fd22c2acfa7716147cddb81c7a181fa3c6",
+   "bytes": 30824,
+   "triangles": 636
+  },
+  {
+   "code": "M08",
+   "series": "前の家の品",
+   "prop": "細長い切符入れ",
+   "file": "Kitchen/M08.glb",
+   "n": 2549,
+   "sha256": "024ccd7937dc161be42257ad11721a4d1b073aa4c9dfc15d8e063fc1587fe3cc",
+   "bytes": 25328,
+   "triangles": 304
+  },
+  {
+   "code": "M09",
+   "series": "前の家の品",
+   "prop": "一枚だけの青い手袋",
+   "file": "Kitchen/M09.glb",
+   "n": 2519,
+   "sha256": "d9f9625147e9f022bb9a0ab20d540fd748812276199a3163dafaf0126c727f9f",
+   "bytes": 62192,
+   "triangles": 1568
+  },
+  {
+   "code": "M10",
+   "series": "前の家の品",
+   "prop": "白い影の残る壁の写真",
+   "file": "Kitchen/M10.glb",
+   "n": 2546,
+   "sha256": "aaa57bc8407029f770e4bd0875b63d9a151d972bfaa972ac387f5fe6144a72b8",
+   "bytes": 19788,
+   "triangles": 312
+  },
+  {
+   "code": "M11",
+   "series": "前の家の品",
+   "prop": "食卓と同じ木の小さな匙",
+   "file": "Kitchen/M11.glb",
+   "n": 2359,
+   "sha256": "019992fb898fcbaa60945a5d280a34742050ff0ae414e98e8ed5b4a3b13479d8",
+   "bytes": 30216,
+   "triangles": 628
+  },
+  {
+   "code": "M12",
+   "series": "前の家の品",
+   "prop": "大きな赤い目覚まし",
+   "file": "Kitchen/M12.glb",
+   "n": 2598,
+   "sha256": "d3e79377433323dcb2752863d9d75a296e55fa75607665342a270e70443ab86b",
+   "bytes": 82976,
+   "triangles": 1404
+  },
+  {
+   "code": "M13",
+   "series": "前の家の品",
+   "prop": "端を焦がした鍋敷き",
+   "file": "Kitchen/M13.glb",
+   "n": 2552,
+   "sha256": "ebe58a7bea294c38bcc6375a0125d1f4637ef75ecf2097e10fb6524a109014fc",
+   "bytes": 34908,
+   "triangles": 492
+  },
+  {
+   "code": "M14",
+   "series": "前の家の品",
+   "prop": "前の通りの地図",
+   "file": "Kitchen/M14.glb",
+   "n": 2492,
+   "sha256": "3ab2261ff813da7ff9fbbe47a9035a4abcca4055521a5cc96c4d7590399512e6",
+   "bytes": 35364,
+   "triangles": 660
+  },
+  {
+   "code": "M15",
+   "series": "前の家の品",
+   "prop": "木箱の蓋に残した落書き",
+   "file": "Kitchen/M15.glb",
+   "n": 2441,
+   "sha256": "f28ba1c003b2e67c29d03673cd41cc649196df7a6238da26fe64240ea3b36ff6",
+   "bytes": 48316,
+   "triangles": 1200
+  },
+  {
+   "code": "M16",
+   "series": "前の家の品",
+   "prop": "短くなった二色鉛筆",
+   "file": "Kitchen/M16.glb",
+   "n": 2518,
+   "sha256": "c59c75dba37bc559e9dc9afcdf608d224162417b13bd5e536868c71816b66da1",
+   "bytes": 20040,
+   "triangles": 240
+  },
+  {
+   "code": "M17",
+   "series": "前の家の品",
+   "prop": "送り主だけ読める宛名札",
+   "file": "Kitchen/M17.glb",
+   "n": 2409,
+   "sha256": "a9d785050db6d8a3eda5c51519679cab30da6f7b39c46fc69229f1559d5d66a1",
+   "bytes": 38724,
+   "triangles": 902
+  },
+  {
+   "code": "M18",
+   "series": "前の家の品",
+   "prop": "旅立ちの朝の献立表",
+   "file": "Kitchen/M18.glb",
+   "n": 2562,
+   "sha256": "d88b9fb15003c2b8b17551492a365883997846a2de966398d6330ee7810d20b6",
+   "bytes": 43516,
+   "triangles": 876
+  },
+  {
+   "code": "M19",
+   "series": "前の家の品",
+   "prop": "裏地で作ったお守り",
+   "file": "Kitchen/M19.glb",
+   "n": 2535,
+   "sha256": "01a924bd42626faa5a4f4519641fbadf50f2c30d5fa03be13a417f54d0c925e6",
+   "bytes": 36696,
+   "triangles": 878
+  }
+ ]
+}

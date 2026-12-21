@@ -1,0 +1,762 @@
+[
+ {
+  "id": 0,
+  "title": "風車の羽根師",
+  "desk": "風車小屋の作業台",
+  "task": "欠けた羽根を一枚ずつ削り直す",
+  "prop": "削りかけの白い羽根",
+  "quote": "うん。いま、風が軽くなった。",
+  "english": "There. The wind feels lighter now.",
+  "prior_life": "若い木を板にしては毎朝窓辺で反りを測った。今も平らな物を見ると目の高さまで持ち上げる。"
+ },
+ {
+  "id": 1,
+  "title": "風向計の校正係",
+  "desk": "堤の風向塔",
+  "task": "屋根の吹き流しと針の向きを比べる",
+  "prop": "二色の吹き流し",
+  "quote": "こっちの風、さっきと逆だよ。",
+  "english": "The wind’s turned around on this side.",
+  "prior_life": "屋根伝いに吹き流しを点検した。干してある洗濯物で、その日の遠回りを決める。"
+ },
+ {
+  "id": 2,
+  "title": "朝焼けのパン職人",
+  "desk": "朝焼けベーカリー",
+  "task": "通勤船の汽笛に合わせて窯を開ける",
+  "prop": "焦げ目をつけた小さなパン",
+  "quote": "もうちょっと。いま、いい音がするから。",
+  "english": "Just a second. Listen to that crust.",
+  "prior_life": "パンの底を叩き、焼けた順に籠を分けていた。返事の代わりに机を二度鳴らすのはその頃の癖だ。"
+ },
+ {
+  "id": 3,
+  "title": "粉ひき係",
+  "desk": "臼の間",
+  "task": "風が強い日は二つ目の臼を回す",
+  "prop": "小麦の粉袋",
+  "quote": "今日は、あと二袋いけるね。",
+  "english": "We’ll get through two more bags today.",
+  "prior_life": "早番の粉袋に豆粒ほどの色糸を縫った。重い荷物は小分けにすると気が楽になると知った。"
+ },
+ {
+  "id": 4,
+  "title": "風車塔の塗り手",
+  "desk": "風車の工房",
+  "task": "屋根の向こうからも見える印を塗る",
+  "prop": "空色の刷毛",
+  "quote": "左の塔は、もう乾いてるよ。",
+  "english": "The tower on the left is dry now.",
+  "prior_life": "高いところで風車の端を塗っていた。建物の色を覚えるとき、必ず空の色も一緒に覚える。"
+ },
+ {
+  "id": 5,
+  "title": "帆糸の撚り手",
+  "desk": "撚り糸小屋",
+  "task": "細い糸を三本ずつ風にさらす",
+  "prop": "三つ編みの糸",
+  "quote": "ゆるいところ、指で探して。",
+  "english": "Run your finger along it for loose spots.",
+  "prior_life": "短く余った糸を撚り、手首に巻いて家まで持ち帰った。指に残る撚りの向きは今も同じだ。"
+ },
+ {
+  "id": 6,
+  "title": "星図の製本係",
+  "desk": "星図の綴じ場",
+  "task": "紙を折る場所から星の印を逃がす",
+  "prop": "半分に折った青い紙",
+  "quote": "ほら、折り目を開くと、海だよ。",
+  "english": "Open along the fold. There’s the sea.",
+  "prior_life": "星図の左右を見開きにした。ものを並べるときは、真ん中に指二本の余白を残す。"
+ },
+ {
+  "id": 7,
+  "title": "星見台の案内係",
+  "desk": "星見台",
+  "task": "背の低い客に足台を貸す",
+  "prop": "傷だらけの踏み台",
+  "quote": "ここなら、ひとりでのぞけるよ。",
+  "english": "You can look through it on your own here.",
+  "prior_life": "曇りの晩の客を相手に、目をつぶってもわかる星の話をした。今でも空の機嫌に合わせて話題を変える。"
+ },
+ {
+  "id": 8,
+  "title": "レンズの研磨師",
+  "desk": "鏡筒の工房",
+  "task": "磨いたガラスに糸を映してゆがみを探す",
+  "prop": "糸を張った黒い枠",
+  "quote": "細い線が、まっすぐになった。",
+  "english": "That fine line’s straight now.",
+  "prior_life": "研ぎ粉を水で溶き、円を描いてレンズを磨いた。窓を拭く手が少しずつ小さな円になる。"
+ },
+ {
+  "id": 9,
+  "title": "喫茶室の給仕",
+  "desk": "夜の喫茶室",
+  "task": "湯気で窓が曇る前に布を配る",
+  "prop": "薄青のクロス",
+  "quote": "いちばん奥の席、空いたよ。",
+  "english": "The seat at the very back just opened up.",
+  "prior_life": "夜の喫茶室で湯気の消える順にカップを運んだ。今も座る人の利き手に合わせて持ち手を回す。"
+ },
+ {
+  "id": 10,
+  "title": "星の時刻係",
+  "desk": "星見台の時計室",
+  "task": "屋上の時計と地上の時計を合わせる",
+  "prop": "短い巻き鍵",
+  "quote": "合った。どっちも同じ音。",
+  "english": "There. They tick together now.",
+  "prior_life": "星が線を越す瞬間にねじを巻いた。壁時計が少し早いことをいつも最初に見抜く。"
+ },
+ {
+  "id": 11,
+  "title": "星図の点検係",
+  "desk": "星図の検査机",
+  "task": "二枚の図を重ねて印の位置を調べる",
+  "prop": "小さな透かし台",
+  "quote": "この点、去年より明るいね。",
+  "english": "This spot’s brighter than last year.",
+  "prior_life": "二枚の星図を明かりに透かし、点のずれを直した。紙を受け取ると、まず明るい窓を探す。"
+ },
+ {
+  "id": 12,
+  "title": "梨の選果係",
+  "desk": "青果市場の選果台",
+  "task": "実の香りで食べごろを分ける",
+  "prop": "葉を一枚残した梨",
+  "quote": "これは今日。こっちは明日のぶん。",
+  "english": "This one’s for today. That one’s for tomorrow.",
+  "prior_life": "梨を一個ずつ掌にのせ、食べ頃と旅に出せる実を分けた。何を買うにも一度だけ重みを確かめる。"
+ },
+ {
+  "id": 13,
+  "title": "果樹園のかご編み",
+  "desk": "果樹園のかご小屋",
+  "task": "傷がつかないよう底を丸く編む",
+  "prop": "編みかけの籐かご",
+  "quote": "下から触って。ね、やわらかい。",
+  "english": "Feel underneath. Soft, isn’t it?",
+  "prior_life": "かごの底を編むため、水に浸した籐と一緒に一日を過ごした。今も椅子の裏の網目が気になる。"
+ },
+ {
+  "id": 14,
+  "title": "ジュースの仕込み係",
+  "desk": "果実のジュース屋",
+  "task": "最初の一杯を小さなさじで味見する",
+  "prop": "長い銀のさじ",
+  "quote": "今朝のは、少しだけすっぱいね。",
+  "english": "This morning’s batch has a little tang.",
+  "prior_life": "果汁を搾って朝の一杯を味見した。酸っぱい日を当てたくて、前の晩の雨を手帳につけるようになった。"
+ },
+ {
+  "id": 15,
+  "title": "若木の世話係",
+  "desk": "若木の畑",
+  "task": "枝の広がる向きに支柱を立てる",
+  "prop": "日付を書いた添え木",
+  "quote": "空いてるほうに、伸びておいで。",
+  "english": "Go on. There’s room to grow over here.",
+  "prior_life": "苗木のそばで土をほぐした。小さい変化を待つのが得意で、昨日と違う葉は遠くからでもわかる。"
+ },
+ {
+  "id": 16,
+  "title": "果樹のはしご番",
+  "desk": "木もれび果樹園",
+  "task": "一段ごとに緩みがないか触って調べる",
+  "prop": "細い木のはしご",
+  "quote": "いちばん上に、ひとつ残ってる。",
+  "english": "There’s one left at the very top.",
+  "prior_life": "梨の棚の間ではしごを支えた。誰かが背伸びすると自然に両手を空ける。"
+ },
+ {
+  "id": 17,
+  "title": "ジャムの瓶詰め係",
+  "desk": "市場の加工室",
+  "task": "季節の最初の瓶に収穫日を書く",
+  "prop": "紫色のふたの瓶",
+  "quote": "開けると、夏の匂いがするよ。",
+  "english": "Open it. It smells like summer.",
+  "prior_life": "煮詰めた果物が冷めるまで、瓶のふたにその日の絵を描いた。文字より絵のほうが日付を思い出しやすい。"
+ },
+ {
+  "id": 18,
+  "title": "灯台の窓拭き",
+  "desk": "水灯台の展望窓",
+  "task": "海から来た塩を布で拭き取る",
+  "prop": "白い塩のついた布",
+  "quote": "あの船の旗まで見えるよ。",
+  "english": "I can even see the flag on that boat.",
+  "prior_life": "灯台の窓についた塩を拭いた。白い布をすぐに二つ折りにするのは、きれいな面を取っておくためだ。"
+ },
+ {
+  "id": 19,
+  "title": "潮位の記録係",
+  "desk": "波止場の目盛り柱",
+  "task": "浮きの高さを手帳に写す",
+  "prop": "濡れた目盛り板",
+  "quote": "ほら、ここまで水が来た。",
+  "english": "The water came all the way up here.",
+  "prior_life": "潮の高さを朝晩書き取った。今も目盛りを読むときは、足もとが動いていないか一度見る。"
+ },
+ {
+  "id": 20,
+  "title": "食堂の煮込み係",
+  "desk": "潮風食堂",
+  "task": "交代の時刻に合わせて弱火で煮込む",
+  "prop": "青銅の大きな鍋",
+  "quote": "いま帰ったの？　あったかいよ。",
+  "english": "Just got back? It’s still warm.",
+  "prior_life": "スープを大鍋で煮た。家で一人分だけ作るのがどうしても苦手で、ときどき隣に一皿届ける。"
+ },
+ {
+  "id": 21,
+  "title": "灯台の合図係",
+  "desk": "水灯台の信号室",
+  "task": "見送る船からの応答を数える",
+  "prop": "赤い信号旗",
+  "quote": "うん、向こうも手を振った。",
+  "english": "They waved back!",
+  "prior_life": "沖の合図が返るまで窓辺を離れられなかった。今も誰かを見送ると、曲がり角を二度振り返る。"
+ },
+ {
+  "id": 22,
+  "title": "レンズ枠の職人",
+  "desk": "灯室の修理台",
+  "task": "古い枠に新しい真鍮の留め具を付ける",
+  "prop": "三角の留め具",
+  "quote": "これでもう、かたかた言わない。",
+  "english": "There. No more rattling.",
+  "prior_life": "灯台の大きなレンズに留め具を合わせた。小さな部品の数が揃わないと、手を洗いに行けない。"
+ },
+ {
+  "id": 23,
+  "title": "浜の貝殻係",
+  "desk": "波止場の標本室",
+  "task": "割れた貝と丸い貝を別の箱に分ける",
+  "prop": "小さな貝の標本箱",
+  "quote": "耳に当てて。どんな海？",
+  "english": "Hold it to your ear. What’s your sea like?",
+  "prior_life": "打ち上がった貝を大きさごとに木箱に分けた。雨あがりの道では足もとに小さな渦を探す。"
+ },
+ {
+  "id": 24,
+  "title": "温室の水番",
+  "desk": "あおぞら温室",
+  "task": "鉢の重さで水をやる順を決める",
+  "prop": "口の細いじょうろ",
+  "quote": "この子、今朝はよく飲むなあ。",
+  "english": "This one’s thirsty this morning.",
+  "prior_life": "葉の裏に触れて、水をやる順を決めた。今も雨の日には窓を少し開けて空気の重さを確かめる。"
+ },
+ {
+  "id": 25,
+  "title": "花束の仕立て係",
+  "desk": "広場の花屋",
+  "task": "贈る相手の好きな色を中心に束ねる",
+  "prop": "茎を揃えた花束",
+  "quote": "一本だけ、好きなのを選んで。",
+  "english": "Pick one flower you love.",
+  "prior_life": "切り花の茎を揃え、片手でほどける紐を結んだ。家の包みも最初のひと引きで開く。"
+ },
+ {
+  "id": 26,
+  "title": "植木鉢の修繕係",
+  "desk": "温室の鉢直し小屋",
+  "task": "ひびに沿って小さな金具を留める",
+  "prop": "二本のかすがい",
+  "quote": "このあと、もう一度植えよう。",
+  "english": "Let’s put it back in the soil after this.",
+  "prior_life": "割れた鉢をひと晩ずつ乾かして継いだ。上手く直った器は、指で縫い目をたどるとわかる。"
+ },
+ {
+  "id": 27,
+  "title": "種の受取係",
+  "desk": "市場の種蔵",
+  "task": "受け取った日を小袋の裏に書く",
+  "prop": "並べた種袋",
+  "quote": "ちっちゃいね。どのくらい大きくなる？",
+  "english": "So tiny. How big will it get?",
+  "prior_life": "旅をして届いた種の袋に行き先を書き添えた。封筒の消印を先に読む癖が抜けない。"
+ },
+ {
+  "id": 28,
+  "title": "花市場の荷役",
+  "desk": "花市場の積み場",
+  "task": "背の高い切り花を通路の奥に通す",
+  "prop": "腰まで届く花桶",
+  "quote": "花が先に通りますよ。",
+  "english": "Flowers coming through!",
+  "prior_life": "朝の市場で花桶を二人で抱えた。重い物の前では、相手の足の向きから先に見る。"
+ },
+ {
+  "id": 29,
+  "title": "ガラス屋根の開閉係",
+  "desk": "あおぞら温室の歯車台",
+  "task": "葉に残る露を見て屋根を少しずつ開く",
+  "prop": "真鍮の歯車",
+  "quote": "今日は、指一本ぶんだけ。",
+  "english": "Just a finger’s width today.",
+  "prior_life": "温室の窓を風下から順に開けた。店を出るとき、後ろの人に風が当たらないよう扉を押さえる。"
+ },
+ {
+  "id": 30,
+  "title": "楽譜の写し手",
+  "desk": "音楽堂の譜面室",
+  "task": "めくりやすいよう休符のところで改ページする",
+  "prop": "折り返した五線紙",
+  "quote": "ここでめくれば、両手が空くよ。",
+  "english": "Turn here. You’ll have both hands free.",
+  "prior_life": "譜面の行を移す位置を考えながら音符を書いた。手紙でも息を継ぐところに広い余白を置く。"
+ },
+ {
+  "id": 31,
+  "title": "小屋の調律師",
+  "desk": "音楽堂の舞台",
+  "task": "空席と満席で変わる響きを聴く",
+  "prop": "木箱入りの音叉",
+  "quote": "さっきより、奥まで届くね。",
+  "english": "That carries farther now.",
+  "prior_life": "空の客席で弦を張り直した。部屋の広さは、先に小さく手を打って確かめる。"
+ },
+ {
+  "id": 32,
+  "title": "舞台の袖係",
+  "desk": "音楽堂の舞台袖",
+  "task": "出番を待つ人に指で残りの小節を伝える",
+  "prop": "白い手袋",
+  "quote": "あとふたつ。いってらっしゃい。",
+  "english": "Two bars left. You’re on!",
+  "prior_life": "舞台の脇で合図を待ち続けた。今も人の出入りを邪魔しないよう、戸口から半歩引いて立つ。"
+ },
+ {
+  "id": 33,
+  "title": "楽器の修理係",
+  "desk": "楽器工房",
+  "task": "指の当たる場所を丸く削る",
+  "prop": "古い木のマウスピース",
+  "quote": "いつもの指で、吹いてみて。",
+  "english": "Try it with your usual fingering.",
+  "prior_life": "持ち主の指に合わせて楽器の鍵を削った。人と道具を交換するときは、先に握り方を尋ねる。"
+ },
+ {
+  "id": 34,
+  "title": "音楽喫茶の選曲係",
+  "desk": "音楽喫茶",
+  "task": "客の足音を聴いて最初の曲を選ぶ",
+  "prop": "紺のレコード袋",
+  "quote": "この続き、覚えてる？",
+  "english": "Remember what comes next?",
+  "prior_life": "店の混み具合でかける曲を選んだ。忙しいときほどゆっくりした節を口ずさむ。"
+ },
+ {
+  "id": 35,
+  "title": "合唱の譜面係",
+  "desk": "合唱の稽古場",
+  "task": "歌う人の順に色の違うしおりを挟む",
+  "prop": "黄と赤のしおり",
+  "quote": "赤いところから、一緒にね。",
+  "english": "Join in at the red mark.",
+  "prior_life": "合唱団の席へ声の高さごとに譜面を配った。人の顔より先に話す声を覚えるのはその名残だ。"
+ },
+ {
+  "id": 36,
+  "title": "古書の修復師",
+  "desk": "図書室の修復机",
+  "task": "破れた頁の裏に薄紙を貼る",
+  "prop": "透けるほど薄い和紙",
+  "quote": "ほら、めくっても大丈夫。",
+  "english": "See? You can turn the page now.",
+  "prior_life": "破れた古書の紙を一枚ずつ継いだ。包み紙も、繊維を透かしてからゆっくりちぎる。"
+ },
+ {
+  "id": 37,
+  "title": "移動書架の係",
+  "desk": "図書の塔の書架",
+  "task": "風で本がずれないよう帯を掛ける",
+  "prop": "留め具つきの革帯",
+  "quote": "次の停留所で、何を読もう。",
+  "english": "What shall we read at the next stop?",
+  "prior_life": "大きな書架を動かして客の通り道を作った。混み合う場所では、先にいちばん狭いところを探す。"
+ },
+ {
+  "id": 38,
+  "title": "読み聞かせ係",
+  "desk": "図書室の窓辺",
+  "task": "続きを聞きたい人の席を半円に並べる",
+  "prop": "絵本用の小さな台",
+  "quote": "ここからは、声を小さくしてね。",
+  "english": "Let’s whisper this next part.",
+  "prior_life": "同じ絵本を年齢の違う人たちに読み聞かせた。声を出す前に、いつも最後列の顔を確かめる。"
+ },
+ {
+  "id": 39,
+  "title": "古本の道案内",
+  "desk": "森の古書店",
+  "task": "探している本の表紙の色を尋ねる",
+  "prop": "色鉛筆の棚割り図",
+  "quote": "青い背表紙なら、窓の下だよ。",
+  "english": "Blue spines? Under the window.",
+  "prior_life": "題名のわからない本を表紙の色から探した。今でも道を聞かれると、覚えている色から教えてもらう。"
+ },
+ {
+  "id": 40,
+  "title": "珈琲の焙煎係",
+  "desk": "古本と珈琲",
+  "task": "豆の色が変わる瞬間に火を弱める",
+  "prop": "小さな焙煎器",
+  "quote": "この香り、二階にも届いた？",
+  "english": "Can they smell this upstairs too?",
+  "prior_life": "豆を煎り、ひとつ目の弾ける音で火を弱めた。香りを確かめるとき、必ず一瞬目を閉じる。"
+ },
+ {
+  "id": 41,
+  "title": "絵本の装丁係",
+  "desk": "製本室",
+  "task": "布の背表紙を一冊ずつ折り込む",
+  "prop": "空色の布見本",
+  "quote": "触ってみて。雲みたいでしょ。",
+  "english": "Feel that. Like a cloud, isn’t it?",
+  "prior_life": "絵本の角を丸く整えていた。手にするものの角を親指でそっと押すと安心する。"
+ },
+ {
+  "id": 42,
+  "title": "改札の案内係",
+  "desk": "駅の改札口",
+  "task": "乗り換える客と行き先を指でたどる",
+  "prop": "折り目のついた路線図",
+  "quote": "曲がった先が、きみのホーム。",
+  "english": "Your platform’s just around the bend.",
+  "prior_life": "改札で切符を見せる人の歩幅に合わせて道を案内した。道を教えるたび、一歩だけ先に歩いてみせる。"
+ },
+ {
+  "id": 43,
+  "title": "弁当の包み手",
+  "desk": "駅のお弁当屋",
+  "task": "揺れても中身が寄らないよう詰める",
+  "prop": "格子柄の包み布",
+  "quote": "帰りに、布だけ返してね。",
+  "english": "Just bring the cloth back when you return.",
+  "prior_life": "弁当の包みを蓋に合わせて折った。布も紙も、端を揃えてから隅を押さえる。"
+ },
+ {
+  "id": 44,
+  "title": "鉄道公園の整備係",
+  "desk": "車庫",
+  "task": "古い台車の車輪に油を差す",
+  "prop": "先の曲がった油差し",
+  "quote": "この音、ずいぶん静かになった。",
+  "english": "Listen. It’s much quieter now.",
+  "prior_life": "車庫から出す小さな車輪に油を差した。音の違う椅子を、座る前から見つけてしまう。"
+ },
+ {
+  "id": 45,
+  "title": "駅の忘れ物係",
+  "desk": "駅の預かり所",
+  "task": "拾い物を預かった時刻の順に並べる",
+  "prop": "時刻札の束",
+  "quote": "どんな色のひもだった？",
+  "english": "What color was the string?",
+  "prior_life": "忘れ物を受け取って、持ち主だけが知る印を聞いて回った。自分の袋の内側にも小さな絵がある。"
+ },
+ {
+  "id": 46,
+  "title": "車掌帽の仕立て屋",
+  "desk": "公園脇の仕立て屋",
+  "task": "風に飛ばない角度にひさしを直す",
+  "prop": "藍の帽子の型",
+  "quote": "ちょっと、横を向いてくれる？",
+  "english": "Could you turn sideways for a moment?",
+  "prior_life": "乗務員の帽子を一人ずつ合わせた。手を上げて挨拶するとき、ないはずのつばに指が行く。"
+ },
+ {
+  "id": 47,
+  "title": "行き先板の係",
+  "desk": "駅のホーム",
+  "task": "発車ごとに名札を入れ替える",
+  "prop": "表裏で色が違う行き先板",
+  "quote": "裏に返すと、もう帰り道だ。",
+  "english": "Flip it over, and we’re on our way home.",
+  "prior_life": "行き先板を裏返す役をしていた。文字の向きを間違えないよう、物を渡すときは相手の側から眺める。"
+ },
+ {
+  "id": 48,
+  "title": "水晶の研ぎ師",
+  "desk": "ガラス工房の水盤",
+  "task": "磨いた面に朝の空を映す",
+  "prop": "角を落とした水晶",
+  "quote": "曇ってる日は、青が深いんだ。",
+  "english": "The blue gets deeper on cloudy days.",
+  "prior_life": "水晶の欠けたところを小さな面に研ぎ直した。窓の縁に短い虹が出る角度を探すのが癖になった。"
+ },
+ {
+  "id": 49,
+  "title": "街灯の点検係",
+  "desk": "街灯の詰め所",
+  "task": "暗くなる前に灯りの向きを直す",
+  "prop": "足もとを照らす試験灯",
+  "quote": "ここなら、まぶしくない？",
+  "english": "Is the light easier on your eyes here?",
+  "prior_life": "街灯が点く少し前に坂を上がって点検した。今も日暮れが近づくと、歩く速さが変わる。"
+ },
+ {
+  "id": 50,
+  "title": "色ガラスの選別係",
+  "desk": "工芸横丁の色見台",
+  "task": "似た色の小片を日なたと日陰で比べる",
+  "prop": "色ガラスの小箱",
+  "quote": "透かしてみて。全然違うよ。",
+  "english": "Hold them up. See the difference?",
+  "prior_life": "同じ色のガラスを昼と夜の両方で確かめていた。服を選ぶ日には必ず窓辺に立つ。"
+ },
+ {
+  "id": 51,
+  "title": "ランプの傘職人",
+  "desk": "小さな照明店",
+  "task": "光が机の外へこぼれないよう傘を絞る",
+  "prop": "乳白色のガラス傘",
+  "quote": "本の端まで明るいね。",
+  "english": "You can see right to the edge of the page.",
+  "prior_life": "ランプの傘に小さな穴を並べた。壁の光がどう動くかを見るため、座るときは隅を選ぶ。"
+ },
+ {
+  "id": 52,
+  "title": "照明店の配達係",
+  "desk": "照明店の積み場",
+  "task": "割れやすい灯りを綿で包む",
+  "prop": "綿を敷いた箱",
+  "quote": "着いたら、一緒に灯そうね。",
+  "english": "Let’s light it together when we get there.",
+  "prior_life": "割れやすい照明器具を綿と一緒に運んだ。今も揺れる車内では袋を両膝でそっと抱える。"
+ },
+ {
+  "id": 53,
+  "title": "影絵師",
+  "desk": "影絵小屋",
+  "task": "壁に映る影を重ねて鳥の形にする",
+  "prop": "関節のある紙の翼",
+  "quote": "ほら、影にも羽がある。",
+  "english": "Look. Even shadows have wings.",
+  "prior_life": "白い幕の裏で紙の影を動かした。話に熱が入ると、指先が小さな鳥の形になる。"
+ },
+ {
+  "id": 54,
+  "title": "帆布の縫い手",
+  "desk": "帆の修理場",
+  "task": "潮で傷んだ縫い目を二重に縫う",
+  "prop": "太い帆縫い針",
+  "quote": "この継ぎ目、海の色にしよう。",
+  "english": "Let’s make this seam the color of the sea.",
+  "prior_life": "破れた帆を広げ、風で膨らむ余裕を残して縫った。上着を直すときにも、ほんの少しゆとりを足す。"
+ },
+ {
+  "id": 55,
+  "title": "水先案内",
+  "desk": "港の見張り台",
+  "task": "水面の色を見て船を先導する",
+  "prop": "縁が擦れた小さな海図",
+  "quote": "ほら、あそこから色が変わる。",
+  "english": "See where the color changes over there?",
+  "prior_life": "浅瀬を避けて船を導いた。初めての街でも、高い目印を二つ探して向きを決める。"
+ },
+ {
+  "id": 56,
+  "title": "港の雑貨屋の店番",
+  "desk": "港の雑貨店",
+  "task": "客の手に合うロープを出してくる",
+  "prop": "色違いの結び紐",
+  "quote": "ひと結び、試してみる？",
+  "english": "Want to try tying a knot?",
+  "prior_life": "港の雑貨屋で船ごとに違う注文を揃えた。荷物が多い朝は、まず色違いの紐を並べる。"
+ },
+ {
+  "id": 57,
+  "title": "桟橋の綱取り",
+  "desk": "係留桟橋",
+  "task": "船の揺れに合わせて綱を手繰る",
+  "prop": "手になじんだ麻綱",
+  "quote": "足もと、ゆっくりでいいよ。",
+  "english": "Take your time. Watch your step.",
+  "prior_life": "桟橋で投げられた綱を受け取った。今も握手のとき、片足だけ後ろに残して踏ん張る。"
+ },
+ {
+  "id": 58,
+  "title": "帆船の旗職人",
+  "desk": "帆布市場",
+  "task": "遠くからも読める大きな模様を縫う",
+  "prop": "黄色い三角旗",
+  "quote": "向こうの岸から見てくれる？",
+  "english": "Can you check it from the other shore?",
+  "prior_life": "船の目印に大きな模様を縫い付けた。小さな絵でも、完成すると離れたところから一度眺める。"
+ },
+ {
+  "id": 59,
+  "title": "潮風の洗濯屋",
+  "desk": "港の干し場",
+  "task": "塩のついた上着を真水ですすぐ",
+  "prop": "しま模様の干し紐",
+  "quote": "軽くなったでしょ、この袖。",
+  "english": "Feel how light that sleeve is now.",
+  "prior_life": "海辺で帆布を干し、風向きに合わせて洗い物を掛け直した。今日の風は干し紐の音で当てられる。"
+ },
+ {
+  "id": 60,
+  "title": "駅前の時計番",
+  "desk": "駅前の時計台",
+  "task": "通る列車の音で時計の遅れに気づく",
+  "prop": "懐中時計",
+  "quote": "いまの、ちょうどぴったり。",
+  "english": "Right on time.",
+  "prior_life": null
+ },
+ {
+  "id": 61,
+  "title": "道標の描き手",
+  "desk": "道標工房",
+  "task": "曲がり角の矢印を描き直す",
+  "prop": "塗料の小瓶",
+  "quote": "この角、迷いやすいよね。",
+  "english": "Easy to get lost at this corner.",
+  "prior_life": null
+ },
+ {
+  "id": 62,
+  "title": "軒先の郵便係",
+  "desk": "通りの郵便窓口",
+  "task": "雨に濡れた封筒を乾かしてから渡す",
+  "prop": "木の洗濯ばさみ",
+  "quote": "字、ちゃんと読めるよ。",
+  "english": "The writing’s still clear.",
+  "prior_life": null
+ },
+ {
+  "id": 63,
+  "title": "街の清掃係",
+  "desk": "清掃用具の倉",
+  "task": "昨日の催しで落ちた紙吹雪を集める",
+  "prop": "竹のほうき",
+  "quote": "昨日は楽しかったみたいだね。",
+  "english": "Looks like they had fun yesterday.",
+  "prior_life": null
+ },
+ {
+  "id": 64,
+  "title": "屋根の修理屋",
+  "desk": "瓦職人の屋根裏",
+  "task": "水の通った跡を探して瓦を直す",
+  "prop": "小さな青い瓦",
+  "quote": "ああ、ここから入ったんだ。",
+  "english": "Oh, that’s where it got in.",
+  "prior_life": null
+ },
+ {
+  "id": 65,
+  "title": "仕立て直し屋",
+  "desk": "仕立て直しの店",
+  "task": "古い上着のボタンを付け直す",
+  "prop": "貝ボタン",
+  "quote": "ポケットもひとつ、増やしたよ。",
+  "english": "I added a pocket too.",
+  "prior_life": null
+ },
+ {
+  "id": 66,
+  "title": "坂道の届け屋",
+  "desk": "配達の詰め所",
+  "task": "坂の下で荷物を積み替える",
+  "prop": "細い荷締め帯",
+  "quote": "上まで一緒に歩こう。",
+  "english": "Let’s walk to the top together.",
+  "prior_life": null
+ },
+ {
+  "id": 67,
+  "title": "見習いの絵描き",
+  "desk": "画材店の軒先",
+  "task": "遠くの屋根を一日一軒描き足す",
+  "prop": "使い込んだ画板",
+  "quote": "あの窓、昨日は閉まってたよ。",
+  "english": "That window was shut yesterday.",
+  "prior_life": null
+ },
+ {
+  "id": 68,
+  "title": "路地の水やり係",
+  "desk": "水場の隣の小屋",
+  "task": "日の当たり方で鉢を入れ替える",
+  "prop": "白い小鉢",
+  "quote": "このあいだより、大きくなった？",
+  "english": "Has it grown since last time?",
+  "prior_life": null
+ },
+ {
+  "id": 69,
+  "title": "手すりの磨き手",
+  "desk": "階段上の踊り場",
+  "task": "よく手が触れる場所を滑らかに磨く",
+  "prop": "磨き布",
+  "quote": "ここ、もう引っかからないよ。",
+  "english": "It won’t catch here anymore.",
+  "prior_life": null
+ },
+ {
+  "id": 70,
+  "title": "掲示板の世話係",
+  "desk": "広場の掲示板",
+  "task": "背の低い人のために下の段を空ける",
+  "prop": "色違いの押しピン",
+  "quote": "一枚、貼る場所を取ってあるよ。",
+  "english": "I saved you room for one.",
+  "prior_life": null
+ },
+ {
+  "id": 71,
+  "title": "音の採集係",
+  "desk": "音の記録室",
+  "task": "朝と夕の同じ通りを録音する",
+  "prop": "小さな録音機",
+  "quote": "これ、何の音だと思う？",
+  "english": "What do you think made that sound?",
+  "prior_life": null
+ },
+ {
+  "id": 72,
+  "title": "朝市の釣り銭係",
+  "desk": "市場の会計台",
+  "task": "古い硬貨を磨いて色を見分ける",
+  "prop": "仕切りのある浅い箱",
+  "quote": "この一枚、すごく古いよ。",
+  "english": "This coin’s really old.",
+  "prior_life": null
+ },
+ {
+  "id": 73,
+  "title": "小道具の貸し手",
+  "desk": "小道具置き場",
+  "task": "返った道具の持ち手を確かめる",
+  "prop": "番号札を結んだ木箱",
+  "quote": "今日は、何を作るの？",
+  "english": "What are you making today?",
+  "prior_life": null
+ },
+ {
+  "id": 74,
+  "title": "夜学の聞き書き係",
+  "desk": "夜学の記録机",
+  "task": "教室を出る前に一つ質問を残す",
+  "prop": "角の丸い手帳",
+  "quote": "ここの読み方、教えてくれる？",
+  "english": "Can you show me how to read this?",
+  "prior_life": null
+ },
+ {
+  "id": 75,
+  "title": "休憩所の湯沸かし係",
+  "desk": "休憩所",
+  "task": "通りの人に二杯目のお茶を注ぐ",
+  "prop": "保温ポット",
+  "quote": "まだ時間、あるんでしょう？",
+  "english": "You’ve got a little time, haven’t you?",
+  "prior_life": null
+ }
+]
