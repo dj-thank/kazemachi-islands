@@ -105,7 +105,11 @@ function currents(root,world){
  'vec3 mid=mix(origin,goal,f)+bundle*v+vec3(0.,travel.z*v,0.)+dx*(sin(2.*a)*21.);',
  'vec3 forward=normalize(d+vec3(0.,3.1415*travel.z*cos(a),0.)+42.*cos(2.*a)*dx)*sign(travel.y);',
  'vec3 offset=(position.z*forward+position.x*dx+cross(forward,dx)*position.y)*travel.w;',
- 'vec4 eye=modelViewMatrix*vec4(mid+offset,1.);',
+ // These couriers belong to the distant skyline. Keep every vertex of a
+ // glider on the same fade curve so the hull never cuts through a street.
+ 'vec4 centerEye=modelViewMatrix*vec4(mid,1.);',
+ 'float clearance=smoothstep(28.,92.,-centerEye.z)*smoothstep(38.,100.,distance(mid,goal))*smoothstep(0.,.08,min(f,1.-f));',
+ 'vec4 eye=centerEye+modelViewMatrix*vec4(offset*clearance,0.);',
  'pigment=mix(paint,vec3(.938,.97,1.),smoothstep(340.,1730.,-eye.z)*.92);',
  'gl_Position=projectionMatrix*eye;}'
  ].join('\n'),fragmentShader:'varying vec3 pigment;void main(){gl_FragColor=vec4(pigment,1.);\n#include <colorspace_fragment>\n}'})
