@@ -8,7 +8,16 @@ import {locate,removeSeat,sortSquare,nearest} from './square.mjs'
 
 export function districts(){
  const rooms=new Map(),people=new Map(),retired=new Map()
- let sweep=0
+ let sweep=0,sampleAt=0,quietUntil=0
+ // Only a small, recently sampled world may use the faster cross-isolate
+ // cadence. Busy, unknown and stale counts all fall back to the tested budget.
+ function population(n,now){
+  quietUntil=n<=32?now+12500:0
+  sampleAt=now+7300+Math.random()*1200
+ }
+ function quiet(room,now){
+  return now<quietUntil&&people.size<=32&&room.seats.size<=12
+ }
  function forget(a){
   if(!a)return
   if(a.room){a.room.sortAt=0;a.room.pending?.delete(a)}
@@ -38,13 +47,13 @@ export function districts(){
   const moved=a.room?.town!==pose[0]
   if(moved&&a.room){a.room.sortAt=0;a.room.pending?.delete(a)}
   // A durable snapshot can trail the animation of a live socket.
-  const keep=fromDB&&!moved&&a.changed>at&&Date.now()-a.changed<5200
+  const keep=!moved&&a.changed>at&&Date.now()-a.changed<5200
   locate(rooms,a,keep?a.pose:pose)
   if(moved){a.room.sortAt=0;a.changed=0;a.stored=0;a.writeAt=0}
   if(!fromDB||a.ribbon!==ribbon)a.expires=expires
   if(a.ribbon!==ribbon)a.room.sortAt=0
   Object.assign(a,{ribbon,nick,touched:at})
-  if(totals){a.room.world=totals.world;expire(at)}
+  if(totals){a.room.world=totals.world;population(totals.world,at);expire(at)}
   return a
  }
  function importRow(row){
@@ -66,7 +75,7 @@ export function districts(){
   if(a.pose.some((v,i)=>v!==pose[i])){
    // Stagger the first write of a burst (e.g. the train just arrived).
    // Local listeners see the pose immediately, without waiting behind D1.
-   if(a.changed<=(a.stored||0))a.writeAt=Math.max(a.writeAt||0,now+Math.random()*(a.room.seats.size>64?2100:360))
+   if(!quiet(a.room,now)&&a.changed<=(a.stored||0))a.writeAt=Math.max(a.writeAt||0,now+Math.random()*(a.room.seats.size>64?2100:360))
    a.pose=pose;a.changed=now
    a.room.pending??=new Set();a.room.pending.add(a)
   }
@@ -74,7 +83,7 @@ export function districts(){
  }
  async function persist(db,room,now){
   if(!room||room.flushAt>now||room.flushing>now-8000)return
-  room.flushAt=now+100
+  room.flushAt=now+(quiet(room,now)?45:100)
   if(!room.pending?.size)return
   const jobs=[],owners=[]
   for(const a of room.pending){
@@ -97,7 +106,8 @@ export function districts(){
     if(a.room!==room)continue
     a.stored=Math.max(a.stored||0,stamp)
     if(results[i].meta?.changes)a.touched=Math.max(a.touched,now)
-    a.writeAt=now+(room.seats.size===1?4700:room.seats.size>64?3400:1550)+Math.random()*320
+    a.writeAt=now+(quiet(room,now)?(room.seats.size===1?910:235)+Math.random()*35:
+     (room.seats.size===1?4700:room.seats.size>64?3400:1550)+Math.random()*320)
     room.pending.delete(a)
     if(a.changed>a.stored)room.pending.add(a)
    }
@@ -108,23 +118,31 @@ export function districts(){
   const read=!(r.readAt>now||r.reading>now-8500)
   const chat=watch&&!(r.notesAt>now||r.checking>now-8500)
   if(!read&&!chat)return
-  const work=[],rev=r.revision
+  const work=[],rev=r.revision,fast=quiet(r,now)
+  const sample=read&&now>=sampleAt
   if(read){
    r.reading=now
-   r.readAt=now+(r.seats.size===1?3050:r.seats.size>64?2150:1190)+Math.random()*180
+   r.readAt=now+(fast?(r.seats.size===1?880:215)+Math.random()*40:
+     (r.seats.size===1?3050:r.seats.size>64?2150:1190)+Math.random()*180)
    work.push(db.prepare('SELECT substr(id,1,12) AS id,state,touched,ribbon FROM harbour_seat WHERE town=? AND touched>? LIMIT 1600').bind(r.town,now-lease))
   }
+  if(sample){
+   sampleAt=now+6800
+   work.push(db.prepare('SELECT COUNT(*) AS n FROM (SELECT 1 FROM harbour_seat WHERE touched>? LIMIT 33)').bind(now-lease))
+  }
   if(chat){
-   r.checking=now;r.notesAt=now+940+Math.random()*140
+   r.checking=now;r.notesAt=now+(fast?245+Math.random()*40:940+Math.random()*140)
    work.push(notesInTown(db,r.town,now))
   }
   try{
    const batch=work.length>1?await db.batch(work):[await work[0].all()]
+   if(sample)population(batch[1].results[0]?.n??33,now)
    if(r!==rooms.get(r.town))return
    if(read){
     const found=new Set()
     for(const row of batch[0].results){found.add(row.id);importRow(row)}
     for(const a of r.seats)if(!found.has(a.id)&&a.touched<now)forget(a)
+    if(quiet(r,now))r.readAt=Math.min(r.readAt,now+(r.seats.size===1?940:265))
    }
    if(chat&&rev===r.revision)r.notes=batch.at(-1).results
   }finally{
@@ -147,5 +165,5 @@ export function districts(){
   }
   return {town:r.town,here:r.seats.size,world:Math.max(r.world||0,r.seats.size),peers,tags,known}
  }
- return {pulse,leave,posted,join,move,persist,refresh,frame}
+ return {pulse,leave,posted,join,move,persist,refresh,frame,quiet}
 }

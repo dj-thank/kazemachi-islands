@@ -33,6 +33,10 @@ export function townSocket(request,db,districts,hosted){
   try{
    if(now-last>22500)return stop(1000,'idle')
    if(!room||room.town!==town)return stop(4002,'moved')
+   const fast=districts.quiet(room,now)
+   const reconcile=()=>Promise.all([districts.persist(db,room,now),districts.refresh(db,room,now,watch)])
+   if(fast)await reconcile()
+   if(closed||seat.room!==room)return stop(4002,'moved')
    const frame=districts.frame(seat,now)
    if(!frame)return stop(4002,'expired')
    const shape=JSON.stringify(frame)
@@ -43,11 +47,11 @@ export function townSocket(request,db,districts,hosted){
     const notes=room.notes.filter(n=>n.at>now-120000),key=JSON.stringify(notes)
     if(key!==lastNotes){push({town,notes,id:seat.id,now});lastNotes=key}
    }
-   await Promise.all([districts.persist(db,room,now),districts.refresh(db,room,now,watch)])
+   if(!fast)await reconcile()
    if(closed||seat.room!==room)return stop(4002,'moved')
    // Suppress identical frames. Crowds use fewer updates and idle streets
    // share one district refresh, independent of the number of spectators.
-   const wait=frame.here===1&&!watch?580:frame.here>80?312:frame.here>20?238:165
+   const wait=fast?(frame.here===1&&!watch?203:94):frame.here===1&&!watch?580:frame.here>80?312:frame.here>20?238:165
    if(!closed)alarm=setTimeout(tick,wait+Math.random()*30)
   }catch{stop(1013,'retry')}finally{busy=false}
  }
@@ -74,6 +78,9 @@ export function townSocket(request,db,districts,hosted){
    if(seat.room?.town!==town)return stop(4002,'moved')
    if(validPose(m)){
     if(!districts.move(seat,m,now))return stop(4002,'moved')
+    if(!busy&&districts.quiet(seat.room,now)&&seat.changed===now){
+     clearTimeout(alarm);void tick()
+    }
     return
    }
    if(m?.town!==town)return stop(4002,'moved')
