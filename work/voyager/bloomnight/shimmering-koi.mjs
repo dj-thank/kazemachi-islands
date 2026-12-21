@@ -271,7 +271,7 @@ function eddies(a){
  }`}))
  points.frustumCulled=false;points.renderOrder=5;a.add(points)
  return (frame,time,weight,col)=>{
-  u.cloud.value=time;u.amount.value=weight;u.height.value=frame.player.canvas.height*frame.cam.projectionMatrix.elements[5]*.5
+  u.cloud.value=time;u.amount.value=weight;u.height.value=frame.viewport.height*frame.cam.projectionMatrix.elements[5]*.5
   u.pearl.value.copy(col).convertLinearToSRGB()
  }
 }

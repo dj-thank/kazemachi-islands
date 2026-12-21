@@ -78,9 +78,10 @@ export function shell({page,host,ctx,book,notes:sound,show,flash}){
 }
 export function fishGame(options){
  const {page,book}=options
+ const screen=$('walking').hasAttribute('data-palm'),narrow=screen&&innerWidth<620&&innerHeight>innerWidth
  page.innerHTML='<div class="yo-services"><div><small>'+say('のこり','Seconds')+'</small><b id="yo-timer">18</b></div><div><small>'+say('すくった星魚','Fish caught')+'</small><b id="yo-nfish">0</b></div><div><small>'+say('最高記録','Best catch')+'</small><b id="yo-catchbest">'+book.data.best+'</b></div></div>'+
-  '<canvas id="yo-pond" aria-label="'+say('星魚をタップ。矢印とスペースでもすくえます。','Tap the fish, or move with arrows and scoop with Space.')+'" width="884" height="376" tabindex="0"></canvas>'+
-  '<p class="yo-inscription" id="yo-fhint" aria-live="polite">'+say('魚をタップ。矢印とスペースでもすくえます。','Tap a fish, or use arrows and Space to scoop.')+'</p>'+
+  '<canvas id="yo-pond" aria-label="'+(screen?say('泳ぐ星魚をタップしてすくう','Tap a swimming fish to scoop it up.'):say('星魚をタップ。矢印とスペースでもすくえます。','Tap the fish, or move with arrows and scoop with Space.'))+'" width="'+(narrow?724:884)+'" height="'+(narrow?514:376)+'" tabindex="0"></canvas>'+
+  '<p class="yo-inscription" id="yo-fhint" aria-live="polite">'+(screen?say('魚をタップしてスタート。18秒で何匹すくえる？','Tap a fish to start. How many can you catch in 18 seconds?'):say('魚をタップ。矢印とスペースでもすくえます。','Tap a fish, or use arrows and Space to scoop.'))+'</p>'+
   actionRow(button('pondstart',say('18秒で挑戦','Start round'),'fish','yo-gold','id="yo-pondstart"'),
   button('pondend',say('ここで終える','End round'),'','','id="yo-pondend"'),
   button('reef',say('海の回廊を歩く','Visit the reef'),'walk','yo-gold','id="yo-reefvisit" hidden'))
@@ -138,7 +139,7 @@ export function chimeShop({page,book,notes:audio,show,ctx,redraw}){
  '<div id="yo-paper" role="group" aria-label="'+say('12音の楽譜','12 beat melody')+'"></div>'+
  '<div class="yo-piano">'+seq(8,i=>button('note-'+i,lab(i)+'<small>'+(i+1)+'</small>','','yo-key','style="--pick:'+pigment(i)+'"'))+'</div>'+
  actionRow(button('rest',say('一拍休む','Add rest')),button('restore',say('最初の曲','Original score'),'refresh'),button('listen',say('試しに聴く','Listen'),'play','','id="yo-listen"'))+
- '<div class="yo-foot">'+small(say('1〜8でも弾けます。レ・ラ・高いレで、リリベルに返事。','Use keys 1 to 8. D · A · high D is Lily’s call.'))+
+ '<div class="yo-foot">'+small($('walking').hasAttribute('data-palm')?say('鍵盤をタップ。レ・ラ・高いレで、リリベルに返事。','Tap D, A, then high D to answer Lily.'):say('1〜8でも弾けます。レ・ラ・高いレで、リリベルに返事。','Use keys 1 to 8. D · A · high D is Lily’s call.'))+
  button('record',say('この曲で歩く','Walk the tune'),'music','yo-gold')+'</div>'
  function sync(){
    $('yo-paper').innerHTML=song.map((note,i)=>'<button type="button" data-yo="beat-'+i+'" class="yo-beat" style="--pick:'+(note<0?'#79899f':pigment(note))+';--up:'+(note<0?0:note*8)+'%" aria-pressed="'+(i===slot)+'" aria-label="'+(i+1)+' '+lab(note)+'"><small>'+two(i+1)+'</small><i>'+lab(note)+'</i></button>').join('')

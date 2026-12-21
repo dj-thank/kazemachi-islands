@@ -1,3 +1,4 @@
+import {palm,playPage,handheldTabs,mainTabs,departures,stationLink,traveller} from './handheld.mjs'
 import {cardDesk} from './postcard.mjs'
 import {districtVessels,livery} from './air-mail.mjs'
 import {stalls,seats,standFor} from './pier.mjs'
@@ -26,6 +27,7 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
  }
  function location(n){return '<b>'+town(n)+'</b><small>'+say(...towns[topicFor(n)])+(isMain(n)?'　·　'+say('15の場面','15 scenes'):'')+'</small>'}
  function menu(){
+  if(palm()){page.innerHTML=playPage(state.t);return}
   const t=state.t,a=path.at(),V=routeFor(t),stall=stallsDone.map(id=>standFor(id))
   const main=isMain(t)
   const landing=main?
@@ -49,7 +51,7 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
  }
  function tracks(){
    const t=state.t,acts=routeFor(t)
-   page.innerHTML=tip(say('気になる場面から歩き始められます。途中で E を押すと、街から返事が届きます。','Start anywhere along the route. Press E in a scene to see what happens.'))+
+   page.innerHTML=tip(palm()?say('場面を選んで散歩へ。金色のボタンで街が応えます。','Choose a scene. Tap the gold button to make it come alive.'):say('気になる場面から歩き始められます。途中で E を押すと、街から返事が届きます。','Start anywhere along the route. Press E in a scene to see what happens.'))+
    '<div class="yo-chapters">'+acts.map((a,i)=>{
     const hit=book.checked(t,a),done=book.unlocked(a.id)
     return '<button class="yo-step" type="button" data-yo="walk-'+i+'" aria-current="'+(path.at()?.id===a.id)+'"><small>'+two(i+1)+'</small><span><b>'+say(a.name,a.en)+'</b><small>'+say(a.verb,verbs[a.i])+'</small></span>'+(done?icon('star'):hit?icon('check'):icon('walk'))+'</button>'
@@ -58,25 +60,30 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
     row(btn('restart',say('最初から歩く','Walk from start'),'walk','yo-gold'),!isMain(t)?btn('grand',say('全15場面へ','Full walk'),'star'):'')+'</div>'
  }
  function places(){
-  const n=state.t,list=[n,...theatres,...W.neighbors[n].map(a=>a[0]),...Array.from({length:501},(_,i)=>i)]
+  const n=state.t,nearby=W.neighbors[n].map(a=>a[0]),list=[n,...(palm()?[...nearby,...theatres]:[...theatres,...nearby]),...Array.from({length:501},(_,i)=>i)]
   const towns=[...new Set(list)]
-  page.innerHTML='<button type="button" data-yo="atlas" class="yo-chart-link">'+icon('globe',21)+'<b>'+say('星の航路図を開く','Open star chart')+'</b><small>'+say('星を選んで列車や飛行で出発','Choose an island and take off')+'</small></button>'+
-   '<div class="yo-search"><label for="yo-query">'+say('大環港と500の街','One port, 500 islands')+'</label><input type="search" id="yo-query" autocomplete="off" placeholder="'+say('街の名前か番号で探す','Search by number or name')+'" value="'+esc(q)+'"></div>'+
-     '<div class="yo-places" id="yo-results"></div><div class="yo-foot" id="yo-paginate"></div>'+small(say('「移動」で夜市へ。隣の駅には徒歩や列車でも行けます。灯りを運ぶときはワープを使えません。','“Visit” takes you to the market. Use a train or walk a bridge to a neighbouring island. Warps cannot deliver letters.'))
+  const hint=palm()?say('街名・番号で検索','Name or number'):say('街の名前か番号で探す','Search by number or name')
+  page.innerHTML=(palm()?departures(W,n):'')+'<button type="button" data-yo="atlas" class="yo-chart-link">'+icon('globe',21)+'<b>'+say('星の航路図を開く','Open star chart')+'</b><small>'+say('星を選んで列車や飛行で出発','Choose an island and take off')+'</small></button>'+
+   (palm()?'<div class="hm-towns">':'')+'<div class="yo-search"><label for="yo-query">'+say('大環港と500の街','One port, 500 islands')+'</label><input type="search" id="yo-query" autocomplete="off" enterkeyhint="search" aria-label="'+say('街の名前か番号で探す','Search by number or name')+'" placeholder="'+hint+'" value="'+esc(q)+'"></div>'+
+     '<div class="yo-places" id="yo-results"></div><div class="yo-foot" id="yo-paginate"></div>'+(palm()?stationLink():'')+small(palm()?say('「自動飛行」は到着までおまかせ。「ワープ」ですぐ夜市へ。灯りの配達は列車や飛行で。','Auto fly takes you all the way. Warp skips the trip. Deliver letters by rail or air.') : say('「移動」で夜市へ。隣の駅には徒歩や列車でも行けます。灯りを運ぶときはワープを使えません。','“Visit” takes you to the market. Use a train or walk a bridge to a neighbouring island. Warps cannot deliver letters.'))+(palm()?'</div>':'')
   function lookup(){
     const term=q.normalize('NFKC').trim().toLowerCase()
     matches=towns.filter(k=>term===''||(/^\d{1,3}$/.test(term)?+term===k:[place(W,k,true),W.short(k),W.townInfo(k).plaza].join(' ').normalize('NFKC').toLowerCase().includes(term)))
     drawResults()
   }
-  $('yo-query').oninput=e=>{q=e.target.value;currentPage=0;lookup()};lookup()
+  const query=$('yo-query')
+  if(palm()){
+    query.onfocus=()=>query.closest('.hm-towns').scrollIntoView({block:'start'})
+  }
+  query.oninput=e=>{q=e.target.value;currentPage=0;lookup()};lookup()
  }
  function drawResults(){
   const n=state.t,low=currentPage*6,here=matches.slice(low,low+6)
   $('yo-results').innerHTML=here.map(t=>{
    const near=W.neighbors[n].some(a=>a[0]===t)
    return '<section class="yo-island"><div>'+location(t)+'</div>'+row(
-     t!==n&&near?btn('train-'+t,say('列車','Rail'),'train','yo-mini'):t!==n?btn('sky-'+t,say('飛行','Fly'),'wing','yo-mini'):'',
-     btn('warp-'+t,t===n?say('戻る','Return'):say('移動','Visit'),'','yo-mini yo-warm'))+'</section>'
+     t!==n&&near?btn('train-'+t,say('列車','Rail'),'train','yo-mini'):t!==n?btn('sky-'+t,palm()?say('自動飛行','Auto fly'):say('飛行','Fly'),'wing','yo-mini'):'',
+     btn('warp-'+t,t===n?say('夜市へ','Market'):palm()?say('ワープ','Warp'):say('移動','Visit'),'','yo-mini yo-warm'))+'</section>'
   }).join('')||tip(say('見つかりません。0〜500の番号でも探せます。','No match. Try a number from 0 to 500.'))
   $('yo-paginate').innerHTML=small(matches.length?say((low+1)+'〜'+(low+here.length)+' / '+matches.length+' 駅',(low+1)+'–'+(low+here.length)+' of '+matches.length):'')+
     row(btn('earlier',say('前の駅','Previous'),'','yo-mini',low<=0?'disabled':''),btn('later',say('次の駅','Next'),'','yo-mini',low+6>=matches.length?'disabled':''))
@@ -170,6 +177,7 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
    $('yo-passenger').src=ctx.photo(n)
  }
  function controls(){
+   if(palm()){page.innerHTML=traveller(notice);return}
    const keys=[
     ['W A S D',say('移動。おまかせ散歩の途中でも交代できます。','Walk. Take over from the guide at any time.')],
     ['Shift',say('走る','Run')],['Space',say('ジャンプ、飛行中は上昇。Q で下降。','Jump, or rise in flight. Q to descend.')],
@@ -184,6 +192,7 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
     small(say('画面が重いときは、下の「高画質」を押して軽量表示に切り替えられます。','The festival is bilingual. The residents’ original stories, artwork and some town menus are in Japanese. Switch between High and Lite below.'))+
     row(btn('postcard',say('旅の絵はがき','Postcard'),'post'),btn('camera',say('風景を撮る','Save a photo'),'photo'),btn('front',say('タイトルに戻る','Title screen'),'return'),notice.quality(),notice.lang(),notice.audio())
  }
+ let lastTab='light',returnScroll=0,returnTo=''
  const pages={
   light:[()=>say('夜市の案内','Night market'),'light',menu],
   tracks:[()=>say('星渡り遊歩道','Story walk'),'walk',tracks],
@@ -196,7 +205,14 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
    if(!pages[name]&&!types[name]&&!['post','greet','crowd'].includes(name))return
    if(!panel.open&&api.busy())return
    game?.close?.();game=null
+   $('hm-ignite')?.remove()
    const first=!panel.open
+   if(palm()){
+     if(first||mainTabs.includes(name)){lastTab=mainTabs.includes(name)?name:'light';returnScroll=0;returnTo=''}
+     else if(mainTabs.includes(current)){
+       returnScroll=page.scrollTop;returnTo=document.activeElement?.dataset.yo||name
+     }
+   }
    if(first){env.wait();notice.dismiss();currentPage=0;q=''}
    if(name==='places'&&current!==name){q='';currentPage=0}
    current=name;panel.dataset.spread=name
@@ -207,6 +223,15 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
    tabs.innerHTML=Object.entries(pages).map(([k,[f,g]])=>btn(k,f(),g,'yo-tab','aria-current="'+(k===current)+'"')).join('')
    if(name==='greet')tabs.insertAdjacentHTML('beforeend',btn('crowd',say('みんなのところへ','Meet others'),'card','yo-tab yo-navigate'))
    else if(!pages[name]&&name!=='crowd')tabs.insertAdjacentHTML('beforeend',btn('to-'+name,say('店の前へ','See stall'),'walk','yo-tab yo-navigate'))
+   const back=$('hm-back')
+   back.hidden=!palm()||mainTabs.includes(name)
+   if(palm()){
+     if(name==='light')$('yo-title').textContent=say('遊びを選ぶ','Pick a game')
+     if(name==='controls')$('yo-title').textContent=say('旅のメニュー','My journey')
+     if(name==='places')$('yo-title').textContent=say('街へ出かける','Visit a town')
+     tabs.innerHTML=handheldTabs(lastTab)
+     back.innerHTML=icon('return');back.setAttribute('aria-label',say('ひとつ前に戻る','Back'))
+   }
    page.innerHTML=''
    if(first)panel.showModal()
    if(types[name])game=types[name]({page,host:panel,ctx,book,notes,show,redraw:open,flash:notice.indicate})
@@ -214,12 +239,23 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
    else if(name==='greet')greet()
    else if(name==='crowd')crowd()
    else pages[name][2]()
-   panel.scrollTop=0
+   if(palm()&&name==='shell'){
+     const bar=page.querySelector('.yo-foot')
+     bar.id='hm-ignite';$('yo-inner').append(bar)
+   }
+   panel.scrollTop=0;page.scrollTop=0
    if(first||document.activeElement===document.body)$('yo-hide').focus({preventScroll:true})
    return true
  }
+ function back(){
+   const y=returnScroll,k=returnTo
+   open(lastTab)
+   page.scrollTop=y
+   if(k)Array.from(page.querySelectorAll('[data-yo]')).find(b=>b.dataset.yo===k)?.focus({preventScroll:true})
+ }
  function close(wake=true){
    game?.close?.();game=null;current='';guest=0
+   $('hm-ignite')?.remove()
    if(panel.open){panel.close();page.innerHTML='';if(wake)env.wake()}
  }
  function click(k){
@@ -257,7 +293,7 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
      a.href=URL.createObjectURL(f);a.download=say('風待ち群島_夜市とご近所の記録','Kazemachi_Journal')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),63000);return true
    }
    if(k==='import'){$('yo-file')?.click();return true}
-   if(k==='earlier'||k==='later'){currentPage=Math.max(0,currentPage+(k==='earlier'?-1:1));drawResults();return true}
+   if(k==='earlier'||k==='later'){currentPage=Math.max(0,currentPage+(k==='earlier'?-1:1));drawResults();if(palm())$('yo-results').scrollIntoView({block:'start'});return true}
    if(k.startsWith('carry-')){if(book.startPost(+k.slice(6),topicFor(state.t)%3))notes.hit('good');open('post');return true}
    if(k==='giveback'){book.close('post');open('post');return true}
    if(k.startsWith('sun-')){
@@ -270,9 +306,20 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
    if(pages[k]||types[k]||k==='post'){open(k);return true}
    return false
  }
+ function retreat(){
+   if(palm()&&!mainTabs.includes(current))back()
+   else close()
+ }
  function key(e){
    if(!panel.open)return false
-   if(e.code==='Escape'&&!e.isComposing){e.preventDefault();if(!e.repeat)close();return true}
+   if(e.code==='Escape'&&!e.isComposing){e.preventDefault();if(!e.repeat)retreat();return true}
+   if(e.target?.id==='yo-query'&&palm()){
+     if((e.key==='Enter'||e.code==='Enter')&&!e.isComposing&&e.keyCode!==229){
+       e.preventDefault();e.target.blur()
+       e.target.closest('.hm-towns').scrollIntoView({block:'start'})
+     }
+     return true
+   }
    if(e.target?.matches?.('input,textarea')&&e.code!=='Enter')return true
    if(game?.key?.(e))return true
    if(e.code==='KeyY'&&!e.repeat){e.preventDefault();close();return true}
@@ -280,5 +327,5 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
  }
  // Never issue navigation based on typed text; only explicit controls supply actions.
  panel.addEventListener('click',e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}})
- return {open,close,key,click,capture:canvas=>game?.capture?.(canvas),get guest(){return guest},tick(now){if(panel.open)game?.tick?.(now)},get current(){return current}}
+ return {open,back,retreat,close,key,click,capture:canvas=>game?.capture?.(canvas),get guest(){return guest},tick(now){if(panel.open)game?.tick?.(now)},get current(){return current}}
 }

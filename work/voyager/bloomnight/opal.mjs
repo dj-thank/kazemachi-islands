@@ -1,3 +1,4 @@
+import {frameSize} from './display-area.mjs'
 // A lens for the sky-field pass. The lettering and the map remain the HTML
 // layer at device resolution. Depth is from the exact visible meshes, including
 // skinned / instanced crowds and vehicles, never a second proxy scene.
@@ -176,7 +177,8 @@ function opticalBench(R,studio){
  function apply(dst,m){mesh.material=m;R.setRenderTarget(dst);m.uniformsNeedUpdate=true;R.render(scene,flat)}
  function blit(src,dst,x,y,init=0){U.src.value=src.texture;U.axis.value.set(x/dst.width,y/dst.height);U.first.value=init;apply(dst,bright)}
  function run(world,camera,params){
-   R.getDrawingBufferSize(size)
+   const visible=frameSize(R.domElement)
+   size.set(visible.width,visible.height)
    const w=size.x,h=size.y
    if(w<4||h<4)return false
    if(plate.width!==w||plate.height!==h){

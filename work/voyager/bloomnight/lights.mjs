@@ -51,7 +51,7 @@ export function skylights(root,sound){
   for(let j=0;j<n;j++){
     let [kind,hue]=program[j]
     if(terrace){
-      const vertical=frame.player.canvas.width/frame.player.canvas.height<.88
+      const vertical=frame.viewport.width/frame.viewport.height<.88
       const x=[0,-14.5,14.5,-26,26,0,-11.4,11.4,-21,19.4,-4,23][j]*(vertical?.544:1)
       const z=92+C(j*1.742)*2.376
       const h=35+(j===0?1.5:x===0?7:[-2,3,6,3.5,0][j%5])+(vertical&&j%2?5:0)
@@ -78,7 +78,7 @@ export function skylights(root,sound){
   const {time,cam,town,scene,phase,player}=frame
   if(!sites)init(player.sky)
   now=time
-  const eye=cam.position,H=player.canvas.height
+  const eye=cam.position,H=frame.viewport.height
   show.begin(cam,H,player.options.lite,player.reduced)
   let isNight=phase===2
   queued=queued.filter(o=>now-o.at<3.56)

@@ -1,3 +1,4 @@
+import {palm,startMenu} from './handheld.mjs'
 import {invitation} from './from-the-film.mjs'
 import {onLanguage} from './journey-labels.mjs'
 import {districtVessels} from './air-mail.mjs'
@@ -28,17 +29,36 @@ export function marquee(api,path,book){
   $('yo-epithet').textContent=say('空に咲く夜','A sky in bloom')
   $('yo-lead').textContent=say('夜市を抜けたら、空の中に海があった。','Beyond the night market, an ocean hangs in the sky.')
   $('yo-islands').innerHTML=crest()+'<span>'+say('KAZEMACHI ISLANDS','風待ち群島')+'</span><i></i>'+say('夏の夜市','SUMMER FESTIVAL')
-  $('yo-settings').innerHTML=quality()+lang()+audio()
+  $('yo-settings').innerHTML=quality()+lang()+audio()+pill('controls','menu',say('メニュー','Menu'),'','','hm-menu')
+  $('hm-menu').setAttribute('aria-haspopup','dialog')
+  startMenu()
   $('yo-onair').innerHTML='<i aria-hidden="true"></i><b>'+say('音の郵便局','Sound post')+'</b><small>'+say('501町の音楽と手紙','501 towns in sound')+'</small><span aria-hidden="true">→</span>'
-  $('yo-film').innerHTML=icon('train',20)+'<b>'+say('映画の切符','Film pass')+'</b><small>000 → 006 → 023</small>'
-  document.querySelector('#yo-entry [data-yo=start]').innerHTML=icon('play',16)+say('散歩を始める','Take the walk')
+  $('yo-film').innerHTML=icon('reelrail',20)+'<b>'+say('映画の舞台へ','Film scenes')+'</b><small>000 → 006 → 023</small>'
+  document.querySelector('#yo-entry [data-yo=start]').innerHTML=icon('walk',17)+say('自動散歩','Auto walk')
   document.querySelector('#yo-entry [data-yo=free]').innerHTML=icon('walk',20)+say('自分で歩く','Explore freely')
   $('yo-guidehint').textContent=say('おまかせ散歩は約75秒。いつでも立ち止まって遊べます。','The guided walk takes 75 seconds. Stop and play anywhere.')
+ const walk=document.querySelector('#yo-entry [data-yo=free]'),start=document.querySelector('#yo-entry [data-yo=start]')
+ $('hm-fly').innerHTML=icon('wing',22)+'<span>'+say('空を飛ぶ','Fly')+'</span>'
+ // Keep touch reading order and focus order in step with the visible rows.
+ if(!invited)$('hm-pick').before(start)
+ else walk.before(start)
+ if(palm()){
+   walk.innerHTML=icon('walk',22)+'<span>'+say('街を歩く','Walk')+'</span>'
+   if(!invited){
+    $('yo-lead').textContent=say('歩いて、飛んで、500の街を探検しよう。','Explore 500 towns on foot or in the air.')
+    start.innerHTML=icon('walk',18)+'<span>'+say('自動散歩','Auto walk')+'</span><small>'+say('約75秒','75s')+'</small>'
+   }
+ }
+   $('yo-entry').toggleAttribute('data-invited',!!invited)
    if(invited){
      const v=invited,b=document.querySelector('#yo-entry [data-yo=start]')
      $('yo-lead').textContent=v.timestamp+'　'+say(v.ja,v.en)
      b.innerHTML=icon('play',16)+say('この場面で遊ぶ','Play this scene')
      $('yo-guidehint').textContent=say(v.hint,v.help)
+     if(v.entry==='tour'){
+       b.innerHTML=icon('globe',20)+say('空から見渡す','See the islands from above')
+       $('yo-guidehint').textContent=say('上空で「ここから飛ぶ」を押すと自分で飛べます。','Tap “Fly from here” to take control above the islands.')
+     }
      if(v.entry==='whale')b.innerHTML=icon('lantern',16)+say('船に会いに行く','Meet the ship')
      if(v.entry==='wardrobe')b.innerHTML=icon('star',16)+say('衣装室へ','Enter wardrobe')
      if(v.who){
@@ -54,10 +74,10 @@ export function marquee(api,path,book){
    title();cache='';buttons()
  }
  function buttons(){
-   const t=[english,silenced(),path.follow,!!book.data.post,standing].join('/')
+   const t=[english,palm(),silenced(),path.follow,!!book.data.post,standing].join('/')
    if(t===cache)return
    cache=t
-   const walk=path.follow?say('自由に歩く','Walk freely'):say('おまかせ','Auto walk')
+   const walk=palm()?(path.follow?say('自分で歩く','Take over'):say('自動散歩','Auto walk')):path.follow?say('自由に歩く','Walk freely'):say('おまかせ','Auto walk')
    tools.innerHTML=pill('stride',path.follow?'pause':'walk',walk,walk+'  Z','Z','yo-stride')+
     pill('light','light',say('夜市','Festival'),say('案内と屋台','Festival guide')+'  Y','Y','yo-book')+
     pill('launch','shell',say('花火','Fireworks'),say('花火を打ち上げる','Set off a firework')+'  X','X','yo-x')+
@@ -83,7 +103,7 @@ export function marquee(api,path,book){
    end.innerHTML='<div><small>'+htmlText(place(W,t))+'　·　'+done+' / '+path.map.length+'</small><b>'+say(all?'空いっぱいの返事':'見晴らし桟橋',all?'A sky full of replies':'Sky terrace')+'</b></div>'+
    pill('letters','post',say('一通ひらく','Open a reply'),'','O')+
    pill('constellation','shell',say('金魚を呼ぶ','Call the koi'),'','E')+
-   pill('to-market','lantern',say('屋台で遊ぶ','Visit stalls'))+
+   pill(palm()?'light':'to-market','lantern',say('屋台で遊ぶ','Visit stalls'))+
    pill('places','train',say('次の街へ','Next town'))+
    pill('onward','close','',say('歩き続ける','Keep walking'))
    end.hidden=false;buttons()
@@ -94,8 +114,9 @@ export function marquee(api,path,book){
  }
  function changeScene(s,outside=false,crew=false){
   if(!s||s==='radio'||s==='service'||s==='bells'||s==='atlas'||s==='letter'||s==='glass'||s==='choir'){player.innerHTML='';return}
-  const name=s==='cruise'?say(...districtVessels[topicFor(state.t)])+say('号　空中郵便局',' · Sky Post'):s==='ride'?(crew?say('ゴンドラの笛吹き','The cabin flautist'):say('宵の観覧車','The sky wheel')):s==='tour'?say('宵空の小旅行','High above the harbour'):s==='wish'?say('灯りの行方','Lanterns in flight'):say('空の花火席','The fireworks terrace')
+  const name=s==='cruise'?say(...districtVessels[topicFor(state.t)])+say('号　空中郵便局',' · Sky Post'):s==='ride'?(crew?say('ゴンドラの笛吹き','The cabin flautist'):say('宵の観覧車','The sky wheel')):s==='tour'?say('自動で空を周遊中','Auto panorama'):s==='wish'?say('灯りの行方','Lanterns in flight'):say('空の花火席','The fireworks terrace')
   player.innerHTML='<div id="yo-screen-txt"><small>'+htmlText(place(W,state.t))+'</small><b>'+name+'</b>'+(s==='ride'&&crew?'<div id="yo-reed" aria-hidden="true"></div>':'')+'</div><div id="yo-floatkeys">'+
+   (s==='tour'?pill('take-wing','wing',say('ここから飛ぶ','Fly from here'),'','','hm-wing'):'')+
    (s==='ride'?pill('flute','music',crew?say('もう一度','Encore'):say('笛を聴く','Flute'),crew?say('もう一度演奏する','Play your tune again'):say('自分の曲を笛で聴く','Hear your tune on the flute'),'E','yo-flute'):'')+
    (s==='cruise'?pill('respond','music',say('鈴を鳴らす','Ring a bell'),'','E','yo-signal'):'')+
    (s==='show'?pill('window','globe',outside?say('空から見る','Aerial view'):say('桟橋から見る','From the pier'),'','K'):'')+
@@ -104,6 +125,15 @@ export function marquee(api,path,book){
    pill('launch','shell',say('花火','Fireworks'),'','X')+
    pill('camera','photo','',say('この景色を保存','Save a photo'))+
    pill('close','return',say('降りる','Back to town'))+'</div>'+(s==='cruise'?'<div id="yo-carol" aria-live="polite"></div>':'')
+  if(palm()){
+    const keys=$('yo-floatkeys'),heading=$('yo-screen-txt'),back=keys.querySelector('[data-yo=close]')
+    const group=document.createElement('div')
+    group.id='hm-scene';heading.before(group)
+    group.append(heading,keys.querySelector('[data-yo=launch]'),keys.querySelector('[data-yo=camera]'),back)
+    const label=s==='tour'?say('街を歩く','Walk in town'):say('街に戻る','Back to town')
+    back.querySelector('span').textContent=label;back.title=label;back.setAttribute('aria-label',label)
+    keys.hidden=!keys.children.length
+  }
  }
  let addr='',shown=false
  function update(open,hide,clean){
@@ -116,10 +146,10 @@ export function marquee(api,path,book){
   sky.hidden=!((air||journey)&&!open&&!hide&&!clean&&!trial)
   const train=journey&&!journey.walking,reel=env.state().options.night?.carriage,mode=reel?.mode||0
   const showFilm=!!(train&&reel?.ticketRide),automatic=!!(showFilm&&reel.directed)
-  const id=[english,state.t,ctx.minute(),path.follow,book.data.post?.to,!!train,mode,showFilm,automatic].join('/')
+  const id=[english,palm(),state.t,ctx.minute(),path.follow,book.data.post?.to,!!train,mode,showFilm,automatic].join('/')
   if(id!==addr){
    addr=id
-   address.innerHTML='<span>'+htmlText(place(W,state.t,true))+'</span><i></i><time>'+hhmm(ctx.minute())+'</time>'
+   address.innerHTML='<span>'+(palm()&&path.follow?say('自動散歩中','Auto walk on'):htmlText(place(W,state.t,true)))+'</span><i></i><time>'+hhmm(ctx.minute())+'</time>'
    const prior=sky.contains(document.activeElement)?document.activeElement.id:''
    const onTour=showFilm?pill('reelrail','reelrail','',automatic?say('映画の視点を止める','Hold this camera'):say('映画の視点を使う','Use film cameras'),'','yo-reelrail'):''
    sky.innerHTML=onTour+(train?pill('railcam','train',[say('運転席','Cab'),say('車外','Outside'),say('客室','Seats'),say('車窓','Window')][mode],say('視点を切り替える　駅では車内に戻ります','Switch view · inside at stations'),'K','yo-railcam'):'')+pill('launch','shell','',say('花火を上げる','Fireworks'),'','yo-airshell')+pill('camera','photo','',say('写真を撮る','Take a photo'),'','yo-airphoto')

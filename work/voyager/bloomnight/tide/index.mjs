@@ -180,7 +180,9 @@ export function sharedSky({api,book,postOffice,notes,notice,path,scene,special,l
   if(returnFocus&&!wardrobe.isOpen){returnFocus=false;if(!intro)env.wake();folio.dirty()}
   if(run&&!started){started=true;age=0}
   const busy=covered()||api.busy()||a.hud.hasAttribute('data-clean')||!!state.talking
-  sky=run&&!path.follow&&!state.plan&&!state.guide&&!state.talking&&!a.journey&&!a.hunt&&!a.trial
+  // Preserve the time of the shot while a visitor flies out of a tour.
+  // The shared clock and event schedule stay live. Rejoin on landing.
+  sky=run&&!a.air?.options.scenic&&!path.follow&&!state.plan&&!state.guide&&!state.talking&&!a.journey&&!a.hunt&&!a.trial
   art=run&&!state.talking&&!state.guide&&!a.hunt&&!a.trial&&!path.follow
   const walking=run&&!a.air&&!a.journey&&!a.hunt&&!a.trial
   if(t!==lastVisit){

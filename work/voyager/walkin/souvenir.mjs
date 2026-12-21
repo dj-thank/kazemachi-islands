@@ -1,8 +1,9 @@
+import {cameraImage} from '../bloomnight/display-area.mjs'
 import {DAYS} from './timetable.mjs'
 // A printed memento made at the exact camera position. It is never sent anywhere.
 export function paperPhoto(ctx,n,owner){
  const {state:S,env,W,minute,book}=ctx
- const view=env.state().canvas,z=W.profile(n),place=W.townInfo(S.t)
+ const view=cameraImage(env.state().canvas),z=W.profile(n),place=W.townInfo(S.t)
  const cv=document.createElement('canvas'),g=cv.getContext('2d'),ratio=view.width/view.height
  const w=cv.width=ratio>1?1920:1220,pad=Math.round(w*.031),picture=w-2*pad
  const hPhoto=Math.round(picture/ratio),h=cv.height=hPhoto+Math.round(w*.199)

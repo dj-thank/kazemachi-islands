@@ -28,17 +28,49 @@ export function flightHud({takeoff,activities,route,vertical,assist}){
  $('footTouch').insertAdjacentHTML('beforeend','<button id="flyDown" class="fpGlass" aria-label="下降" hidden>'+jetIcon('land')+'</button>')
  const btn=$('takeoff'),local=$('localLife'),stat=$('flightReadout'),routeBox=$('pilotStatus')
  btn.onclick=takeoff;local.onclick=()=>activities();$('cargoBadge').onclick=()=>activities('jobs');$('autoBank').onclick=assist
+ // A single tap lets the player steer with one finger. A manual stick
+ // movement, a landing, a route or any interruption cancels forward motion.
+ const glideKey=document.createElement('button')
+ glideKey.type='button';glideKey.className='fpGlass';glideKey.id='hm-glide'
+ btn.after(glideKey)
+ let gliding=false
+ function glide(on){
+   gliding=on
+   glideKey.hidden=!hud.hasAttribute('data-palm')||phase!=='free'
+   const english=document.documentElement.lang==='en'
+   glideKey.innerHTML=jetIcon(on?'stop':'wing')+'<span>'+(on?(english?'Stop':'止まる'):(english?'Glide':'自動前進'))+'</span>'
+   glideKey.setAttribute('aria-pressed',String(on))
+ }
+ glideKey.onclick=()=>{if(phase==='free'&&!hud.hasAttribute('data-ring'))glide(!gliding)}
+ const arrows=new Map()
+ function resetInput(){
+   if(gliding)glide(false)
+   vertical(0)
+   for(const {node} of arrows.values())delete node.dataset.active
+   arrows.clear()
+ }
  const setArrow=(node,mode)=>{
   node.addEventListener('pointerdown',e=>{
    if(!hud.hasAttribute('data-flying'))return
    e.preventDefault();e.stopImmediatePropagation()
-   node.setPointerCapture(e.pointerId);vertical(mode);node.dataset.active='true'
+   if(node.dataset.active)return
+   node.setPointerCapture(e.pointerId)
+   arrows.set(e.pointerId,{node,mode,start:performance.now()});vertical(mode);node.dataset.active='true'
   },true)
-  for(const event of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(event,()=>{
-   if(node.dataset.active){vertical(0);delete node.dataset.active}
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(event,e=>{
+   const pressed=arrows.get(e.pointerId)
+   if(pressed?.node!==node)return
+   arrows.delete(e.pointerId);delete node.dataset.active
+   // A quick tap can fall entirely between two frames on a phone.
+   const tap=!arrows.size&&e.type==='pointerup'&&performance.now()-pressed.start<145&&hud.hasAttribute('data-palm')&&!hud.hasAttribute('data-ring')
+   vertical([...arrows.values()].at(-1)?.mode||0,tap?mode:0)
   })
  }
  setArrow($('flyDown'),-1);setArrow($('footJump'),1)
+ for(const [node,dir] of [[$('flyDown'),-1],[$('footJump'),1]])node.addEventListener('click',e=>{
+  if(!e.detail&&hud.hasAttribute('data-palm')&&hud.hasAttribute('data-flying')&&!arrows.size)vertical(0,dir)
+ })
+ matchMedia('(orientation: portrait)').addEventListener('change',resetInput)
  const tags=Array.from({length:4},()=>{
   const tag=document.createElement('button');tag.className='targetFlag';tag.hidden=true
   tag.innerHTML='<i></i><b></b><small></small><em></em>'
@@ -51,6 +83,8 @@ export function flightHud({takeoff,activities,route,vertical,assist}){
  function state(value,id){
   if(value===phase&&origin===id)return
   origin=id;phase=value
+  if(!value)resetInput()
+  glide(false)
   const sky=!!value,auto=['route','launch','cab'].includes(value),landing=value==='land'
   hud.toggleAttribute('data-flying',sky)
   hud.toggleAttribute('data-guided',auto||landing)
@@ -242,6 +276,6 @@ export function flightHud({takeoff,activities,route,vertical,assist}){
    text($('footNum'),choice.id<0?'':choice.code)
   }
  }
- return {state,draw,ringState,cargo,button:local,get selected(){return choice}}
+ return {state,draw,ringState,cargo,resetInput,glide,get gliding(){return gliding},button:local,get selected(){return choice}}
 }
 

@@ -12,11 +12,12 @@ export function flight(field,start,source,yaw,pitch){
   if(!x&&!y)return
   options.yaw=arc(options.yaw+x);options.pitch=clamp(options.pitch+y,-1.51,1.51)
   if(task)handUntil=elapsed+.92
+  if(lift>0)forceLift=false
  }
  function stop(){velocity.set(0,0,0);speed=0}
  function cancel(){task=null;exit=null;stop();lift=0;forceLift=false;handUntil=0}
- function launch(){
-  cancel();lift=1.37;forceLift=true
+ function launch(panorama=false){
+  cancel();lift=panorama?1.87:1.37;forceLift=true
   options.launch=lift
   const p=source.local(position),q=field.level(source.id).q
   if(q&&p.y>q.y-.2&&p.y<q.y+3.12&&underCanopy(q,p.x,p.z)){
@@ -159,7 +160,7 @@ export function flight(field,start,source,yaw,pitch){
    }
   }
  }
- function move(dt,{forward,side,rise,fast,boost,ring}){
+ function move(dt,{forward,side,rise,fast,boost,ring,levelFlight}){
   const {score,dPort,near:close}=near
   // Treat the end of the railway as part of town. A highly scaled island
   // might be only a few world units across yet have a street 75 m from
@@ -174,7 +175,10 @@ export function flight(field,start,source,yaw,pitch){
   const factor=soften(min(local,quay))
   const metres=mix(score<119?15.6*close.s:15.6,52,factor)
   const rate=ring?(fast?28:16)*ring.s:(fast?min(205,metres*3.81)*(boost?1.4:1):metres)
-  const dir=airDirection(options.yaw,options.pitch).multiplyScalar(forward)
+  // Touch pilots can look down at a market without diving into it. Rings
+  // and the keyboard retain pitch steering for precision flying.
+  const level=levelFlight&&!ring
+  const dir=airDirection(options.yaw,level?0:options.pitch).multiplyScalar(forward)
   dir.x+=cos(options.yaw)*side;dir.z+=sin(options.yaw)*side;dir.y+=rise
   if(dir.lengthSq()>1)dir.normalize()
   dir.multiplyScalar(rate)
@@ -198,12 +202,13 @@ export function flight(field,start,source,yaw,pitch){
     lift=max(.92,lift-dt)
    }else{
     dir.y=max(dir.y,(dock?12.5:16.2*source.s)*k)
-    if(!forward&&!side&&forceLift&&elapsed>.18)options.pitch=mix(options.pitch,-.08,1-exp(-1.2*dt))
+    if(!forward&&!side&&forceLift&&elapsed>.18)options.pitch=mix(options.pitch,level?-.42:-.08,1-exp(-1.2*dt))
     lift=max(0,lift-dt)
    }
   }
   // A fast approach brakes progressively in the coordinate scale of the
   // nearest street. Integrate in short steps at very low refresh rates.
+  if(level&&!rise&&!lift&&dir.y===0)velocity.y=0
   velocity.lerp(dir,1-exp(-dt*(!forward&&!side&&!rise?12:7.2)))
   if(distance<107||dPort<55)velocity.clampLength(0,rate*1.38)
   let clipped=false

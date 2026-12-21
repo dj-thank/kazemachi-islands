@@ -8,6 +8,8 @@ const byName={
  '自動飛行':'Autopilot','臨時便に搭乗中':'Special flight','着地中':'Landing','コースへ上昇':'Climbing to the start','自由飛行':'Free flight','飛ぶ':'Fly','着地':'Land','手動に戻る':'Take control','挑戦を終了':'End challenge',
  '動かす':'Start','街へ進む':'Go to town','通りを歩く':'Walk the street','ご近所':'Locals','駅へ':'Train','大環港へ':'Harbour','行き先':'Travel','戻る':'Exit','旅程':'Route',
  'ジャンプ':'Jump','上昇':'Up','移動':'Move','走る':'Run','メニュー':'Menu','飛行':'Fly','加速':'Boost','下降':'Down','右側をなぞって見回す':'Drag the right side to look around','指で向きを変える':'Swipe to steer',
+ '自動前進で飛ぶ　なぞって方向転換　長押しで上下':'Tap Glide · Swipe to steer · Hold Up or Down','自分で操縦できます':'You are in control',
+ '左で移動　右で見回す　↑↓ で昇降':'Move with the stick · Swipe to look · ↑↓ Altitude','「着地」で近くの街へ':'Tap Land to visit the nearest town','自由飛行　·　F で近くの街に着地':'Free flight · F to land in the nearest town','W で前進　Space で上昇　Q で下降':'W to fly · Space to climb · Q to descend',
  'ひとりで歩く':'Walk alone','案内を止める':'Stop guiding','風の境界':'Edge of the wind','大環港上空':'Above Grand Ring Harbor',
  'クリックで視点を操作':'Click to look around','風の輪くぐり':'Wind rings','もうすぐ着地':'Landing soon','スタート地点へ':'To the start','砂浜':'Beach','駅前通り':'Station Street','風待ち広場':'Wind Plaza',
  '着地しました':'Landed','上まで飛ぶ':'Fly up','着地する':'Land','地上へ':'To the surface','橋を渡る':'Cross the bridge','橋を歩く':'Walk across','灯台へ':'Lighthouse'

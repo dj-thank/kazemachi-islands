@@ -61,7 +61,7 @@ export function runWalk({api,onChange,onPlay,onFinish}){
   if(follow)world().runner?.stop()
   follow=false;active.auto=false;hud.removeAttribute('data-yo-walk')
   document.getElementById('yo-stride').ariaPressed='false'
-  if(note)env.msg(hud.dataset.input==='touch'?say('左のスティックで歩き、右側をなぞって見回せます。','Move with the left stick. Swipe on the right to look around.'):say('自由に歩けます。Z で散歩を再開します。','You can walk freely. Press Z to resume.'),2550)
+  if(note&&!hud.hasAttribute('data-palm'))env.msg(hud.dataset.input==='touch'?say('左のスティックで歩き、右側をなぞって見回せます。','Move with the left stick. Swipe on the right to look around.'):say('自由に歩けます。Z で散歩を再開します。','You can walk freely. Press Z to resume.'),2550)
  }
  function start(reset=false){
   const {level,runner,air,journey,hunt,trial}=world()

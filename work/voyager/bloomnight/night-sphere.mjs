@@ -1,3 +1,4 @@
+import {frameSize} from './display-area.mjs'
 // Physical sky inside the eyepiece. The aperture encloses a complete star
 // field, with a separate, close layer of moving warm sparks.
 import {T,V,Yard,PI,tau,S,C,grp,draw,mat,glow,rng,halos,glowTex} from './primitives.mjs'
@@ -65,7 +66,7 @@ export function cobaltSky(root){
    gl_FragColor=vec4(col,(q*q+v*q*.84)*alpha);}`
  }))
  stars.renderOrder=1
- stars.onBeforeRender=(r,_,cam)=>{stars.material.uniforms.depth.value=r.domElement.height*.5*cam.projectionMatrix.elements[5]}
+ stars.onBeforeRender=(r,_,cam)=>{stars.material.uniforms.depth.value=frameSize(r.domElement).height*.5*cam.projectionMatrix.elements[5]}
  root.add(stars)
  const flares=halos(root,bright,.57),drift=grp(root)
  // Fine wire orbit, crossing behind the station like a globe's ecliptic.

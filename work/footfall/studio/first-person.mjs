@@ -6,7 +6,7 @@ import {metroPanel} from './metro-ui.mjs'
 import {townSound} from './soundscape.mjs'
 import {letterCourse,collectLetters,letterArt,trailInfo} from './lost-letters.mjs'
 import {flightHud} from './sky-hud.mjs'
-import {describeSite} from './airchart.mjs'
+import {describeSite,airPose} from './airchart.mjs'
 import {neighbor} from './quayside.mjs'
 import {skyLife} from './sky-life.mjs'
 import {airCourse,ringRun,ringTrack} from './air-rings.mjs'
@@ -36,7 +36,7 @@ export function firstPerson({canvas,renderer,field,available,prepare,restore,act
  const map=radar($('footMap')),held=new Set(),poses=new Map()
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let active=false,runner=null,level=null,world=null,current='',context=null,look=null,at=0
- let journey=null,sky=null,air=null,touchRise=0,leg=null,trial=null,track=null,hunt=null,papers=null
+ let journey=null,sky=null,air=null,touchRise=0,pulse=0,leg=null,trial=null,track=null,hunt=null,papers=null
  const lastEye=new T.Vector3()
  const options={flight:null,lite:false,destination:null,delivery:null,pin:null}
  let input=matchMedia('(pointer:coarse)').matches?'touch':'mouse'
@@ -57,7 +57,7 @@ export function firstPerson({canvas,renderer,field,available,prepare,restore,act
   stick.id=null;stick.x=stick.y=0;$('footKnob').style.transform='none'
  }
  function clear(){
-  held.clear();look=null;touchRise=0;releaseStick();runner?.stop();air?.stop()
+  held.clear();look=null;touchRise=0;flightView.resetInput();releaseStick();runner?.stop();air?.stop()
  }
  function unlock(){
   requesting++
@@ -65,7 +65,7 @@ export function firstPerson({canvas,renderer,field,available,prepare,restore,act
  }
  function wait(){clear();unlock();clean()}
  function wake(){canvas.focus({preventScroll:true});hint()}
- const flightView=flightHud({takeoff,activities:localActivities,route:fly,assist,vertical:n=>{touchRise=n}})
+ const flightView=flightHud({takeoff,activities:localActivities,route:fly,assist,vertical:(n,tap=0)=>{touchRise=n;pulse=tap*.22}})
  const sound=townSound({active:()=>active,caption:(text,t)=>metro.caption(text,t),externalMute:audio,footstep:stepSound})
  const menu=footMenu({wake,wait,change:go,fly,pin:steerTo,quit,info:()=>({field:sky,at:camera.position,id:level.id,air,book:life.book,delivery:options.delivery,pin:options.pin}),chat:toChat,photo:()=>photo(level.name(runner.p.x,runner.p.z)),reset,resize})
  const metro=metroPanel({waiting:wait,wake,info:()=>({field:sky,level,air,journey,person:runner?.p,delivery:options.delivery,phase:light(false)}),travel:fromStation,exit:leaveTrain,stop:halt,local:localActivities,light:()=>menu.light(light(true)),sound,message:msg})
@@ -219,7 +219,7 @@ export function firstPerson({canvas,renderer,field,available,prepare,restore,act
   if(!journey)return
   const p=journey.pose
   camera.position.copy(p.pos);releaseTrain();sound.cancel()
-  board();air.options.yaw=p.yaw;air.options.pitch=Math.max(-1,Math.min(p.tilt,1))
+  board(p.pos);air.options.yaw=p.yaw;air.options.pitch=Math.max(-1,Math.min(p.tilt,1))
   mode();wake();msg('自由飛行　·　F で近くの街に着地')
  }
  function fromStation(to,walking=false){
@@ -358,17 +358,21 @@ export function firstPerson({canvas,renderer,field,available,prepare,restore,act
   if(!service)return
   board();leg.taxi=true;air.route(id,null,true,service);mode()
  }
- function board(){
+ function board(origin){
   if(air)return
   endWalk()
   const p=runner.p
   leg={from:level.id,distance:0,taxi:false}
-  air=flight(sky,camera.position,world,p.yaw-world.rot,p.pitch)
+  // A title shot, a follow camera or a recent teleport can leave the render
+  // camera far from the player. Start from the live eye, or the train seat.
+  const eye=origin||world.place(new T.Vector3(p.x,p.height+p.jump,p.z))
+  air=flight(sky,eye,world,p.yaw-world.rot,p.pitch)
   options.flight=air;options.attention=null;context=null;clear();clean();hint(5000)
   $('footAct').hidden=true;$('footMessage').hidden=true
  }
  function mode(){
   const t=air?.progress
+  if(t)$('footMessage').hidden=true
   flightView.state(air?t?.cab?'cab':t?.style||'free':'',level.id)
   flightView.ringState(options.ring)
   options.destination=t?.to.site.id??options.pin?.site.id??options.delivery?.to??null
@@ -387,12 +391,22 @@ export function firstPerson({canvas,renderer,field,available,prepare,restore,act
   mode()
   msg(pin?describeSite(pin.site)+'　·　矢印を追って飛ぼう':'目印を消しました')
  }
+ // The harbour overlook is a live camera. When a pilot takes over, keep
+ // that same world position and bearing instead of returning to the pier.
+ function flyFromView(origin,look){
+  if(!active||air||journey||overlay())return
+  board(origin)
+  Object.assign(air.options,airPose(look))
+  mode()
+  msg(input==='touch'?'自動前進で飛ぶ　なぞって方向転換　長押しで上下':'W で前進　Space で上昇　Q で下降',4800)
+ }
  function takeoff(){
   if(!active||overlay())return
   if(journey)return leaveTrain()
   if(!air){
-   board();air.launch()
-   msg(input==='touch'?'左で移動　右で見回す　↑↓ で昇降':'W で前進　Space で上昇　Q で下降',3000)
+   const easy=hud.hasAttribute('data-palm')
+   board();air.launch(easy)
+   msg(easy?'自動前進で飛ぶ　なぞって方向転換　長押しで上下':input==='touch'?'左で移動　右で見回す　↑↓ で昇降':'W で前進　Space で上昇　Q で下降',easy?5600:3000)
   }else if(trial){stopRace();return}
   else if(air.progress){manual();msg('自分で操縦できます')}
   else{clear();air.land()}
@@ -541,13 +555,17 @@ export function firstPerson({canvas,renderer,field,available,prepare,restore,act
      msg(result||arrived.site.title+' に到着しました',3350);return
     }
    }else if(air){
-    const rise=down('Space')-down('KeyQ')+touchRise
+    const rise=down('Space')-down('KeyQ')+(touchRise||Math.sign(pulse))
+    if(pulse)pulse=Math.sign(pulse)*max(0,abs(pulse)-dt)
     const moving=Math.abs(walk)+Math.abs(side)+Math.abs(rise)>.036
     if(!trial&&air.progress&&moving)manual()
     lastEye.copy(air.options.position)
     const boost=!trial&&!air.progress&&rush&&moving&&life.ledger.boost(dt)
     if(trial)trial.aim(air,dt,!!(down('ArrowLeft')||down('ArrowRight')||down('ArrowUp')||down('ArrowDown')))
-    const landing=air.advance(dt,{forward:walk,side,rise,fast:rush,boost,ring:trial?.r.ready?world:null})
+    const levelFlight=!trial&&hud.hasAttribute('data-palm')
+    if(flightView.gliding&&(!levelFlight||air.limit||Math.abs(walk)+Math.abs(side)>.036))flightView.glide(false)
+    const forward=flightView.gliding?1:walk
+    const landing=air.advance(dt,{forward,side,rise,fast:rush,boost,levelFlight,ring:trial?.r.ready?world:null})
     leg.distance+=lastEye.distanceTo(air.options.position)
     if(landing?.key==='course'&&trial){
      trial.r.ready=true;mode()

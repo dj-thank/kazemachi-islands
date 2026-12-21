@@ -1,66 +1,66 @@
 /* Coordinate the original town shortcuts and the festival bar. They live
    in separate containers so old tabs keep their actions and focus order. */
 #walking{--rack-top:calc(max(var(--p),env(safe-area-inset-top)) + 65px);--rack-left:max(var(--p),env(safe-area-inset-left));--rack-right:max(var(--p),env(safe-area-inset-right))}
-#walking:not([data-yo-pier]):not([data-yo-ending]):not([data-yo-walk]) #yo-hud{top:var(--rack-top);right:var(--rack-right);transform:none;bottom:auto}
+#walking:where(:not([data-palm])):not([data-yo-pier]):not([data-yo-ending]):not([data-yo-walk]) #yo-hud{top:var(--rack-top);right:var(--rack-right);transform:none;bottom:auto}
 #walking #kz-root #kz-compass{left:calc(var(--rack-left) + 119px);right:auto;top:var(--rack-top)}
 #walking #footMain #footBack{top:var(--rack-top)}
 #walking[data-flying] #yo-breeze{display:flex;flex-direction:row;top:var(--rack-top);right:var(--rack-right)}
 #walking #footMain #pilotStatus strong{white-space:nowrap}
 #walking #kz-root #kz-compass #kz-visit{min-width:0}
 #walking #kz-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#walking[data-yo-walk][data-yo-pier] #yo-hud{transform:none;right:var(--yo-pad);bottom:auto;top:var(--yo-pad)}
-#walking[data-yo-pier] #footMain #skyQuick{bottom:var(--yo-safe);top:auto!important;right:var(--yo-pad)}
-#walking[data-yo-pier][data-input=touch] #footMain #skyQuick{top:calc(52px + var(--yo-pad))!important;bottom:auto;right:var(--yo-pad)}
-#walking[data-yo-pier][data-input=touch] #footMain #skyQuick #takeoff{width:42px;min-width:42px;height:42px;padding:0;justify-content:center}
-#walking[data-yo-pier][data-input=touch] #footMain #takeoff span{display:none}
+#walking:where(:not([data-palm]))[data-yo-walk][data-yo-pier] #yo-hud{transform:none;right:var(--yo-pad);bottom:auto;top:var(--yo-pad)}
+#walking:where(:not([data-hand=walk],[data-flying]))[data-yo-pier] #footMain #skyQuick{bottom:var(--yo-safe);top:auto!important;right:var(--yo-pad)}
+#walking:where(:not([data-hand=walk],[data-flying]))[data-yo-pier][data-input=touch] #footMain #skyQuick{top:calc(52px + var(--yo-pad))!important;bottom:auto;right:var(--yo-pad)}
+#walking:where(:not([data-hand=walk],[data-flying]))[data-yo-pier][data-input=touch] #footMain #skyQuick #takeoff{width:42px;min-width:42px;height:42px;padding:0;justify-content:center}
+#walking[data-yo-pier]:where(:not([data-flying]))[data-input=touch] #footMain #takeoff span{display:none}
 #walking[data-flying][data-input=touch] #footMain #speaking{bottom:240px}
 #walking #footMain #skyQuick button{align-items:center}
 @media(max-width:1140px),(max-height:610px),(pointer:coarse){
- #walking:not([data-yo-pier]):not([data-yo-walk]):not([data-yo-ending]) #kz-root #yo-hud button:not([hidden]) :is(kbd,span){display:none}
- #walking:not([data-yo-pier]) #kz-root #yo-hud button:not([hidden]){width:42px;min-width:42px;min-height:42px;padding:0;gap:0}
- #walking #kz-root #yo-hud{gap:5px}
+ #walking:where(:not([data-palm])):not([data-yo-pier]):not([data-yo-walk]):not([data-yo-ending]) #kz-root #yo-hud button:not([hidden]) :is(kbd,span){display:none}
+ #walking:where(:not([data-palm])):not([data-yo-pier]) #kz-root #yo-hud button:not([hidden]){width:42px;min-width:42px;min-height:42px;padding:0;gap:0}
+ #walking:where(:not([data-palm])) #kz-root #yo-hud{gap:5px}
  #walking #footMain #footActions span:not(#footRate){display:none}
- #walking:not([data-yo-pier]) #footMain #skyQuick{top:calc(var(--rack-top) + 53px)!important;bottom:auto;right:var(--rack-right);gap:5px}
+ #walking:where(:not([data-hand=walk])):not([data-yo-pier]) #footMain #skyQuick{top:calc(var(--rack-top) + 53px)!important;bottom:auto;right:var(--rack-right);gap:5px}
  #walking[data-flying] #footMain #skyQuick{flex-direction:column}
  #walking #footMain #skyQuick button{min-height:40px;padding:0 11px;justify-content:center}
  #walking #footMain #skyQuick button kbd{display:none}
  #walking:not([data-flying]) #footMain #skyQuick{flex-direction:column}
- #walking:not([data-flying]):not([data-yo-pier]) #footMain #skyQuick button{min-width:40px;width:40px;padding:0}
+ #walking:where(:not([data-hand=walk])):not([data-flying]):not([data-yo-pier]) #footMain #skyQuick button{min-width:40px;width:40px;padding:0}
  #walking:not([data-flying]) #footMain #skyQuick button span{display:none}
  #walking #footMain #skyQuick button svg{min-width:18px}
- #walking #footMain #skyQuick #takeoff{min-height:40px}
+ #walking:where(:not([data-hand=walk])) #footMain #skyQuick #takeoff{min-height:40px}
  #walking #footMain #footMessage{max-width:min(460px,60vw)}
  #walking #kz-root #kz-compass{max-width:calc(100vw - 416px)}
  #walking #kz-root #kz-compass #kz-watch{flex:none}
 }
 @media(max-width:760px){
- #walking[data-yo-pier] #kz-root #yo-hud{flex-wrap:nowrap;right:var(--rack-right);top:var(--yo-pad);bottom:auto;transform:none;max-width:54vw}
- #walking #kz-root #yo-hud :is(#yo-stride,#yo-book,#yo-photo,#yo-mail,#yo-x) :is(span,kbd){display:none}
- #walking[data-yo-pier] #kz-root #yo-hud button{padding:0;min-width:41px;width:41px;min-height:41px}
- #walking #kz-root #yo-hud #yo-mail{display:none}
+ #walking:where(:not([data-palm]))[data-yo-pier] #kz-root #yo-hud{flex-wrap:nowrap;right:var(--rack-right);top:var(--yo-pad);bottom:auto;transform:none;max-width:54vw}
+ #walking:where(:not([data-palm])) #kz-root #yo-hud :is(#yo-stride,#yo-book,#yo-photo,#yo-mail,#yo-x) :is(span,kbd){display:none}
+ #walking:where(:not([data-palm]))[data-yo-pier] #kz-root #yo-hud button{padding:0;min-width:41px;width:41px;min-height:41px}
+ #walking:where(:not([data-palm])) #kz-root #yo-hud #yo-mail{display:none}
  #walking #kz-root #kz-compass{left:calc(var(--rack-left) + 56px);max-width:calc(100vw - 267px)}
  #walking #footMain #footBack{overflow:hidden;font-size:0;padding:0;gap:0;width:41px;height:38px;justify-content:center}
  #walking #footMain #footBack svg{width:19px;height:19px;flex:none}
- #walking #kz-root #yo-hud #yo-atlas{display:none}
+ #walking:where(:not([data-palm])) #kz-root #yo-hud #yo-atlas{display:none}
  #walking[data-yo-english] #footMain #footBack{color:#ffe8b2}
  #walking #footMain #footSwipe{font-size:11px}
 }
 @media(max-width:639px){
  #walking{--rack-top:calc(max(10px,env(safe-area-inset-top)) + 56px)}
  #walking #kz-root #kz-compass{left:auto;right:var(--rack-right);max-width:calc(100vw - 78px)}
- #walking:not([data-yo-pier]):not([data-yo-ending]):not([data-yo-walk]) #yo-hud{top:calc(var(--rack-top) + 46px);max-width:none;flex-wrap:nowrap}
- #walking:not([data-yo-pier]):not([data-flying]) #footMain #skyQuick{top:calc(var(--rack-top) + 46px)!important;left:var(--rack-left);right:auto;flex-direction:row}
- #walking[data-yo-pier] #footMain #skyQuick{right:var(--rack-right)}
- #walking[data-flying] #footMain #skyQuick{top:calc(var(--rack-top) + 48px)!important;flex-direction:row}
+ #walking:where(:not([data-palm])):not([data-yo-pier]):not([data-yo-ending]):not([data-yo-walk]) #yo-hud{top:calc(var(--rack-top) + 46px);max-width:none;flex-wrap:nowrap}
+ #walking:where(:not([data-hand=walk])):not([data-yo-pier]):not([data-flying]) #footMain #skyQuick{top:calc(var(--rack-top) + 46px)!important;left:var(--rack-left);right:auto;flex-direction:row}
+ #walking:where(:not([data-hand=walk],[data-flying]))[data-yo-pier] #footMain #skyQuick{right:var(--rack-right)}
+ #walking:where(:not([data-hand=walk]))[data-flying] #footMain #skyQuick{top:calc(var(--rack-top) + 48px)!important;flex-direction:row}
  #walking[data-flying] #footMain #skyQuick button{font-size:12px}
  #walking #footMain #footMessage{max-width:calc(100vw - 36px);top:calc(var(--rack-top) + 98px);bottom:auto;font-size:12px}
  #walking[data-yo-pier] #footMain #footMessage{top:max(132px,21vh)}
- #walking #kz-root #yo-hud{gap:4px}
- #walking:not([data-yo-pier]) #kz-root #yo-hud button:not([hidden]){min-width:40px;width:40px;min-height:40px}
+ #walking:where(:not([data-palm])) #kz-root #yo-hud{gap:4px}
+ #walking:where(:not([data-palm])):not([data-yo-pier]) #kz-root #yo-hud button:not([hidden]){min-width:40px;width:40px;min-height:40px}
  #walking #footMain #footSwipe{max-width:52vw;line-height:1.3;white-space:normal}
 }
 @media(max-width:374px){
- #walking #kz-root #yo-hud #yo-photo{display:none}
+ #walking:where(:not([data-palm])) #kz-root #yo-hud #yo-photo{display:none}
  #walking #kz-root #kz-compass #kz-day{display:none}
  #walking #footMain #footPlace{max-width:36vw}
  #walking #footMain #footActions button{min-width:30px}
@@ -70,15 +70,15 @@
 @media(max-height:520px) and (min-width:570px){
  #walking{--rack-top:calc(max(8px,env(safe-area-inset-top)) + 49px)}
  #walking #footMain #skyQuick:not([hidden]){gap:3px}
- #walking:not([data-yo-pier]) #footMain #skyQuick{top:calc(var(--rack-top) + 45px)!important;bottom:auto;right:var(--rack-right)}
- #walking:not([data-yo-pier]) #footMain #skyQuick button{width:37px;min-width:37px;min-height:37px;padding:0}
+ #walking:where(:not([data-hand=walk])):not([data-yo-pier]) #footMain #skyQuick{top:calc(var(--rack-top) + 45px)!important;bottom:auto;right:var(--rack-right)}
+ #walking:where(:not([data-hand=walk])):not([data-yo-pier]) #footMain #skyQuick button{width:37px;min-width:37px;min-height:37px;padding:0}
  #walking[data-flying] #footMain #skyQuick button{min-width:88px;width:auto;padding:0 9px}
  #walking #footMain #footMessage{top:calc(var(--rack-top) + 46px);bottom:auto;font-size:12px;padding-block:6px}
  #walking #footMain #speaking{font-size:12px}
  #walking[data-input=touch][data-flying] #footMain #speaking{bottom:162px}
  #walking #footMain #footSwipe{bottom:63px;left:auto;right:var(--rack-right);max-width:31vw}
- #walking #kz-root #yo-hud #yo-mail{display:none}
- #walking #kz-root #yo-hud button{min-height:38px}
+ #walking:where(:not([data-palm])) #kz-root #yo-hud #yo-mail{display:none}
+ #walking:where(:not([data-palm])) #kz-root #yo-hud button{min-height:38px}
  #walking #footMain #footHelp{max-width:56vw}
 }
 

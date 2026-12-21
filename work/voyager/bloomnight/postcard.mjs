@@ -1,3 +1,4 @@
+import {cameraImage} from './display-area.mjs'
 import {say,hhmm,$} from './language.mjs'
 import {enTown} from './postmarks.mjs'
 import {issued} from './editions.mjs'
@@ -110,6 +111,7 @@ export function cardDesk({page,ctx,book,notes}){
  }
  function capture(source){
     if(grab)return
+    source=cameraImage(source)
     grab=document.createElement('canvas');grab.width=source.width;grab.height=source.height
     grab.getContext('2d').drawImage(source,0,0)
     render()

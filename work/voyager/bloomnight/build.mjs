@@ -89,9 +89,10 @@ const joiner={name:'festival',setup(b){
  })
 }}
 function save(html){
- const css=['night.css','shops.css','wayfinding.css','little-band.css','star-chart.css','rack.css','one-reply.css','glass.css','sky-mail.css','ticket.css','island-album.css','star-platform.css','milk-run.css','air-post.css','tide/folio.css'].map(n=>read(resolve(here,n))).join('\n')
+ const css=['night.css','shops.css','wayfinding.css','little-band.css','star-chart.css','rack.css','one-reply.css','glass.css','sky-mail.css','ticket.css','island-album.css','star-platform.css','milk-run.css','air-post.css','tide/folio.css','handheld.css'].map(n=>read(resolve(here,n))).join('\n')
  let newPage=departure(walk.finish(html,target)
  .replace('<title>風待ち群島　｜　おはよう、ご近所さん</title>','<title>風待ち群島　空に咲く夜 ｜ Kazemachi Islands</title>')
+ .replace('width=device-width,initial-scale=1"','width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"')
  .replace('</style><link rel="icon"',()=>css+'</style><link rel="icon"')
  .replace('風待ち群島　　駅前通りの窓に灯りがともります…','風待ち群島　　夜市の灯をともしています…')
  .replace('<div id="kz-compass"',()=>read(resolve(here,'festival.html'))+'\n<div id="kz-compass"'))

@@ -105,6 +105,13 @@ export function amend(key,src,prod){
  }
  if(!prod&&key==='first-person')patch('1.38,2048/max(w,h)','(globalThis.__yoCinema?1.5:1.38),(globalThis.__yoCinema?3840:2048)/max(w,h)')
  if(key==='viewer'){
+  s="import {cameraImage,fitCamera} from 'islands:display-area'\n"+s
+  // A transfer briefly renders the distant scene before returning to walking.
+  // It must share the same surface as the street on both sides of the trip.
+  patch('renderer.setSize(W,H,false);renderer.setPixelRatio(Math.min(devicePixelRatio,1.55));cam.aspect=W/H',
+    'if(!fitCamera(renderer,W,H,Math.min(devicePixelRatio,1.55))){renderer.setSize(W,H,false);renderer.setPixelRatio(Math.min(devicePixelRatio,1.55))}cam.aspect=W/H')
+  patch('route.hide();renderStreet();canvas.toBlob(', 'route.hide();renderStreet();cameraImage(canvas).toBlob(')
+  patch('photo:name=>canvas.toBlob(', 'photo:name=>cameraImage(canvas).toBlob(')
   s="import {pocket} from 'islands:pocket'\n"+s
   patch("const canvas=$('view'),ctx=canvas.getContext('webgl2',", "const postcard=new URL(location.href).searchParams.get('mode')==='post';const canvas=$('view'),ctx=postcard?null:canvas.getContext('webgl2',")
   const reject=s.slice(s.indexOf("if(!ctx){$('bootText').innerHTML="),s.indexOf("if(ctx)start()"))
@@ -135,8 +142,15 @@ export function amend(key,src,prod){
   patch("text($('footName'),stage==='approach'","if(inEnglish){travelEn(j,touch);progress.style.transform='scaleX('+Math.max(.012,j.progress||0)+')';return}\n  text($('footName'),stage==='approach'")
  }
  if(key==='sky-hud'){
+  s="import {clearFlightTag} from 'islands:handheld'\nimport {enTown} from 'islands:postmarks'\n"+s
+  patch('if(entries.some(t=>abs(t.x-q.x)<182','if(!clearFlightTag(q.x,q.y))continue; if(entries.some(t=>abs(t.x-q.x)<182')
   patch("const action=race?'挑戦を終了':guided?'手動に戻る':phase?'着地':'飛ぶ'","const action=journeyLabel(race?'挑戦を終了':guided?'手動に戻る':phase?'着地':'飛ぶ')")
   for(const exp of ["sky?'空の便':id<0?'港で遊ぶ':'街で遊ぶ'","sky?'指で向きを変える':'右側をなぞって見回す'","nav.limit?'風の境界':current===harbour?'大環港上空':current.title+' 上空'","'高度 '+round(p.y)+' m'","task.style==='land'?'もうすぐ着地':task.style==='launch'?'スタート地点へ':(task.cab?'臨時便　':'目的地まで　')+distanceLabel(task.to.eye.distanceTo(p))","Math.ceil(task.duration-task.age)+' 秒'"])patch(exp,'journeyLabel('+exp+')')
+  patch("journeyLabel(nav.limit?'風の境界':current===harbour?'大環港上空':current.title+' 上空')","inEnglish&&!nav.limit?'Over '+enTown(current.id+1):journeyLabel(nav.limit?'風の境界':current===harbour?'大環港上空':current.title+' 上空')")
+  patch("text(e.querySelector('b'),s.title)","text(e.querySelector('b'),inEnglish?enTown(s.id+1):s.title)")
+  patch("choice.title+(goal?'へ自動飛行':'へ飛ぶ')","inEnglish?(hud.hasAttribute('data-palm')?'Auto fly · ':'Fly to ')+enTown(choice.id+1):choice.title+(goal||hud.hasAttribute('data-palm')?'へ自動飛行':'へ飛ぶ')")
+  patch("task.style==='launch'?'風の輪くぐり':place.id<0?'大環港':place.code+'　'+place.title","inEnglish?(task.style==='launch'?'Wind rings':enTown(place.id+1)):task.style==='launch'?'風の輪くぐり':place.id<0?'大環港':place.code+'　'+place.title")
+  patch("$('footJump').ariaLabel=sky?'上昇':'ジャンプ'","$('footJump').ariaLabel=journeyLabel(sky?'上昇':'ジャンプ');$('flyDown').ariaLabel=journeyLabel('下降')")
   const line=s.match(/\$\('footRegion'\)\.textContent=sky\?[^\n]+/)[0];patch(line,line.replace('=sky?','=journeyLabel(sky?')+')')
   patch('help[i].innerHTML=(sky?keys:base)[i]',"help[i].innerHTML=inEnglish?(sky?['<kbd>WASD</kbd> Fly','<kbd>Shift</kbd> Boost','<kbd>Space</kbd> Up · <kbd>Q</kbd> Down','<kbd>P</kbd> Travel']:['<kbd>WASD</kbd> Move','<kbd>Shift</kbd> Run','<kbd>Space</kbd> Jump','<kbd>P</kbd> Menu'])[i]:(sky?keys:base)[i]")
  }
@@ -166,6 +180,10 @@ export function amend(key,src,prod){
   patch("const txt=g?'案内を止める':state.face?W.first(state.face)+'と話す':n&&here?W.first(n)+'のところへ':'通りを歩く'","const txt=journeyLabel(g?'案内を止める':state.face?W.first(state.face)+'と話す':n&&here?W.first(n)+'のところへ':'通りを歩く')")
  }
  if(key==='first-person'){
+  s="import {fitCamera} from 'islands:display-area'\nimport {enTown} from 'islands:postmarks'\n"+s
+  patch("(site.id<0?level.name(point.x,point.z):site.title)+' に着地しました'","(inEnglish?'Landed · '+enTown(site.id+1):(site.id<0?level.name(point.x,point.z):site.title)+' に着地しました')")
+  patch('  renderer.setPixelRatio(lensScale)','  if(fitCamera(renderer,w,h,lensScale))return\n  renderer.setPixelRatio(lensScale)')
+  patch("msg('自由飛行　·　F で近くの街に着地')","msg(input==='touch'?'「着地」で近くの街へ':'自由飛行　·　F で近くの街に着地')")
   patch("$('footMessage').textContent=t;","$('footMessage').textContent=journeyLabel(t);")
   patch("$('footDest').textContent=next.label","$('footDest').textContent=journeyLabel(next.label)")
   patch("const label=level.name(p.x,p.z)","const label=journeyLabel(level.name(p.x,p.z))")
@@ -207,7 +225,7 @@ export function amend(key,src,prod){
  }
  if(key==='first-person'){
   s="import {celebration} from 'islands:festival'\n"+s
-  patch('function closeRadio(again=true){',`const night=celebration({people,life,metro,menu,photo,takeoff,reset,resize,go,stopRace,streetWalk,
+  patch('function closeRadio(again=true){',`const night=celebration({people,life,metro,menu,photo,takeoff,flyFromView,reset,resize,go,stopRace,streetWalk,
     busy:()=>radio||life.visible||metro.visible||menu.visible||people.open,refreshLife,stepAside:()=>{context=null;priorStep=0;clear()},force:()=>perform()})
    options.night=night
    `+(prod?'':'globalThis.__yoDebug=night;globalThis.__fotoRay=T.Raycaster;\n')+'function closeRadio(again=true){')

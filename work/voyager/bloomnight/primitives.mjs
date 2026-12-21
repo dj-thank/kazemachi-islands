@@ -1,3 +1,4 @@
+import {frameSize} from './display-area.mjs'
 import * as T from 'three'
 import {Yard,rng} from '../../footfall/studio/dockyard.mjs'
 export {Yard,rng,T}
@@ -81,7 +82,7 @@ export function halos(p,rows,alpha=.71){
  float shape=exp(-q*114.)*.85+exp(-q*12.)*.32+exp(-q*5.)*.15;
  gl_FragColor=vec4(light,alpha*shape*reduction);}`})
  const a=new T.Points(geometry,m);a.renderOrder=8;a.frustumCulled=false;p.add(a)
- a.onBeforeRender=(r,_,cam)=>{u.px.value=r.domElement.height*cam.projectionMatrix.elements[5]*.5}
+ a.onBeforeRender=(r,_,cam)=>{u.px.value=frameSize(r.domElement).height*cam.projectionMatrix.elements[5]*.5}
  return a
 }
 export function sparkle(p,N,radius,depth,seed=817){

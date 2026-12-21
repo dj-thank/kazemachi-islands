@@ -175,6 +175,10 @@ export function nightTrain(api,notice){
         [side*(7.84-.34*r)*ratio,(5.22-2.691*r)*(portrait?1.12:1),(-9.24+6.5*r)*ratio,0,1.16+.211*r,1.61,portrait?64.2:46.9]
     }else lens=heldLens||[side*7.83*f,5.18*f,-8.82*f,0,1.04,1.857,portrait?60:45.5]
     eye=local(lens[0],lens[1],lens[2]);center=local(lens[3],lens[4],lens[5]);fov=lens[6]
+    // The tracking camera travels outside the railway. Keep the whole car
+    // (including the lamp at each end) but cut away columns beside the lens.
+    // The base journey camera resets its near plane before every pose.
+    cam.near=Math.max(.034*s,eye.distanceTo(center)-4.96*s)
   }else{
     eye=local(.015-.184*moving,1.326+.055*moving,portrait?-1.016:-.213+.275*moving)
     center=local(-.037-.056*moving,1.173,2.232);fov=portrait?97:66

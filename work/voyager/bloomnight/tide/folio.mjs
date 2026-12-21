@@ -39,18 +39,21 @@ export function makeFolio({ctx,radio,log,wardrobe,actionFor,hasFocus,nearest}){
   return say('全体 '+s.world+' 人　この街 '+s.here+' 人',s.world+' online · '+s.here+' here')
  }
  function redrawEntry(t,c){
-  const tag=[english,d.last?.t,wardrobe.getState().source,o.online,s.status,radio.available].join(',')
+  const mobile=document.getElementById('walking').hasAttribute('data-palm')
+  const tag=[english,mobile,d.last?.t,wardrobe.getState().source,o.online,s.status,radio.available].join(',')
   if(cache===tag)return
   cache=tag
   const save=d.last
+  const compact=!mobile?connection():!o.online||s.status==='offline'||s.status==='full'?say('ひとり旅','Solo'):readable()||s.status==='ready'?say('オンライン','Online'):say('接続中','Joining')
   entry.innerHTML=(save?action('continue','<span><small>'+say('つづきから','Resume')+' · '+code(save.t)+'</small><b>'+choose(save.t)+'</b></span>','td-home','walk'):'')+
     '<div class="td-board">'+action('wardrobe',say('アバター','Avatar'),'td-avatar','star')+action('today',say('風の旅券','Travel pass'),'','post')+'</div>'+
-    (radio.available?action('online','<i class="td-dot" data-on="'+(o.online&&s.status!=='offline')+'"></i>'+h(connection())+'<span>'+say('切替','Switch')+'</span>','td-enable'):'')
+    (radio.available?action('online','<i class="td-dot" data-on="'+(o.online&&s.status!=='offline')+'"></i>'+h(compact)+'<span>'+say('切替','Switch')+'</span>','td-enable','',connection()+' · '+say('切り替える','Switch')):'')
  }
  function watchFace(t,now){
+  const onPhone=document.getElementById('walking').hasAttribute('data-palm')
   const {current,clock,weather}=eventsForTown(t,now)
   const b=o.online?nearest():null
-  const tag=[english,t,current.id,clock.minute,weather.type,radio.waiting(),s.status,s.here,o.online,o.follow,d.marks.length,!!b,voyageAt(now).no,s.ship?.no,s.ship?.shared].join(',')
+  const tag=[english,onPhone,t,current.id,clock.minute,weather.type,radio.waiting(),s.status,s.here,o.online,o.follow,d.marks.length,!!b,voyageAt(now).no,s.ship?.no,s.ship?.shared].join(',')
   const contact=()=>{
    const btn=watch.querySelector('.td-meet')
    if(!b||!btn)return
@@ -65,7 +68,7 @@ export function makeFolio({ctx,radio,log,wardrobe,actionFor,hasFocus,nearest}){
   const done=d.marks.some(m=>m[1]===clock.dayKey&&m[0]===t)
   const connected=readable()&&o.online
   const status=connected?say(s.here+'人',s.here+' here'):s.status==='full'?say('満員 '+radio.waiting()+'秒','Full '+radio.waiting()+'s'):s.status==='linking'?say('接続中','Joining'):say('ひとり','Solo')
-  watch.innerHTML=action('today',rose(clock)+'<span><small>'+hhmm(clock.minute)+' · '+h(wname(weather))+'　'+h(status)+'</small><b>'+h(text(current.title))+(done?' ✓':'')+'</b></span>','td-face','',say('風の旅券を開く','Open travel pass')+' · '+text(current.title))+
+  watch.innerHTML=action('today',rose(clock)+'<span><small>'+hhmm(clock.minute)+' · '+h(wname(weather))+'　'+h(status)+'</small><b>'+h(onPhone?place(W,t,true):text(current.title))+(done?' ✓':'')+'</b></span>','td-face','',say('風の旅券を開く','Open travel pass')+' · '+text(current.title))+
     action('view','<span>'+ (o.follow?'FPS':say('追従','3P'))+'</span>','td-eye','',o.follow?say('一人称に切り替え','First person'):say('アバターを見る','See my avatar'))+dockBell(t,radio,action)+(b?action('meet','','td-meet'):'')
   contact()
  }
@@ -379,7 +382,7 @@ export function makeFolio({ctx,radio,log,wardrobe,actionFor,hasFocus,nearest}){
    const first=tab
    void radio.chart().then(changed=>{if(changed&&panel.open&&tab===first){if(tab==='chart')rows(false);if(tab==='book'&&!loading){const pos=main.scrollTop;render();main.scrollTop=pos}refresh()}})
   }
-  if(tab==='chart')$('#td-query').focus({preventScroll:true});else $('.td-tabs [aria-pressed=true]').focus({preventScroll:true})
+  if(tab==='chart'&&!document.getElementById('walking').hasAttribute('data-palm'))$('#td-query').focus({preventScroll:true});else $('.td-tabs [aria-pressed=true]').focus({preventScroll:true})
  }
  function close(){if(panel.open)panel.close();env.wake()}
  async function click(cmd){

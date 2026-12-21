@@ -69,7 +69,23 @@
 | 音の郵便局 | E または Enter、A / D、/ | 手紙を進める、前後の町、検索 |
 | 音の郵便局 | I、Space、M、8 | 模型に寄る、一時停止、消音、街へ戻る |
 
-タッチ端末では画面のボタンを使います。WebGL 2 対応の新しいブラウザを推奨します。音声は最初の操作後に再生されます。音楽と日本語の演技を収録し、日英の字幕を用意しています。
+### スマホで遊ぶ
+
+[風待ち群島](https://kazemachi-islands.aicatchup.chatgpt.site/) を開き、金色の「街を歩く」か、緑の「空を飛ぶ」をタップすると、すぐに自分で動かせます。前にいた街に戻るときは「つづきから」を選んでください。
+
+「自動散歩」は夜市の15の場面を約75秒で巡ります。途中で「自分で歩く」を押すとその場から歩けます。下の「飛ぶ」で、散歩の途中から空へ出られます。映画の最初の場面「群島を一望する」でも、「ここから飛ぶ」を押すと見ていた空からそのまま飛べます。
+
+| やりたいこと | 操作 |
+| --- | --- |
+| 自分で歩いてみる | 左の円を倒して移動、右側をなぞって見回します。近くの人や屋台には金色のボタンで話しかけます。 |
+| 遊びから始める | 最初のメニューの写真から、花火工房・星魚すくい・列車・天文台に直接入れます。ほかの遊びは「遊び一覧」か画面下の「遊ぶ」から選びます。矢印で一覧へ、×で閉じます。 |
+| 別の街へ行く | タイトルの「街を探す」か、画面下の「移動」で街名や番号を検索。たとえば 024 は星降りの天文台です。隣の街へは列車、遠くへは「自動飛行」を選べます。すぐ行くなら街の横の「ワープ」をタップします。 |
+| 空から見渡す | 「飛ぶ」で離陸。左の円で移動し、右下の「上昇」「下降」で高さを変えます。下を見ながらでも水平に進めます。 |
+| 指を休めて飛ぶ | 「自動前進」で進み続け、景色をなぞって向きを変えます。「止まる」か左の円で解除。「着地」で近くの街に降ります。 |
+| 花火を打ち上げる | 画面下の「花火」で一発。「遊ぶ」→「花火工房」なら色や形から選べます。 |
+| 姿や設定を変える | 「メニュー」でアバター、視点、音、画質、言語を変更。遊び方とタイトルに戻るボタンもここにあります。 |
+
+WebGL 2 対応の新しいブラウザを推奨します。音声は最初の操作後に再生されます。音楽と日本語の演技を収録し、日英の字幕を用意しています。
 
 ## 持ち帰る
 
@@ -94,6 +110,8 @@ npm run serve
 
 ターミナルに表示された URL を開きます。開発時の軽量 HTML は `audio/` の音を必要なときに読み込みます。ファイルを直接開く場合は `npm run offline` を使ってください。
 
+タッチ操作の回帰テストは `npm run build` の後、Playwright と Chromium が使える環境で `node tests/handheld.cjs` を実行します。手元の Chrome で試すときは実行ファイルのパスを環境変数 `CHROME_BIN` に指定できます。WebKit がある環境では `node tests/handheld.cjs --webkit` で縦横の切り替えや飛行時の表示も確認できます。テストはこの端末内の一時サーバーだけを使います。
+
 - [風の旅券・共有サーバー](MULTIPLAYER.md)　セーブ、対応モデル、同時接続試験と公開時の注意点
 - [開発ガイド](DEVELOPMENT.md)　自分の一通を作る、音を差し替える、ローカルCPUで台詞を読む
 - [手紙と曲の台帳](atelier/post.json)　町の時刻、差出人、宛先、日英の台詞、曲の指定
@@ -104,6 +122,8 @@ npm run serve
 **At 5:05 a.m., Hotaru buys the smallest night in the world.** Someone is still at work when dawn arrives. Can you bring a little darkness to the water lantern before the sun comes up?
 
 [Start in the flower market](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=radio&town=023&lang=en) and press the start button. Take the letter, listen to the address, then board the sky train to hear Moto's reply. Walk, fly and ride between the central port and 500 towns. Each stop has its own score, mechanical music box and exchange of letters. Listen to 1,000 fictional voices in Japanese with English captions.
+
+**On a phone**, open [the main entrance](https://kazemachi-islands.aicatchup.chatgpt.site/?lang=en) for a 75-second **Guided walk** or **Pick a game** to start at an attraction. Drag the left stick to walk and swipe the scenery to turn. The gold button lets you interact with a person or stall. Use **Play** for attractions, **Travel** to find a town by name or number, **Fireworks** for a quick burst and **Menu** for your avatar, camera and settings.
 
 In town, use **WASD** to walk, **E** to interact, **F** to fly and **8** for Sound Post. Inside Sound Post, press **/** to search, **E** to deliver, **I** for a closer look, and **8** to walk again. Press **9** for the travel pass and **0** to change camera. Wave with **Shift + G**. Visit the [Star Whale](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=whale&lang=en) and send a light before she leaves. A game day lasts 24 minutes.
 

@@ -50,9 +50,13 @@ export function filmTicket({api,path,book,notice,notes,guide,dismiss,port,stage,
    const button=(id,txt,ic)=>'<button data-yo="ft-'+id+'" type="button" title="'+txt+'">'+icon(ic,17)+txt+'</button>'
    desk.innerHTML='<header><div>'+crest()+'<span>KAZEMACHI <em>/</em> FILM PASS</span></div><button data-yo="ft-exit" aria-label="'+say('閉じる','Close')+'">'+icon('close',20)+'</button></header>'+
      '<section><h2 id="ticket-title">'+say(complete?'五百の灯を見た旅人へ':'映画の切符',complete?'A traveller of 500 lights':'A ticket into the film')+'</h2>'+
-     '<p>'+say('映像の道を、今度はあなたが。途中の駅からも始められます。','Take the journey you saw on screen. Start from any stop.')+'</p></section>'+
+     '<p>'+say('映画に登場する場所で遊べます。好きな場面か、下の駅を選んでください。','Play in the places from the film. Pick a scene or a stop below.')+'</p></section>'+
      '<button type="button" id="ft-theatre" aria-expanded="false" aria-controls="ft-stills" data-yo="ft-scenes">'+icon('photo',16)+say('映画の24場面から遊ぶ','Play a scene from the film')+'<span>24　›</span></button><div id="ft-stills" hidden></div>'+
      '<div id="ticket-legs">'+when.map(([num,ic,ja,en,msg,s],i)=>{
+       if(!i&&$('walking').hasAttribute('data-palm')){
+         msg='夕焼けの音楽堂へ。乗車中はカメラを切り替えて、車窓を眺めよう。'
+         s='Ride to Music Hall at sunset. Switch views on board and watch the islands drift past.'
+       }
        let seen=(data.ticket&(1<<i))!==0
        return '<button type="button" data-yo="ft-'+i+'" class="'+(seen?'punched':'')+(i===at?' selected':'')+'">'+
          '<span class="ft-index">'+icon(ic,21)+'<small>'+num+'</small></span>'+

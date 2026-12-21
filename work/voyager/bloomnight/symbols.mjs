@@ -1,5 +1,6 @@
 // Monoline stamps from the pier signs; all controls are labelled in text.
 const marks={
+ menu:'M4 6h16M4 12h16M4 18h16',
  radio:'M2 19V7h20v12ZM4 7 18 2M6 11h5m-5 4h5m8-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
  reelrail:'M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2zM6 3v18M18 3v18M2 8h4M2 15h4M18 8h4M18 15h4M10 8l5 4-5 4z',
  gate:'M7 11C3 12 3 6 3 6Q5 8 9 8C14 3 17 6 18 9L22 10 18 12Q14 19 8 18L3 21 5 14C1 11 1 9 1 9M15 9h.1M7 11q1 4 5 3',

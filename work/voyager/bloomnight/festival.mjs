@@ -1,3 +1,5 @@
+import {frameSize,cameraImage} from './display-area.mjs'
+import {palm,mountHandheld} from './handheld.mjs'
 import {sharedSky} from './tide/index.mjs'
 import {platformCabinet} from './air-kiosk.mjs'
 import {postOffice} from './air-post.mjs'
@@ -226,7 +228,7 @@ export function celebration(api){
   path.settle();notice.dismiss();ticket.arrive(state.t,travelled);tide.arrive();const drop=book.visit(state.t,travelled);if(drop)notice.indicate(say(W.name(drop.n)+'に灯りが届きました。＋9 コイン','Light delivered to '+W.name(drop.n)+'. +9 coins!'),4770)
  }
  function leave(){
-  tide.leave();stalls.close()
+  hand.leave();tide.leave();stalls.close()
   ticket.stop();showcase.remove();active=false;env.sound.neighbourhood=false;path.stop();notice.dismiss();$('yo-path').hidden=true;pieces.leave()
   if(panel.open)guide.close(false)
   if(scene)stage()
@@ -242,6 +244,7 @@ export function celebration(api){
   const friend=draw?.friends.aim(p)
   if(friend)return friend
   const a=localAim(actual().level.q,p)
+  if(a?.night==='light'&&palm())return {...a,label:say('夜市の案内','Market guide')}
   if(!a||!english)return a
   return {...a,label:prompts[a.night]||verbs[path.at()?.i]||'Interact'}
  }
@@ -271,7 +274,7 @@ export function celebration(api){
    setTimeout(()=>URL.revokeObjectURL(url),30000)
    notice.indicate(say('景色を写真に残しました。','Photo saved.'))
   }
-  try{canvas.toBlob(downloaded,'image/jpeg',.973)}catch{downloaded(null)}
+  try{cameraImage(canvas).toBlob(downloaded,'image/jpeg',.973)}catch{downloaded(null)}
  }
  // One traveller can take their saved Music Hall score to any wheel.
  let recital=null
@@ -407,6 +410,47 @@ export function celebration(api){
  }
  function touch(k){
   if(!active)return
+  if(scene==='entry'&&k.startsWith('quick-')){
+    const action=k.slice(6)
+    if(!['shell','fish','train','scenery-24'].includes(action))return
+    touch('free')
+    if(action==='train'){
+      const next=W.neighbors[state.t].find(([n])=>n!==state.t)?.[0]
+      touch(next==null?'atstation':'train-'+next)
+    }else touch(action)
+    return
+  }
+  if(palm()||scene==='entry'){
+   // The same sheet can be opened from the title and the street. Browsing
+   // tabs never starts a game or replaces a saved position.
+   if(k==='hm-back'){guide.back();return}
+   if(k==='local-fly'&&(!scene||scene==='entry')){
+     const scenic=scene==='entry'||path.follow
+     if(scene==='entry')touch('free')
+     else dismiss()
+     api.takeoff()
+     if(scenic&&actual().air)actual().air.options.scenic=true
+     return
+   }
+   if(['light','places','controls'].includes(k)&&(!scene||scene==='entry')){notes.enable();guide.open(k);return}
+   if(k.startsWith('hand-')){
+    const action=k.slice(5)
+    guide.close(false)
+    if(action==='join'||action==='whale')path.stop()
+    if(action==='view'&&scene==='entry')touch('free')
+    if(['join','today','whale','view','wardrobe'].includes(action))tide.folio.click(action)
+    if(action==='view')env.wake()
+    return
+   }
+   if(scene==='entry'&&panel.open){
+    if(['earlier','later'].includes(k)){guide.click(k);return}
+    if(!['close','language','quality','sound','film','radio'].includes(k)){
+      if(k==='front'){guide.close();return}
+      guide.close(false)
+      touch('free')
+    }
+   }
+  }
   if(k==='tide-event'){tide.openGame();return}
   if(scene==='radio'&&radio.click(k))return
   if(k==='radio'){
@@ -510,6 +554,12 @@ export function celebration(api){
   }
   if(k==='show'){showAt('show');return}
   if(k==='tour'){dismiss();stage('tour');return}
+  if(k==='take-wing'&&scene==='tour'){
+    const {camera}=actual(),origin=camera.position.clone(),look=camera.getWorldDirection(origin.clone())
+    dismiss();api.flyFromView(origin,look)
+    if(actual().air)actual().air.options.scenic=true
+    return
+  }
   if(k==='launch'){
    const [f,c]=data.forms[data.launched%data.forms.length]
    if(light?.shoot(time,f,c)){data.launched++;book.save()}
@@ -562,7 +612,7 @@ export function celebration(api){
    if(k==='KeyE'&&scene==='ride'){e.preventDefault();if(!e.repeat)touch('flute');return true}
    if(k==='KeyE'&&scene==='cruise'){e.preventDefault();if(!e.repeat)touch('respond');return true}
    if(k==='Escape'&&scene!=='entry'||scene==='entry'&&k==='Enter'&&!e.target.closest?.('button,a')||k==='KeyX'&&scene!=='entry'){
-    e.preventDefault();if(!e.repeat)touch(scene==='entry'?'start':k==='KeyX'?'launch':'close')
+    e.preventDefault();if(!e.repeat)touch(scene==='entry'?(!notice.invited?'free':'start'):k==='KeyX'?'launch':'close')
    }
    return true
   }
@@ -595,14 +645,14 @@ export function celebration(api){
   return true
  }
  $('kz-root').addEventListener('click',e=>{let b=e.target.closest('[data-yo]');if(b){e.stopPropagation();touch(b.dataset.yo)}})
- panel.addEventListener('cancel',e=>{e.preventDefault();touch('close')})
+ panel.addEventListener('cancel',e=>{e.preventDefault();guide.retreat()})
  function before(dt){
   if(!active)return
   tide.tick(dt)
   if(tide.blocked)return
   showcase.refresh(actual(),!!scene||ticket.visible||stalls.busy(),time)
   env.sound.neighbourhood=!scene&&!path.follow&&!ticket.visible&&!stalls.busy()
-  if(ticket.visible){ticket.update(scene,dt);return}
+  if(ticket.visible){hand.leave();ticket.update(scene,dt);return}
   if(inTransit&&!actual().journey&&!actual().air&&!panel.open&&!scene){
    const q=inTransit;inTransit=null
    if(state.t===q.to){listen(q.from,true);return}
@@ -629,6 +679,7 @@ export function celebration(api){
   ticket.update(scene,dt)
   stalls.refresh(!!(scene||panel.open||ticket.visible||api.busy()||air||journey||hunt||trial||hud.hasAttribute('data-clean')))
   notice.update(!!scene,panel.open||api.busy(),hud.hasAttribute('data-clean'))
+  hand.update()
  }
  function move(...args){return ticket.visible||stalls.move(...args)||path.move(...args)}
  function lens(delta){
@@ -638,9 +689,12 @@ export function celebration(api){
   time+=dt;at+=dt
   if(!scene&&!editCam&&!stalls.busy()){carriage.pose(actual());tide.camera(dt);return}
   let shift=reduced?0:Math.sin(at*.136)*.093
-  const a=.33+shift,r=820,vertical=camera.aspect<.88
+  const vertical=camera.aspect<.88,portraitTitle=scene==='entry'&&vertical
+  const a=portraitTitle?.321+shift*.128:.33+shift,r=820
   drift+=(turn-drift)*(1-Math.exp(-dt*3.51))
-  let hero=vertical?[[sin(a)*1571,396,cos(a)*1571],[-14,10,4],42]:[[sin(a)*r,165+Math.cos(shift*9)*14,cos(a)*r],[-184,151,25],46]
+  let hero=vertical?[[sin(a)*1571,portraitTitle?497:396,cos(a)*1571],[-14,portraitTitle?-2:10,4],portraitTitle?45:42]:[[sin(a)*r,165+Math.cos(shift*9)*14,cos(a)*r],[-184,151,25],46]
+  // Frame the harbour above the open menu, keeping the skyline live.
+  if(portraitTitle&&palm()&&!notice.invited)hero[1][1]=innerHeight<745?-298:-232
   if(!scene&&stalls.busy())hero=stalls.lens(time,vertical,reduced)||hero
   if(scene==='vista')hero=viewer.view(actual(),time,at,dt,vertical,reduced)
   if(scene==='scope')hero=telescope.view(dt,camera.aspect)
@@ -696,12 +750,13 @@ export function celebration(api){
   if(!light)light=skylights(root,notes)
   tide.render(root,time)
   if(tide.radio.enabled)tide.walk.prepare(optics.prelight,env.renderer,cam,port.scene)
+  frame.viewport=frameSize(frame.player.canvas)
   carriage.install(frame.player)
   letterWings.animate(root,frame)
   const busy=pieces.prepare(state.t,time,!!scene||path.active.v<72,env.renderer,cam,port.scene)
   boroughHours(frame.phase===2?1:frame.phase===1?.643:.061)
   light.update(frame)
-  if(scene==='choir')chorus.paint(cam,frame.player.canvas.height)
+  if(scene==='choir')chorus.paint(cam,frame.viewport.height)
   const near=home<0?pier:showing.get(home)?.square
   const arriving=near&&scene!=='entry'&&!draw
   if(arriving)draw=markets.arrive(near.squareGroup,state.t)
@@ -740,6 +795,7 @@ export function celebration(api){
     }
    },
    fire:(kind,hue)=>light?.shoot(time,kind,hue)})
+ const hand=mountHandheld({api,path,notice})
  const signage={get english(){return english},label:n=>place(W,n)}
  return {tide,optics,viewer,telescope,service,radio,ticket,path,pieces,band,worktable,atlas,chorus,carriage,reply,signage,get observation(){return {minute:ctx.minute(),night:env.light(false)===2?1:env.light(false)===1?.55:.13,time,t:state.t,signal:scene==='vista'?viewer.signal:null,feature:scene==='vista'?(editCam?viewer.cinemaFeature:viewer.feature):null,frame:scene==='vista'?viewer.frame:null,reel:scene==='vista'?viewer.reel:null}},get draw(){return draw},notice,book,notes,guide,still,get fireworks(){return light},routeLink,parse,arrive,leave,key,aim,touch,before,move,lens,paint,get block(){return tide.blocked||ticket.visible||panel.open||!!scene},get wide(){return !!(scene||editCam)},get stage(){return scene},get time(){return time},get data(){return {active,scene,at,time,ui:guide.current,t:state.t}},set lensPose(v){editCam=v;if(!v)api.resize()}}
 }

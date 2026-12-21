@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {useFixedSurface} from '../display-area.mjs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {PRESETS,cleanProfile,createPresetAvatar,wrapImported} from './avatars.mjs';
@@ -54,6 +55,58 @@ canvas{height:328px}.stamp,.badge,.muted,.hint{font-size:.86rem;letter-spacing:.
 .footer button[data-word=use]:hover{background:#226d79}.footer button[data-word=close]:hover{background:#e6efeb}
 @media(max-width:740px){.footer button{min-width:84px;width:auto;flex:1;font-size:13px}.footer button[data-word=close]{padding-inline:7px;flex:.76}}
 @media(max-width:740px) and (max-height:700px){header{padding:10px 16px}header h2{font-size:21px;margin:5px 0}header p,.hint{display:none}.layout{padding-top:10px}.preview{min-height:140px}.preview canvas{height:161px}.motion button{min-height:34px}.actions.motion{gap:4px}.quick{margin:3px 0}.footer{padding:7px 14px}.stamp{font-size:9px!important}}
+/* On a phone keep both exits within the safe area. Only the fittings
+   scroll, so the footer never covers a preset or colour control. */
+@media(pointer:coarse),(max-width:600px),(max-height:540px){
+ dialog{
+  --l:max(10px,env(safe-area-inset-left));--r:max(10px,env(safe-area-inset-right));
+  --t:max(8px,env(safe-area-inset-top));--b:max(8px,env(safe-area-inset-bottom));
+  inset:var(--t) var(--r) var(--b) var(--l);margin:auto;
+  width:min(850px,100vw - var(--l) - var(--r));max-width:none;
+  max-height:calc(100dvh - var(--t) - var(--b));overflow:hidden
+ }
+ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+ .layout{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:10px}
+ .footer{position:static;gap:8px;padding:9px 14px}
+ .layout button,dialog .footer button,label.file,.colour input[type=color]{min-height:44px;touch-action:manipulation}
+ .layout .dyes{flex-wrap:wrap;gap:6px}
+ .layout .dyes button{width:44px;height:44px}
+ .actions.motion{gap:5px;margin:9px 0}
+ .actions.motion button{padding:6px;flex:auto;min-width:44px;font-size:13px}
+ .layout .quick{margin:0 0 8px}
+ header{padding:12px 16px}header h2{margin:5px 0;font-size:22px}
+ header p{display:none}
+ .footer button{white-space:normal;line-height:1.3}
+ .preview-col{min-width:0}
+}
+@media(max-width:419px){
+ .layout{padding-inline:12px}
+ .layout .preview{min-height:0}
+ .layout .preview canvas{height:clamp(144px,24dvh,204px)}
+ .layout .hint{font-size:12px}
+ .actions.motion{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr)) 1.55fr 1.28fr;gap:4px}
+ .actions.motion button{font-size:12px;padding-inline:1px}
+ .footer button{padding-inline:5px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ header{padding:8px 16px;display:flex;align-items:center;gap:18px}
+ header h2{font-size:17px;margin:0}
+ header small,.preview .hint,.preview .stamp{display:none}
+ .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.19fr);align-items:start;gap:12px;padding:9px 12px 12px}
+ .preview-col{position:sticky;top:0}
+ .layout .preview{min-height:0;border-radius:16px}
+ .layout .preview canvas{height:clamp(96px,100dvh - 205px,239px)}
+ .layout .actions.motion{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));margin:6px 0;gap:4px}
+ .layout .actions.motion button{font-size:12px;line-height:1.2;padding-inline:1px;white-space:normal}
+ .layout .quick{display:none}
+ .layout h3{margin:3px 0 7px}
+ .footer{padding:6px 14px}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:620px){
+ .preview-col{position:static}
+ .layout .actions.motion{grid-template-columns:repeat(3,minmax(44px,1fr))}
+ .cards{grid-template-columns:repeat(3,minmax(44px,1fr))}
+}
 `;
 
 export function createWardrobe({language=()=>document.documentElement.lang||'ja',onChange=()=>{},onStatus=()=>{},depart=null}={}){
@@ -94,7 +147,14 @@ export function createWardrobe({language=()=>document.documentElement.lang||'ja'
  function animatePreview(t){if(disposed||!ui?.dialog.open)return;const dt=last?Math.min((t-last)/1000,.05):0;last=t;/* The display clone shares GPU assets, but never takes ownership of them. */
   avatar.update(dt,{mode:previewMode,speed:.65,emote:previewEmote});
   if(previewRoot){const dst=[],src=[];previewRoot.traverse(o=>dst.push(o));avatar.group.traverse(o=>src.push(o));for(let i=1;i<Math.min(dst.length,src.length);i++){dst[i].position.copy(src[i].position);dst[i].quaternion.copy(src[i].quaternion);dst[i].scale.copy(src[i].scale);if(src[i].morphTargetInfluences)dst[i].morphTargetInfluences=[...src[i].morphTargetInfluences];}previewRoot.rotation.y=previewYaw;}
-  const rect=ui.canvas.getBoundingClientRect(),width=Math.max(1,Math.round(rect.width)),height=Math.max(1,Math.round(rect.height));const pixelRatio=renderer.getPixelRatio();if(renderer.domElement.width!==Math.floor(width*pixelRatio)||renderer.domElement.height!==Math.floor(height*pixelRatio)){renderer.setSize(width,height,false);previewCamera.aspect=width/height;previewCamera.updateProjectionMatrix();}renderer.render(previewScene,previewCamera);frame=requestAnimationFrame(animatePreview);
+  if(!fixedPreview){
+   const rect=ui.canvas.getBoundingClientRect(),width=Math.max(1,Math.round(rect.width)),height=Math.max(1,Math.round(rect.height))
+   const ratio=renderer.getPixelRatio()
+   if(renderer.domElement.width!==Math.floor(width*ratio)||renderer.domElement.height!==Math.floor(height*ratio)){
+    renderer.setSize(width,height,false);previewCamera.aspect=width/height;previewCamera.updateProjectionMatrix()
+   }
+  }
+  renderer.render(previewScene,previewCamera);frame=requestAnimationFrame(animatePreview);
  }
  function portraits(){
   const stage=new T.Scene(),lens=new T.PerspectiveCamera(30,1,.05,9)
@@ -111,10 +171,19 @@ export function createWardrobe({language=()=>document.documentElement.lang||'ja'
    }finally{stage.remove(model.group);model.dispose()}
   }
  }
- function startPreview(){if(!renderer)try{renderer=new T.WebGLRenderer({canvas:ui.canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio||1,1.5));renderer.outputColorSpace=T.SRGBColorSpace;previewScene=new T.Scene();previewScene.add(new T.HemisphereLight(0xfff5db,0x4a6b79,2.6));const light=new T.DirectionalLight(0xffffff,3);light.position.set(2,4,4);previewScene.add(light);previewCamera=new T.PerspectiveCamera(35,1,.05,20);previewCamera.position.set(0,1.05,3.9);previewCamera.lookAt(0,.86,0);portraits();syncPreview();}catch{ui.status.textContent=w('previewError');return;}last=0;globalThis.cancelAnimationFrame?.(frame);frame=requestAnimationFrame(animatePreview);}
+ let fixedPreview=false
+ function startPreview(){if(!renderer)try{renderer=new T.WebGLRenderer({canvas:ui.canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio||1,1.5));renderer.outputColorSpace=T.SRGBColorSpace;previewScene=new T.Scene();previewScene.add(new T.HemisphereLight(0xfff5db,0x4a6b79,2.6));const light=new T.DirectionalLight(0xffffff,3);light.position.set(2,4,4);previewScene.add(light);previewCamera=new T.PerspectiveCamera(35,1,.05,20);previewCamera.position.set(0,1.05,3.9);previewCamera.lookAt(0,.86,0);portraits()
+   fixedPreview=useFixedSurface()
+   if(fixedPreview){
+    renderer.setSize(420,315,false)
+    ui.canvas.style.objectFit='contain'
+    previewCamera.aspect=4/3;previewCamera.updateProjectionMatrix()
+   }
+   syncPreview();}catch{ui.status.textContent=w('previewError');return;}last=0;globalThis.cancelAnimationFrame?.(frame);frame=requestAnimationFrame(animatePreview);}
+ function resetScroll(){ui.dialog.scrollTop=0;ui.root.querySelector('.layout').scrollTop=0}
  function ensureUI(){if(ui)return;host=document.createElement('div');host.dataset.kazemachiWardrobe='';const root=host.attachShadow({mode:'open'});const css=document.createElement('style');css.textContent=style;root.append(css);const dialog=document.createElement('dialog');dialog.innerHTML=`<header><small data-word="tag"></small><h2 data-word="title"></h2><p data-word="caption"></p></header><div class="layout"><div class="preview-col"><div class="preview"><span class="stamp">KAZEMACHI / FITTING</span><canvas aria-label="3D avatar preview"></canvas><p class="hint" data-word="drag"></p></div><div class="actions motion"></div><button type="button" class="quick" data-word="shortcut"></button></div><div><section class="section"><h3 data-word="preset"></h3><div class="cards"></div><div class="coat-row"><label class="colour"><span data-word="color"></span><input type="color" aria-label="Avatar colour"></label><div class="dyes" hidden></div></div><div class="badge"></div></section><section class="section"><h3 data-word="local"></h3><label class="file"><span data-word="choose"></span><input type="file" accept=".glb,.vrm,model/gltf-binary"></label><div class="extras"><button type="button" data-word="sample"></button><button type="button" data-word="pilot"></button><button type="button" data-word="download"></button><button type="button" data-word="vrmFile"></button></div><p class="muted" data-word="format"></p><div class="subactions"><button type="button" data-word="return"></button><button type="button" data-word="turn"></button><button type="button" class="forget" data-word="forget"></button></div></section><p class="privacy" data-word="privacy"></p><div class="status" role="status" aria-live="polite"></div></div></div><div class="footer"><button type="button" data-word="close"></button><button type="button" data-word="use"></button></div>`;root.append(dialog);(document.getElementById?.('walking')||document.body).append(host);
   const find=s=>root.querySelector(s);ui={root,dialog,dyes:find('.dyes'),quick:find('.quick'),go:find('[data-word=use]'),try:find('[data-word=sample]'),pilot:find('[data-word=pilot]'),vrm:find('[data-word=vrmFile]'),save:find('[data-word=download]'),canvas:find('canvas'),status:find('.status'),badge:find('.badge'),color:find('input[type=color]'),choose:find('input[type=file]'),fileLabel:find('.file'),restore:find('[data-word=return]'),turn:find('[data-word=turn]'),forget:find('[data-word=forget]')};
-  for(const p of PRESETS){const b=document.createElement('button');b.type='button';b.className='card';b.dataset.preset=p.id;const s=document.createElement('span');s.className='swatch';s.style.background=p.color;const n=document.createElement('span');n.className='name';b.append(s,n);b.onclick=()=>{setPreset(p.id);if(ui.dialog.clientWidth<740)ui.dialog.scrollTop=0;};find('.cards').append(b);}
+  for(const p of PRESETS){const b=document.createElement('button');b.type='button';b.className='card';b.dataset.preset=p.id;const s=document.createElement('span');s.className='swatch';s.style.background=p.color;const n=document.createElement('span');n.className='name';b.append(s,n);b.onclick=()=>{setPreset(p.id);if(ui.dialog.clientWidth<740)resetScroll();};find('.cards').append(b);}
   for(const id of ['idle','walk','fly','wave','dance']){const b=document.createElement('button');b.type='button';b.dataset.word=id;b.setAttribute('aria-pressed',String(id==='idle'));b.onclick=()=>{previewMode=['idle','walk','fly'].includes(id)?id:'idle';previewEmote=['wave','dance'].includes(id)?id:null;for(const x of find('.motion').children)x.setAttribute('aria-pressed',String(x===b));};find('.motion').append(b);}
   ui.quick.onclick=()=>ui.choose.click();ui.go.onclick=()=>{close();depart?.();};
   async function chooseSample(name){
@@ -125,7 +194,7 @@ export function createWardrobe({language=()=>document.documentElement.lang||'ja'
   try{
    const sampleFile=name==='kohaku'?await pilotFile():fumiFile()
    if(rev!==generation||disposed||forgetPending)return
-   if(await importFile(sampleFile,name))ui.dialog.scrollTop=0
+   if(await importFile(sampleFile,name))resetScroll()
   }catch{if(rev===generation&&!disposed)status('error','error')}
  }
  function saveSample(file){
@@ -151,10 +220,10 @@ export function createWardrobe({language=()=>document.documentElement.lang||'ja'
    onChange({...getProfile(),source,isLocal:true})
   }
   void persist()
- };ui.choose.onchange=()=>{const f=ui.choose.files?.[0];ui.choose.value='';if(f)void importFile(f).then(ok=>{if(ok)ui.dialog.scrollTop=0;});};ui.restore.onclick=()=>void restoreLocal();ui.forget.onclick=()=>void forget();ui.turn.onclick=()=>{turn=(turn+Math.PI/2)%(2*Math.PI);avatar.setTurn?.(turn);syncPreview();void persist();};find('[data-word=close]').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',()=>{globalThis.cancelAnimationFrame?.(frame);last=0;onStatus({...getState(),message:''});});
+ };ui.choose.onchange=()=>{const f=ui.choose.files?.[0];ui.choose.value='';if(f)void importFile(f).then(ok=>{if(ok)resetScroll();});};ui.restore.onclick=()=>void restoreLocal();ui.forget.onclick=()=>void forget();ui.turn.onclick=()=>{turn=(turn+Math.PI/2)%(2*Math.PI);avatar.setTurn?.(turn);syncPreview();void persist();};find('[data-word=close]').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',()=>{globalThis.cancelAnimationFrame?.(frame);last=0;onStatus({...getState(),message:''});});
   let pointer=null,x=0;ui.canvas.addEventListener('pointerdown',e=>{pointer=e.pointerId;x=e.clientX;ui.canvas.setPointerCapture(pointer)});ui.canvas.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;previewYaw+=(e.clientX-x)*.012;x=e.clientX;});ui.canvas.addEventListener('pointerup',()=>{pointer=null});ui.canvas.addEventListener('pointercancel',()=>{pointer=null});refresh();
  }
- function open(){if(disposed)return;ensureUI();refresh();if(!ui.dialog.open){previousFocus=document.activeElement;ui.dialog.showModal();ui.root.querySelector('[data-word=close]').focus({preventScroll:true});ui.dialog.scrollTop=0;onStatus({...getState(),message:''});startPreview();}}
+ function open(){if(disposed)return;ensureUI();refresh();if(!ui.dialog.open){previousFocus=document.activeElement;ui.dialog.showModal();ui.root.querySelector('[data-word=close]').focus({preventScroll:true});resetScroll();onStatus({...getState(),message:''});startPreview();}}
  function close(){if(!ui?.dialog.open)return;ui.dialog.close();globalThis.cancelAnimationFrame?.(frame);previousFocus?.focus?.();}
  const initialGeneration=generation;
  const ready=(async()=>{try{store=await wardrobeStore();if(disposed){store.close();return;}const record=await store.read();persistent=true;if(generation!==initialGeneration||disposed)return;if(record?.version===1){profile=cleanProfile(record.profile);turn=Number.isFinite(record.turn)?record.turn%(2*Math.PI):0;if(record.buffer instanceof ArrayBuffer&&record.buffer.byteLength<=LIMITS.file){savedBuffer=record.buffer;sampleName=['fumi','kohaku'].includes(record.sampleName)?record.sampleName:'';if(record.active==='local'){const next=await decode(savedBuffer,initialGeneration);if(next){swap(next,'local');status('ready','restored');return;}}}swap(createPresetAvatar(profile),'preset');}status('ready','ready');}catch{if(!disposed)status(store?'error':'ready',store?'error':'memory');}})();

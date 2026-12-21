@@ -86,7 +86,8 @@ export function album(ctx,player,notes,switchTo,portSignal=()=>{},throughGlass=(
   const panel=p?'<div class="sky-spool" role="group" aria-label="'+say('映写機の十二コマ','The twelve plates')+'">'+Array.from({length:12},(_,i)=>'<button data-yo="frame-'+i+'" aria-label="'+say('第'+(i+1)+'コマ','Frame '+(i+1))+'"><b></b></button>').join('')+'</div>':''
   const choose=[24,23,467].map((id,i)=>{
    const l=[[ '天文台','Observatory'],['花の映写機','Flower reel'],['果樹園','Orchard']][i]
-   return '<button type="button" data-yo="view-'+id+'" aria-pressed="'+(id===town)+'"><small>'+fmt(id)+'</small>'+say(...l)+'</button>'
+   const full=say(...l),compact=say(l[0],['Dome','Reel','Pears'][i])
+   return '<button type="button" data-yo="view-'+id+'" aria-pressed="'+(id===town)+'" aria-label="'+full+'"><small>'+fmt(id)+'</small><span class="sky-full">'+full+'</span><span class="sky-short">'+compact+'</span></button>'
   }).join('')
   const left=btn('view-previous','left',say('前の街','Previous town'),'',true)
   const right=btn('view-next','right',say('次の街','Next town'),'',true)

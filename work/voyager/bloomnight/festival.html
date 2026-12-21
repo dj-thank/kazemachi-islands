@@ -5,18 +5,23 @@
  <h1 id="yo-name">風待ち群島</h1><p class="yo-sub" id="yo-epithet">空に咲く夜</p>
  <p id="yo-lead"></p>
  <div class="yo-choice"><button type="button" data-yo="start" class="yo-gold">散歩を始める</button>
- <button type="button" data-yo="free">自分で歩く</button></div><small id="yo-guidehint"></small>
+ <button type="button" data-yo="free">自分で歩く</button>
+ <button type="button" id="hm-fly" data-yo="local-fly"></button>
+ <button type="button" id="hm-pick" data-yo="light" aria-haspopup="dialog"></button>
+ <button type="button" id="hm-find" data-yo="places" aria-haspopup="dialog"></button></div>
+ <nav id="hm-quick"></nav><small id="yo-guidehint"></small>
  <button id="yo-onair" type="button" data-yo="radio"></button>
  </div>
 </section>
 <div id="yo-path" hidden><div><span id="yo-idx"></span><span id="yo-act"></span></div><span id="yo-line"></span><i></i></div>
 <div id="yo-hud" hidden></div>
+<nav id="hm-dock" hidden></nav><div id="hm-coach" hidden></div>
 <div id="yo-address" hidden></div>
 <div id="yo-breeze" hidden></div>
 <div id="yo-note" hidden role="status" aria-live="polite"></div>
 <div id="yo-end" hidden></div>
 <dialog id="yo-panel" aria-labelledby="yo-title">
- <section id="yo-inner"><header id="yo-panelhead"><div class="yo-headtxt"><small id="yo-topic"></small><h2 id="yo-title">夜市</h2></div>
+ <section id="yo-inner"><header id="yo-panelhead"><button type="button" id="hm-back" data-yo="hm-back" hidden></button><div class="yo-headtxt"><small id="yo-topic"></small><h2 id="yo-title">夜市</h2></div>
  <button type="button" id="yo-hide" data-yo="close" aria-label="閉じる">×</button></header>
  <nav id="yo-tabs"></nav>
  <div id="yo-page"></div></section>
