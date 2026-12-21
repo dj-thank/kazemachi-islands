@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {crowdWardrobe,PRESETS} from '../wardrobe/avatars.mjs'
+import {distantTravellers} from './distant.mjs'
+import {renderBudget,useRig} from './crowd.mjs'
 import {nickname,tagFor} from './nickname.mjs'
 import {viewProfile,signals} from './protocol.mjs'
 import {garland,placeFriends,signpost} from './gathering.mjs'
@@ -129,7 +131,30 @@ export function promenade(wardrobe,release,readName=()=>null){
  const compass=skyCompass(release,say)
  const group=new T.Group(),medal=medallion(),air=climate(),post=kite(),sun=shadow(),tmp=new T.Object3D()
  group.name='Travellers · local metres'
- const queue=[],wings=airmail(),flock=formation(),company=crowdWardrobe()
+ const queue=[],wings=airmail(),flock=formation(),company=crowdWardrobe(),distant=distantTravellers()
+ group.add(distant.group)
+ // The anchor survives LOD changes so the passenger never teleports. Rent
+ // an animated rig only on the first frame that actually needs it.
+ function traveller(id,look,color){
+  const anchor=new T.Group(),phase=(parseInt(id.slice(-3),16)||0)/1011
+  let model=null
+  function dispose(){model?.dispose();model=null}
+  return {group:anchor,dispose,get full(){return !!model},
+   update(dt,motion){
+    if(!model){
+     model=company.take(viewProfile([,,,,,,look,color]),phase)
+     anchor.add(model.group)
+    }
+    model.update(dt,motion)
+   }}
+ }
+ function lowDetail(o,yes){
+  o.simple=yes
+  if(!yes)return
+  o.actor.dispose()
+  if(o.wings){o.wings.dispose();o.wings=null}
+  if(o.badge){o.badge.drop();o.badge=null;o.displayName=null}
+ }
  let warmed=false
  function prepare(prelight,renderer,cam,scene){
   if(warmed||!scene||!cam||!renderer)return
@@ -193,8 +218,8 @@ export function promenade(wardrobe,release,readName=()=>null){
    let o=walkers.get(id)
    if(o&&o.code!==code){drop(o);walkers.delete(id);o=null}
    if(!o){
-    const actor=company.take(viewProfile([,,,,,,look,color]),(parseInt(id.slice(-3),16)||0)/1011)
-    o={id,actor,code,mode,point:V(),place:V(),spawn:true,turn:0,signal:0,shadow:shadow(),beacon:new T.Mesh(new T.OctahedronGeometry(.089),new T.MeshBasicMaterial({color:0x8dfff0}))}
+    const actor=traveller(id,look,color)
+    o={id,actor,code,color,mode,point:V(),place:V(),spawn:true,turn:0,signal:0,shadow:shadow(),beacon:new T.Mesh(new T.OctahedronGeometry(.089),new T.MeshBasicMaterial({color:0x8dfff0}))}
     actor.group.position.set(x/100,y/100,z/100);actor.group.rotation.y=PI-yaw/100
     group.add(actor.group,o.shadow,o.beacon);walkers.set(id,o)
    }
@@ -304,7 +329,9 @@ export function promenade(wardrobe,release,readName=()=>null){
   fitting.start(p,(x,z,y)=>a.level.ground(x,z,y))
   string.tick(performance.now(),lite,a.reduced)
   if(a.air)string.group.visible=false
-  let labels=0
+  let labels=0,models=0
+  const tier=a.options?.crowdLevel||0,cap=renderBudget(tier,lite)
+  distant.begin()
   if(queue.length)flock.begin(a,group,area)
   for(const o of queue){
    const g=o.actor.group
@@ -324,8 +351,15 @@ export function promenade(wardrobe,release,readName=()=>null){
      }
     }
    }
+   const signal=o.signal&&performance.now()-o.since<4900?o.signal:0
    if(a.air||o.mode>=3){
+    const range=flock.separation(remote)
+    lowDetail(o,models>=cap||!useRig(range,o.actor.full,lite,tier,true))
     flock.frame(a,group,o,remote,targetYaw,targetMode,t,dt)
+    if(g.visible){
+     if(o.simple)distant.draw(g,o.color,targetMode,t,o.turn,signal,a.reduced)
+     else models++
+    }
     continue
    }
    if(o.wings)o.wings.group.visible=false
@@ -334,6 +368,7 @@ export function promenade(wardrobe,release,readName=()=>null){
    remote=fitting.fit(o,remote,targetMode)
    if(!remote){g.visible=o.beacon.visible=o.shadow.visible=false;continue}
    const d=hypot(p.x-remote.x,p.z-remote.z)
+   lowDetail(o,models>=cap||!useRig(d,o.actor.full,lite,tier))
    const h=d<64&&!a.air&&o.mode<3?a.level.ground(remote.x,remote.z,remote.y):null
    g.visible=h!=null&&d>.72&&Math.abs(h-remote.y)<1.65&&!cutsView(p,remote,follow,distance)
    o.shadow.visible=o.beacon.visible=g.visible
@@ -345,9 +380,14 @@ export function promenade(wardrobe,release,readName=()=>null){
    if(floor==null||Math.abs(floor-h)>.7){g.position.copy(remote);floor=h}
    if(targetMode!==2)g.position.y=floor
    if(cutsView(p,g.position,follow,distance)){g.visible=o.beacon.visible=o.shadow.visible=false;continue}
-   const signal=o.signal&&performance.now()-o.since<4900?o.signal:0
    if(signal&&o.slot&&targetMode===0)targetYaw=Math.atan2(p.x-remote.x,p.z-remote.z)
    g.rotation.y=turn(g.rotation.y,targetYaw,k)
+   if(o.simple){
+    o.shadow.visible=o.beacon.visible=false
+    distant.draw(g,o.color,targetMode,t,o.turn,signal,a.reduced)
+    continue
+   }
+   models++
    o.actor.update(dt,{mode:targetMode===1?'walk':'idle',speed:.74,emote:signals[signal]})
    if(d<14&&labels<(lite?3:5)){
     if(!o.badge){
@@ -364,6 +404,7 @@ export function promenade(wardrobe,release,readName=()=>null){
    o.beacon.rotation.y=t*1.1;o.beacon.scale.setScalar(signal?1.63:o.friend?1.2:.74)
    o.beacon.material.color.setHex(o.friend?0xffca54:signal?colours[signal]:0x87f8f0)
   }
+  distant.end()
   medal.disc.visible=!!point&&!a.air
   if(point&&!a.air)medal.update(t,a.reduced)
   air.drops.visible=!!weather&&!a.air&&!a.reduced
@@ -381,5 +422,5 @@ export function promenade(wardrobe,release,readName=()=>null){
   }
   compass.tick(a,group,queue,post,tmp)
  }
- return {attach,prepare,zone,face:compass.press,render,camera,peers,near,road,postLight,find:p=>signpost(p,walkers),reply:(p,q,n)=>string.begin(p,q,n),get following(){return follow},get actors(){return walkers.size},hide(){compass.hide();group.visible=false;follow=false;stage=false}}
+ return {attach,prepare,zone,face:compass.press,render,camera,peers,near,road,postLight,find:p=>signpost(p,walkers),reply:(p,q,n)=>string.begin(p,q,n),get following(){return follow},get actors(){return walkers.size},get distant(){return distant.count},hide(){compass.hide();group.visible=false;follow=false;stage=false}}
 }

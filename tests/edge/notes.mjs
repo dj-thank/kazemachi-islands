@@ -22,7 +22,7 @@ const people=Array.from({length:n},(_,i)=>({ticket:randomTicket(),pose:[53,i,0,0
 try{
  const origin=(await service.ready).origin
  const db=await service.getD1Database('DB')
- for(const file of ['0000_tide','0001_short_notes']){
+ for(const file of ['0000_tide','0001_short_notes','0002_note_pacing']){
   for(const stmt of readFileSync(resolve(dir,'drizzle/'+file+'.sql'),'utf8').split('--> statement-breakpoint'))await db.prepare(stmt.trim()).run()
  }
  async function post(path,data,status=200){

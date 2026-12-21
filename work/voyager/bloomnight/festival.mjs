@@ -1,5 +1,6 @@
 import {frameSize,cameraImage} from './display-area.mjs'
 import {palm,mountHandheld} from './handheld.mjs'
+import {crowdPace} from './tide/crowd.mjs'
 import {sharedSky} from './tide/index.mjs'
 import {platformCabinet} from './air-kiosk.mjs'
 import {postOffice} from './air-post.mjs'
@@ -52,7 +53,21 @@ export function celebration(api){
  ctx.festival=book
  let sampleCount=0,warmup=0,slow=0,autoLite=preference('walk.lite',null)===null
  $('footLite').addEventListener('change',()=>{autoLite=false})
+ const crowd=crowdPace(matchMedia('(pointer:coarse)').matches||navigator.deviceMemory<=4)
+ let previousFrame=0
  function improvePace(dt){
+   if(active&&!document.hidden&&!scene&&!panel.open){
+    const current=performance.now(),here=tide.radio.state.here
+    const tier=crowd.tune(here,(current-previousFrame)/1000)
+    previousFrame=current
+    const opts=actual().options
+    if((opts.crowdLevel||0)!==tier){
+     opts.crowdLevel=tier
+     hud.dataset.crowd=String(tier)
+     api.resize()
+    }
+    if(tier||here>=4){sampleCount=slow=0;return}
+   }else previousFrame=0
    if(!autoLite||menu.prefs.lite||!active||document.hidden||!(dt>0))return
    // Long background/restore events and the first few shader links do not
    // change anyone’s settings. A user selection always has precedence.

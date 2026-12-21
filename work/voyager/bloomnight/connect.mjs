@@ -182,7 +182,8 @@ export function amend(key,src,prod){
  if(key==='first-person'){
   s="import {fitCamera} from 'islands:display-area'\nimport {enTown} from 'islands:postmarks'\n"+s
   patch("(site.id<0?level.name(point.x,point.z):site.title)+' に着地しました'","(inEnglish?'Landed · '+enTown(site.id+1):(site.id<0?level.name(point.x,point.z):site.title)+' に着地しました')")
-  patch('  renderer.setPixelRatio(lensScale)','  if(fitCamera(renderer,w,h,lensScale))return\n  renderer.setPixelRatio(lensScale)')
+  patch('  renderer.setPixelRatio(lensScale)','  lensScale*=options.crowdLevel===2?(p.lite?.86:.72):options.crowdLevel===1?(p.lite?.94:.88):1\n  if(fitCamera(renderer,w,h,lensScale))return\n  renderer.setPixelRatio(lensScale)')
+  patch('options.lite=prefs.lite;', 'options.lite=prefs.lite||options.crowdLevel===2;')
   patch("msg('自由飛行　·　F で近くの街に着地')","msg(input==='touch'?'「着地」で近くの街へ':'自由飛行　·　F で近くの街に着地')")
   patch("$('footMessage').textContent=t;","$('footMessage').textContent=journeyLabel(t);")
   patch("$('footDest').textContent=next.label","$('footDest').textContent=journeyLabel(next.label)")

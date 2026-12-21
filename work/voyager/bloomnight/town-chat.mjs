@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import {cleanNote,cooldown,echoWindow} from './tide/note.mjs'
 import {nameEditor,visitorLabel} from './traveller-list.mjs'
 import {say as tr} from './language.mjs'
 const muted=new Set()
@@ -18,7 +19,8 @@ export function chitChat({t,content,radio,el,call,browse}){
  const expl=el('small','',tr('同じ街の人に公開。1人1件、2分間表示。個人情報や連絡先は書かないでね。','Visible in town for 2 minutes. One per person. Keep personal details private.'))
  const syncName=nameEditor({content,radio,el,call,local,mine,browse})
  content.append(header,log,form,status,expl)
- let closed=false,own=mine,until=0,pending=false
+ let closed=false,own=mine,until=0,pending=false,echo='',lastSent=0,limited=false
+ field.addEventListener('input',()=>{if(!pending)status.dataset.busy='0'})
  const lines=new Map()
  function draw(){
   if(closed)return
@@ -52,7 +54,7 @@ export function chitChat({t,content,radio,el,call,browse}){
   count.textContent=local?'':tr('この街 ','Here ')+s.here+tr('人　全体 ',' · Online ')+s.world
   button.disabled=pending||!ready||Date.now()<until
   if(!ready)status.textContent=radio.enabled?tr('この街に接続中…','Connecting…'):tr('オンラインを有効にしてください。','Go online to chat.')
-  else if(status.dataset.busy!=='1')status.textContent=Date.now()<until?tr('送信しました。次の送信まで ','Sent. Wait ')+Math.ceil((until-Date.now())/1000)+'s':tr('72文字まで。最後の12人分が見えます。','Up to 72 characters. Latest 12 visitors.')
+  else if(status.dataset.busy!=='1')status.textContent=Date.now()<until?(limited?tr('連投を防ぐため、あと ','Please wait '):tr('送信しました。次の送信まで ','Sent. Wait '))+Math.ceil((until-Date.now())/1000)+'s':tr('72文字まで。最後の12人分が見えます。','Up to 72 characters. Latest 12 visitors.')
   draw()
  }
  const stop=offline?null:radio.subscribe(t,(list,sender)=>{
@@ -65,18 +67,27 @@ export function chitChat({t,content,radio,el,call,browse}){
  form.addEventListener('submit',async e=>{
   e.preventDefault()
   if(button.disabled||pending||closed)return
-  const body=field.value.normalize('NFKC').trim().replace(/ +/g,' ')
+  const clean=cleanNote(field.value)
   status.dataset.busy='1'
-  if(!body||Array.from(body).length>72||/[\p{Cc}\p{Cf}<>]|(?:https?:|www\.|[\w-]+\.[a-z]{2,}\b|@|(?:\d[\s().+-]*){8})/iu.test(body)){
-   status.textContent=tr('リンク・連絡先を含まない短い文を入れてね。','Enter a short note without links or contact details.');return
+  if(!clean){
+   status.textContent=tr('リンク・連絡先や文字の繰り返しを避けてね。','Avoid links, contact details and repeated characters.');return
   }
+  if(clean.key===echo&&Date.now()-lastSent<echoWindow){
+   status.textContent=tr('同じ文は45秒あけてね。別の文は送れます。','Wait 45 seconds before repeating a note. You can send a different one.');return
+  }
+  const body=clean.text
   pending=true;button.disabled=true
   try{
    const item=local?{sender:mine,at:Date.now(),text:body,nick:radio.state.nick}:await radio.sendNote(t,body)
    if(closed)return
    ch?.postMessage(item);own=item.sender;receive(item)
-   field.value='';status.dataset.busy='0';until=Date.now()+6000
-  }catch{status.textContent=tr('届きませんでした。連投を避け、少し待ってね。','Not delivered. Wait before repeating a note.')}
+   echo=clean.key;lastSent=Date.now();limited=false
+   field.value='';status.dataset.busy='0';until=lastSent+cooldown
+  }catch(error){
+   if(error.status===429){
+    limited=true;until=Date.now()+Math.min(echoWindow,Math.max(1000,error.delay||cooldown));status.dataset.busy='0'
+   }else status.textContent=tr('届いたか確認できません。送信前に会話を確認してね。','Delivery unconfirmed. Check the chat before resending.')
+  }
   finally{pending=false;tick()}
  })
  tick()

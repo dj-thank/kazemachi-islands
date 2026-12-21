@@ -44,6 +44,7 @@ try{
  if(!origin.startsWith('http://127.0.0.1:'))throw Error('Unexpected host')
  const db=await service.getD1Database('DB')
  const migration=readFileSync(resolve(dir,'drizzle/0000_tide.sql'),'utf-8').split('--> statement-breakpoint').map(x=>x.trim())
+ for(const file of ['0001_short_notes','0002_note_pacing'])migration.push(...readFileSync(resolve(dir,'drizzle/'+file+'.sql'),'utf8').split('--> statement-breakpoint').map(x=>x.trim()))
  for(const stmt of migration)await db.prepare(stmt).run()
  async function get(path){
   const res=await fetch(origin+'/api/tide/'+path)
@@ -71,7 +72,7 @@ try{
    r.end(raw)
   })
  }
- const cap=await get('info');assert(cap.hosted&&!cap.signedIn&&!cap.socket&&cap.online);console.log('edge ready',cap)
+ const cap=await get('info');assert(cap.hosted&&!cap.signedIn&&cap.socket&&cap.stream==="town-v1"&&cap.online);console.log('edge ready',cap)
  const period=n<100?1300:4050
  async function ramp(group,task,duration=period){
   const start=performance.now(),todo=[]

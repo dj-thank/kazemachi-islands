@@ -74,6 +74,7 @@ for(const [name,digest] of Object.entries(assets)){
 }
 copyFileSync(resolve(root,'drizzle/0000_tide.sql'),resolve(out,'drizzle/0000_tide.sql'))
 copyFileSync(resolve(root,'drizzle/0001_short_notes.sql'),resolve(out,'drizzle/0001_short_notes.sql'))
+copyFileSync(resolve(root,'drizzle/0002_note_pacing.sql'),resolve(out,'drizzle/0002_note_pacing.sql'))
 const bundle=await build({
  absWorkingDir:root,entryPoints:['harbour/worker.mjs'],bundle:true,write:false,format:'esm',platform:'browser',target:'es2022',
  define:{KZ_SITES_IDENTITY:hosted?'true':'false'},minify:false,legalComments:'none',metafile:true

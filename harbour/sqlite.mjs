@@ -20,6 +20,10 @@ export function openBook(file=':memory:'){
   const migration=readFileSync(new URL('../drizzle/0001_short_notes.sql',import.meta.url),'utf8')
   store.exec('BEGIN IMMEDIATE;'+migration+'PRAGMA user_version=3; COMMIT;')
  }
+ if(revision<4){
+  const migration=readFileSync(new URL('../drizzle/0002_note_pacing.sql',import.meta.url),'utf8')
+  store.exec('BEGIN IMMEDIATE;'+migration+'PRAGMA user_version=4; COMMIT;')
+ }
  const cache=new Map()
  function prepare(sql){
   let s=cache.get(sql);if(!s){s=store.prepare(sql);cache.set(sql,s)}

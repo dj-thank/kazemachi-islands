@@ -51,11 +51,12 @@
 
 ## つながり方と保存期間
 
-タイトル画面の接続切替か「旅じたく」の「ほかの旅人と出会う」で、ひとり旅に切り替えられます。ウェブ版は初期設定でオンラインです。参加すると街の番号、位置と向き、動作、基本の姿と色、定型の合図を共有します。五軒通りの案内図から「名前・チャット」を開くと、同じ街でひとことを交換できます。愛称は16文字以内で、このブラウザに保存します。空欄で匿名に戻ります。オンライン中の愛称、滞在する街、接続番号は全体の名簿に載ります。愛称は本人確認には使えません。同じ名前の旅人は # の後の8桁で見分けられます。「旅人を探す」で名前・番号・街を検索し、訪ねる街を選んでください。表示するのは同じ街の近くの旅人から最大16人です。発言は72文字以内、1人1件、直近12人分を2分間表示します。「隠す」は今のページ内で有効です。期限切れの発言は新しい投稿時に順次削除します。連絡先や個人情報は書かないでください。通信断中もひとりで歩けます。混雑で満員になると時計に再接続までの秒数が表示され、そのまま遊びながら24〜32秒後にもう一度入場を試みます。
+タイトル画面の接続切替か「旅じたく」の「ほかの旅人と出会う」で、ひとり旅に切り替えられます。ウェブ版は初期設定でオンラインです。参加すると街の番号、位置と向き、動作、基本の姿と色、定型の合図を共有します。五軒通りの案内図から「名前・チャット」を開くと、同じ街でひとことを交換できます。愛称は16文字以内で、このブラウザに保存します。空欄で匿名に戻ります。オンライン中の愛称、滞在する街、接続番号は全体の名簿に載ります。愛称は本人確認には使えません。同じ名前の旅人は # の後の8桁で見分けられます。「旅人を探す」で名前・番号・街を検索し、訪ねる街を選んでください。表示するのは同じ街の近くの旅人から最大16人です。発言は72文字以内、1人1件、直近12人分を2分間表示します。「隠す」は今のページ内で有効です。送信間隔は6秒、同じ文の再送は45秒です。空白や記号だけの変更、文字の過剰な繰り返しや、複数人による同じ長文の連投も抑えます。期限が切れた発言は投稿時や在席更新時に順次削除します。連絡先や個人情報は書かないでください。通信断中もひとりで歩けます。混雑で満員になると時計に再接続までの秒数が表示され、そのまま遊びながら24〜32秒後にもう一度入場を試みます。
 
 | 項目 | サーバーに残す内容 |
 | --- | --- |
 | 在席 | タブごとの一時識別子のハッシュと最新の位置・短い移動経路。最後の受信から39秒後に人数と表示から除外します。 |
+| 街のひとこと | 接続のハッシュ、街、時刻、本文と連投判定用の印。印は日替わりの投稿者ハッシュと、空白や記号を除いた本文のハッシュです。投稿者の判定には、ログイン中はサイト内の利用者番号、ゲストはブラウザ内の参加番号を使います。 |
 | 待ち合わせ | 参加中の在席レコードに切符のハッシュを紐付けます。参加用の番号はリンク末尾にあり、参加時にサーバーへ送ります。旅券やアバターには含めません。 |
 | 催しの灯り | 日付、街、日ごとに変わる参加識別子のハッシュ、点灯時刻。同じ日、同じ街では一度だけ数えます。 |
 | 星鯨号 | 航海番号、その便だけの参加識別子のハッシュ、船に届いた順番と時刻。同じ便への再送は元の順番を返します。 |
@@ -64,6 +65,13 @@
 期限切れの在席、3日前より古い日付の灯り、前便より前の乗船記録は、その後の位置更新に合わせて少量ずつ整理します。表示上の期限切れと実際の削除時刻には差があります。端末の保存領域を消したゲストは別の旅人になります。
 
 空では離陸した街から現在の空域へ在席を移します。地上の保存地点は着地まで変わりません。混雑時の立ち位置と、同じ航路を飛ぶ仲間の表示位置は、視界が重ならないよう各端末で調整します。通信の遅れや街の切替で仲間が一時的に見えないことがあります。
+
+## 混雑した街では
+
+- 大環港と500の街を別々の部屋として扱います。街を移ると、移動先の在席確認を終えてから新しい部屋の配信を受けます。近くの最大16人に待ち合わせ相手を優先して含めます。名簿は開いたときだけ読み込みます。
+- Worker では街ごとに位置の並べ替えと保存待ちの行列を共有します。動きをまとめて書き込み、別の Worker や HTTP から参加した人の位置と発言は共有の D1 から取り込みます。データベースは全街で1つです。別の処理環境から届く更新には間隔があります。
+- 近くの人は細部まで動かし、遠くの人は色や姿勢を残した軽い立体でまとめて描きます。街の人数と直近の描画時間に応じ、表示解像度と同時に細かく動かす人数を2段階で下げます。混雑が解消すると元の設定に戻ります。
+- 接続できない場合は HTTP で位置と会話を更新します。通信が途切れた直後は送信済みか分からない場合があるので、発言を自動再送しません。
 
 ## サーバーを動かす
 
@@ -76,12 +84,12 @@
 | `npm run serve` | Node.js、SQLite と WebSocket。周辺の変化を秒間最大6回送り、滞留した古いフレームは送りません。HTTP にも対応しています。 |
 | `npm run portable` | `dist/portable` に必要なファイルをまとめます。`node server.mjs --memory` では在席や灯りも終了時に消えます。 |
 | `npm run edge` | `dist/edge/client` に静的ファイル、`server/index.js` に Worker、`drizzle` に初期 SQL を出力します。接続先を設定したり公開したりする処理はありません。 |
-| ChatGPT Sites | 静的ファイルと同一オリジンの Worker、D1。HTTP で短い移動経路を交換し、端末で動きを補います。本人用の旅券はこの環境だけで有効です。 |
+| ChatGPT Sites | 静的ファイルと同一オリジンの Worker、D1。入場後は WebSocket で街の動きとチャットを配信します。接続できない場合は HTTP に切り替えます。本人用の旅券はこの環境だけで有効です。 |
 | `npm run offline` | ビルド済み HTML に全録音を内蔵します。通信のない一人用です。 |
 
 Node で在席や灯りを再起動後も保存するときは、書き込み可能な専用 SQLite ファイルを `KAZEMACHI_DB` に指定します。既定はメモリ内です。`PORT` と `KAZEMACHI_HOST` で待ち受け先を変更できます。`KAZEMACHI_HTTP_ONLY=1` は HTTP のみで確認する設定です。音声工房は常にループバックです。
 
-外部配信には HTTPS と同一オリジンを使い、API をキャッシュ対象から外します。Node では WebSocket の転送と Host の保持が必要です。一般向け Worker では `wrangler.json` のサンプル ID を自分の D1 に差し替え、`DB` のバインドと [初期 SQL](drizzle/0000_tide.sql) を適用します。通常ビルドは転送されたユーザー識別ヘッダーを信用しません。続けて [街のチャット用 SQL](drizzle/0001_short_notes.sql) も適用してください。署名済みアカウントの入口を備えた Sites 用ビルドを一般のサーバーへ転用しないでください。
+外部配信には HTTPS と同一オリジンを使い、API をキャッシュ対象から外します。Node では WebSocket の転送と Host の保持が必要です。一般向け Worker では `wrangler.json` のサンプル ID を自分の D1 に差し替え、`DB` のバインドと [初期 SQL](drizzle/0000_tide.sql) を適用します。通常ビルドは転送されたユーザー識別ヘッダーを信用しません。続けて [街のチャット用 SQL](drizzle/0001_short_notes.sql)、[連投防止用 SQL](drizzle/0002_note_pacing.sql) を番号順に各1回適用してください。署名済みアカウントの入口を備えた Sites 用ビルドを一般のサーバーへ転用しないでください。
 
 ## 同時接続を再現する
 
@@ -112,10 +120,10 @@ Open the [wardrobe](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=ward
 
 In **Now → Meet up**, create a 30-minute ticket. Share it privately. Everyone who joins with that link can see the current towns of other participants and a count for each town. Choose **Join this trip** to participate or **Not now** to keep walking. Your companions have a gold star. In **Towns → Party**, choose **Join party** to meet in another town. Press **F** in the plaza, pick the same destination and fly together. Tap **Send birds** when your wings are close. **Leave party** ends your own participation. The original link stays valid until it expires.
 
-On the lane map, open **Name & chat**. Use up to 16 characters for your public nickname. Leave it empty to go back to a guest name. This browser remembers the nickname. Online travellers can use **Find travellers** to search the directory by name, session tag or town. The tag next to a name can change on reconnection. Names are not verified. Share no personal information. Each visitor can show one note of up to 72 characters for two minutes in the same town. The latest twelve are visible. You can mute a sender for the current page. Expired rows are removed in batches as new notes arrive.
+On the lane map, open **Name & chat**. Use up to 16 characters for your public nickname. Leave it empty to go back to a guest name. This browser remembers the nickname. Online travellers can use **Find travellers** to search the directory by name, session tag or town. The tag next to a name can change on reconnection. Names are not verified. Share no personal information. Each visitor can show one note of up to 72 characters for two minutes in the same town. The latest twelve are visible. You can mute a sender for the current page. Wait six seconds between notes and 45 seconds before repeating one. Rate checks use a daily hash of your site or browser ID and a normalized text hash. Expired notes and these hashes are removed in batches during posts and presence updates.
 
 Online mode shares your nickname, town, session tag, position, direction, movements, costume, colour and preset gestures. Up to 16 travellers from the same town appear nearby. Select Solo to opt out. Presence drops out of the live count after 39 seconds without an update. Expired entries are swept in batches as other players visit.
 
 Your latest safe stop and progress stay on your device. Export the pass from Journal before changing devices. On the hosted Site you can sign in and explicitly back up a private copy, merge it on another device or delete it. Local models stay out of the pass. The single-file edition works entirely offline.
 
-The standalone server uses Node, SQLite and WebSocket. The hosted edition uses HTTP and D1. The [load tests](docs/LOAD-TESTS.md) run only on loopback. They measure simulated clients and do not establish live Internet capacity.
+The standalone server uses Node, SQLite and WebSocket. The Worker uses a WebSocket per active visitor with town-specific updates and an HTTP fallback. The towns share D1. Distant travellers use instanced geometry. Busy streets temporarily reduce rendering resolution without altering saved preferences. The [load tests](docs/LOAD-TESTS.md) run only on loopback. They measure simulated clients and do not establish live Internet capacity.

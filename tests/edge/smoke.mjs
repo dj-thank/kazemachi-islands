@@ -23,7 +23,7 @@ async function validate(hosted){
   const {origin}=await local.ready
   assert(origin.startsWith('http://127.0.0.1:'))
   const db=await local.getD1Database('DB')
-  for(const f of ['0000_tide','0001_short_notes'])for(const line of read('drizzle/'+f+'.sql').toString('utf8').split('--> statement-breakpoint'))await db.prepare(line.trim()).run()
+  for(const f of ['0000_tide','0001_short_notes','0002_note_pacing'])for(const line of read('drizzle/'+f+'.sql').toString('utf8').split('--> statement-breakpoint'))await db.prepare(line.trim()).run()
   assert.equal(sha(readFileSync(resolve(root,'風待ち群島_空に咲く夜.html'))),page.sha)
   assert(read('client/index.html').length<25*1024*1024)
   for(const f of ['index.html','audio/s000.mp3','audio/s500.mp3','Fumi.glb','THREE-LICENSE.txt']){
@@ -42,7 +42,7 @@ async function validate(hosted){
   }
   const info=await send('info')
   assert.equal(info.hosted,hosted)
-  assert(!info.signedIn&&info.online&&!info.socket&&info.places===501)
+  assert(!info.signedIn&&info.online&&info.socket&&info.stream==="town-v1"&&info.places===501)
   assert.equal((await send('info',200,'GET',null,'A')).signedIn,hosted)
   const guests=[randomTicket(),randomTicket()]
   for(const [i,ticket] of guests.entries()){

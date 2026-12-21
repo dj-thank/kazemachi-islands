@@ -21,7 +21,7 @@ const page=read(game),contract=JSON.parse(read('dist/build.json'))
 assert.equal(sum(page),contract.sha)
 assert(page.includes('/api/tide/')&&!page.includes('__yoDebug')&&!page.includes('/voice-info'))
 put(game,page)
-for(const file of ['dist/Fumi.glb','dist/THREE-LICENSE.txt','drizzle/0000_tide.sql','atelier/recordings.json','LICENSE','ASSETS.md','THIRD_PARTY/CC0-1.0.txt','THIRD_PARTY/ws-LICENSE.txt','THIRD_PARTY/esbuild-LICENSE.txt','THIRD_PARTY/three-LICENSE.txt'])put(file,read(file))
+for(const file of ['dist/Fumi.glb','dist/THREE-LICENSE.txt','drizzle/0000_tide.sql','drizzle/0001_short_notes.sql','drizzle/0002_note_pacing.sql','atelier/recordings.json','LICENSE','ASSETS.md','THIRD_PARTY/CC0-1.0.txt','THIRD_PARTY/ws-LICENSE.txt','THIRD_PARTY/esbuild-LICENSE.txt','THIRD_PARTY/three-LICENSE.txt'])put(file,read(file))
 const list=JSON.parse(read('atelier/recordings.json'))
 assert.equal(Object.keys(list).length,2517)
 for(const [key,digest] of Object.entries(list)){

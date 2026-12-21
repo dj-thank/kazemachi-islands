@@ -86,13 +86,40 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
   if(epoch!==seq||!Array.isArray(r.list))throw Error('offline')
   return {me:r.id,list:r.list.filter(a=>Array.isArray(a)&&/^[a-f0-9]{12}$/.test(a[0])&&isTown(a[1])&&nickname(a[2])!==null)}
  }
+ let watchTown=-1,stream=false,postId=0,waitingPost=null,failures=0
+ function watch(){
+  if(!stream||!connected||live?.readyState!==1||pose?.[0]!==watchTown)return
+  live.send(JSON.stringify({town:watchTown,watch:reader?.t===watchTown}))
+ }
+ function subscribed(){
+  return stream&&connected&&live?.readyState===1&&watchTown===pose?.[0]
+ }
+ function settlePost(message){
+  const pending=waitingPost
+  if(!pending)return
+  waitingPost=null;clearTimeout(pending.timer)
+  if(message?.status===200&&message.town===pending.town)pending.resolve(message)
+  else pending.reject(Object.assign(Error('not delivered'),{status:message?.status,delay:message?.delay||0,reason:message?.reason}))
+ }
+ function detach(){
+  const ws=live
+  live=null;stream=false;connected=false;watchTown=-1;lastPose=''
+  settlePost();ws?.close()
+ }
  function subscribe(t,fn){
-  const watch={t,fn};reader=watch;pulseAt=0
-  return ()=>{if(reader===watch)reader=null}
+  const slot={t,fn};reader=slot
+  if(subscribed())watch()
+  else pulseAt=0
+  return ()=>{if(reader===slot){reader=null;watch()}}
  }
  async function sendNote(t,body){
-  if(!active||!cap?.chat||pose?.[0]!==t||reader?.t!==t)throw Error('offline')
-  const m=await get('note',{ticket,town:t,body})
+  if(!active||!cap?.chat||pose?.[0]!==t||reader?.t!==t||waitingPost)throw Error('offline')
+  // A timed-out send may already have arrived. Never replay it over HTTP.
+  const m=subscribed()?await new Promise((resolve,reject)=>{
+   const post=++postId
+   waitingPost={post,town:t,resolve,reject,timer:setTimeout(()=>settlePost(),7800)}
+   try{live.send(JSON.stringify({post,town:t,body,artist}))}catch{settlePost()}
+  }):await get('note',{ticket,artist,town:t,body})
   return {sender:m.sender,text:m.text,at:m.now}
  }
  function redraw(){onUpdate?.(state)}
@@ -102,8 +129,8 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
   state.world=m.world;state.here=m.here
   if(!fast){
    if(/^[a-f0-9]{12}$/.test(m.id))state.me=m.id
-   state.tags=m.tags||{}
   }
+  if(m.tags&&typeof m.tags==='object')state.tags=m.tags
   if(!fast&&reader?.t===m.town&&Array.isArray(m.notes))reader.fn(m.notes,m.id)
   if(!fast&&ribbon)state.stops=cleanStops(m.stops)
   if(m.lights)shine(m)
@@ -155,28 +182,50 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
   finally{updating=false;redraw()}
  }
  function dial(){
-  // Only a successful admission can be upgraded. A full street keeps its
-  // advertised retry time even after a socket closes or the camera moves.
-  if(!cap?.socket||!active||live||!pose||!heartbeat||Date.now()<connectAt||Date.now()<fullUntil)return
-  const url=new URL(apiRoot+'live',location.href)
+  if(!cap?.socket||!active||live||!pose||!heartbeat||state.town!==pose[0]||Date.now()<connectAt||Date.now()<fullUntil)return
+  const url=new URL(apiRoot+'live',location.href),town=pose[0]
   url.protocol=location.protocol==='https:'?'wss:':'ws:'
   connectAt=Date.now()+15000
   try{
    const ws=new WebSocket(url)
    live=ws;lastLive=Date.now()
-   ws.onopen=()=>{if(ws===live&&pose)ws.send(JSON.stringify({ticket,pose}))}
+   ws.onopen=()=>{
+    if(ws===live&&pose&&pose[0]===town)ws.send(JSON.stringify({ticket,pose,watch:reader?.t===town}))
+    else ws.close()
+   }
    ws.onmessage=e=>{
-    if(live!==ws||!active||typeof e.data!=='string'||e.data.length>5000)return
+    if(live!==ws||!active||typeof e.data!=='string'||e.data.length>6200||pose?.[0]!==town)return
     try{
      const m=JSON.parse(e.data);lastLive=Date.now()
-     if(m.ready){connected=true;set('live');connectAt=0;return}
+     if(m.ready){
+      if(m.id&&state.me&&m.id!==state.me){ws.close();return}
+      stream=m.stream==='town-v1';watchTown=town;connected=true
+      set('live');connectAt=0;failures=0
+      if(stream)watch()
+      return
+     }
+     if(m.town!==town)return
+     if(m.ack){
+      if(m.ack===waitingPost?.post)settlePost(m)
+      return
+     }
+     if(Array.isArray(m.notes)){
+      if(stream&&reader?.t===town&&m.id===state.me)reader.fn(m.notes.slice(0,12),m.id)
+      return
+     }
+     if(stream)m.world=Math.max(state.world,m.here)
      accept(m,true)
     }catch{}
    }
    ws.onclose=()=>{
     if(ws!==live)return
-    live=null;connected=false;connectAt=Math.max(Date.now()+3200,connectAt);pulseAt=0
-    if(active)set('linking')
+    const wasLive=connected
+    detach()
+    // A proxy without upgrade support keeps working over the regular service.
+    const delay=wasLive?3200:Math.min(180000,15000*2**Math.min(4,failures++))
+    connectAt=Date.now()+delay+Math.random()*2200
+    pulseAt=Date.now()+Math.random()*720
+    if(active)set(heartbeat?'linked':'linking')
    }
    ws.onerror=()=>ws.close()
   }catch{live=null}
@@ -193,9 +242,9 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
   const trace=connected||!samples.length?undefined:samples.filter(x=>x[0]<start&&x[0]>=start-11500).slice(-17).map(x=>[x[0]-start,...x.slice(1)])
   const trail=trace?.some(p=>p[5]!==0||p[1]!==pose[1]||p[3]!==pose[3]||p[4]!==pose[4])?trace:undefined
   const code=ribbon
-  const subscribed=reader?.t===here&&cap.chat===1
-  if(subscribed)pulseAt=start+3700+Math.random()*850
-  const data={ticket,pose,live:connected,trail,ribbon:code||undefined,notes:subscribed||undefined,tags:cap.aliases===1||undefined,nick:state.nick||undefined}
+  const reading=reader?.t===here&&cap.chat===1&&!subscribed()
+  if(reading)pulseAt=start+(state.here>90?5100:3300)+Math.random()*900
+  const data={ticket,pose,live:connected,trail,ribbon:code||undefined,notes:reading||undefined,tags:cap.aliases===1&&!subscribed()||undefined,nick:state.nick||undefined}
   busy=retryConnection(()=>get('pulse',data),()=>active&&own===seq&&pose?.[0]===here).then(m=>{
    if(own!==seq||here!==pose?.[0]||code!==ribbon)return false
    syncClock(m.now,start);errorCount=0;heartbeat=Date.now();samples=samples.filter(p=>p[0]>=start-150);accept(m,false)
@@ -204,7 +253,7 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
    if(own!==seq)return false
    if(e.waiting){
     fullUntil=pulseAt=Date.now()+24000+Math.random()*8000
-    const ws=live;live=null;connected=false;ws?.close()
+    detach()
     heartbeat=seenAt=0;state.world=state.here=0;state.town=-1
     state.mapLoaded=false;state.seats.clear();samples=[]
     onPeers([],false);set('full')
@@ -224,7 +273,7 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
   seenAt=0;samples=[];sampled=0;nextSignal=0;signalledAt=0
   active=false;seq++;busy=null;connected=false;lastTown=-1;pose=null;lastPose='';heartbeat=0;errorCount=0
   ticket=randomTicket()
-  const ws=live;live=null;ws?.close()
+  detach();connectAt=0;failures=0
   state.me='';state.tags={};state.town=-1;state.world=0;state.here=0;state.lights=0;state.lit=0;state.stops=[]
   onPeers([],false)
   set(enabled&&http?(cap?'ready':'offline'):'solo')
@@ -258,6 +307,8 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
   }
   if(!cap){if(n>=infoAt)void info();return}
   if(p[0]!==lastTown){
+   if(live){detach();connectAt=0}
+   state.tags={}
    lastTown=p[0];pulseAt=0;samples=[];sampled=0;state.town=-1;state.here=0;state.lit=0;state.lights=0;onPeers([],false);redraw()
   }
   if(!connected&&n-sampled>=360){
@@ -266,9 +317,12 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
    sampled=n
    if((p[5]===1||p[5]===3)&&n-lastPush>=5300&&state.status!=='full'&&!errorCount)pulseAt=0
   }
-  if(live&&n-lastLive>12200)live.close()
+  if(live&&n-lastLive>12200){
+   detach();connectAt=n+12000+Math.random()*5000;pulseAt=0
+   set('linked')
+  }
   dial()
-  if(connected&&live?.readyState===1&&n-lastHello>=160){
+  if(connected&&live?.readyState===1&&n-lastHello>=(state.here>80?305:state.here>24?225:160)){
    const raw=JSON.stringify(p)
    if(lastPose!==raw||n-lastHello>5600){
     if(live.bufferedAmount<4096){live.send(raw);lastHello=n;lastPose=raw}

@@ -154,7 +154,7 @@ export function formation(){
     if(target.distanceTo(delta)<f*.97)return clear(o)
    }
    slots.push(target.x,target.y,target.z)
-   if(!o.wings){o.wings=airmail();group.add(o.wings.group)}
+   if(!o.simple&&!o.wings){o.wings=airmail();group.add(o.wings.group)}
   }else{
    if(d<2.48)return clear(o)
    if(same){
@@ -176,15 +176,15 @@ export function formation(){
   const signal=o.signal&&performance.now()-o.since<4900?o.signal:0
   body.visible=true
   o.shadow.visible=false
-  o.actor.update(dt,{mode:fly?'fly':mode===1?'walk':'idle',speed:.76,emote:signals[signal]})
-  if(fly)o.wings.mount(body,t+o.turn,a.reduced,narrow)
+  if(!o.simple)o.actor.update(dt,{mode:fly?'fly':mode===1?'walk':'idle',speed:.76,emote:signals[signal]})
+  if(fly&&!o.simple)o.wings.mount(body,t+o.turn,a.reduced,narrow)
   else if(o.wings)o.wings.group.visible=false
   const beacon=o.beacon
-  beacon.visible=true
+  beacon.visible=!o.simple
   beacon.position.copy(body.position).y+=2.07*body.scale.x
   beacon.scale.setScalar((signal?1.77:o.friend?1.25:.78)*body.scale.x)
   beacon.rotation.y=a.reduced?0:t*1.28
   beacon.material.color.setHex(o.friend?0xffc64d:signal?0xffa680:0x70f9f5)
  }
- return {begin,frame,clear}
+ return {begin,frame,clear,separation:point=>eye.distanceTo(point)*s}
 }
