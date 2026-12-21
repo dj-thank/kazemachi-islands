@@ -46,7 +46,9 @@ function model(b,m,pitch){
  return triangles
 }
 const deck=0xffebc7,deep=0x1e4269,orange=0xffae42
+import {foundations} from './sky-contours.mjs'
 export function farCentre(b,site,city,level){
+ foundations(b,site.id,1)
  const {d}=site,core=level.pads[0],marks=city.children.filter(m=>m.isMesh&&re.test(m.name))
  const hero=d.id<50||d.id===466
  let triangles=0
@@ -119,6 +121,7 @@ export function silhouette(site,city,level,material){
   }
  }
  const d=site.d,core=level.pads[0],hero=site.id<50||site.id===466
+ foundations(b,site.id,0)
  for(let [i,p] of level.pads.entries()){
    const {x,y,z,r}=p,facets=i===0?10:7
    cone(x,y-.05,z,r,.071,deck,facets)

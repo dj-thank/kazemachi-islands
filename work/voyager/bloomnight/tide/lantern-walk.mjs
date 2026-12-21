@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {crowdWardrobe,PRESETS} from '../wardrobe/avatars.mjs'
+import {nickname,tagFor} from './nickname.mjs'
 import {viewProfile,signals} from './protocol.mjs'
 import {garland,placeFriends,signpost} from './gathering.mjs'
 import {postRoad} from './post-road.mjs'
@@ -107,7 +108,24 @@ function kite(){
  m.frustumCulled=false;m.name='Letter migration'
  return m
 }
-export function promenade(wardrobe,release){
+function nameplate(){
+ const canvas=document.createElement('canvas');canvas.width=384;canvas.height=80
+ const ctx=canvas.getContext('2d')
+ const map=new T.CanvasTexture(canvas)
+ map.colorSpace=T.SRGBColorSpace;map.generateMipmaps=false;map.minFilter=T.LinearFilter
+ const sprite=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthWrite:false,toneMapped:false}))
+ sprite.renderOrder=6
+ function set(text){
+  ctx.clearRect(0,0,384,80)
+  ctx.fillStyle='rgba(10,44,56,.92)';ctx.beginPath();ctx.roundRect(2,2,380,76,28);ctx.fill()
+  ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.fillStyle='#fff6d7';ctx.font='bold 32px system-ui,sans-serif';ctx.fillText(text||say('旅人','Visitor'),192,25,346)
+  ctx.fillStyle='#9cf5e5';ctx.font='bold 22px monospace';ctx.fillText(tagFor(sprite.userData.peer),192,58)
+  map.needsUpdate=true
+ }
+ return {sprite,set,drop(){sprite.removeFromParent();sprite.material.dispose();map.dispose()}}
+}
+export function promenade(wardrobe,release,readName=()=>null){
  const compass=skyCompass(release,say)
  const group=new T.Group(),medal=medallion(),air=climate(),post=kite(),sun=shadow(),tmp=new T.Object3D()
  group.name='Travellers · local metres'
@@ -155,6 +173,7 @@ export function promenade(wardrobe,release){
  group.add(self,sun,medal.disc,air.drops,post)
  let entry=null,point=null,distance=0,town=-1,area=-1,follow=false,stage=false
  function drop(o){
+  o.badge?.drop()
   o.wings?.dispose()
   o.actor.group.removeFromParent();o.actor.dispose()
   o.shadow.removeFromParent();o.shadow.geometry.dispose();o.shadow.material.dispose()
@@ -175,7 +194,7 @@ export function promenade(wardrobe,release){
    if(o&&o.code!==code){drop(o);walkers.delete(id);o=null}
    if(!o){
     const actor=company.take(viewProfile([,,,,,,look,color]),(parseInt(id.slice(-3),16)||0)/1011)
-    o={actor,code,mode,point:V(),place:V(),spawn:true,turn:0,signal:0,shadow:shadow(),beacon:new T.Mesh(new T.OctahedronGeometry(.089),new T.MeshBasicMaterial({color:0x8dfff0}))}
+    o={id,actor,code,mode,point:V(),place:V(),spawn:true,turn:0,signal:0,shadow:shadow(),beacon:new T.Mesh(new T.OctahedronGeometry(.089),new T.MeshBasicMaterial({color:0x8dfff0}))}
     actor.group.position.set(x/100,y/100,z/100);actor.group.rotation.y=PI-yaw/100
     group.add(actor.group,o.shadow,o.beacon);walkers.set(id,o)
    }
@@ -285,9 +304,11 @@ export function promenade(wardrobe,release){
   fitting.start(p,(x,z,y)=>a.level.ground(x,z,y))
   string.tick(performance.now(),lite,a.reduced)
   if(a.air)string.group.visible=false
+  let labels=0
   if(queue.length)flock.begin(a,group,area)
   for(const o of queue){
    const g=o.actor.group
+   if(o.badge)o.badge.sprite.visible=false
    let remote=o.point,targetYaw=o.turn,targetMode=o.mode
    if(o.trace){
     const u=performance.now(),r=o.trace
@@ -328,6 +349,16 @@ export function promenade(wardrobe,release){
    if(signal&&o.slot&&targetMode===0)targetYaw=Math.atan2(p.x-remote.x,p.z-remote.z)
    g.rotation.y=turn(g.rotation.y,targetYaw,k)
    o.actor.update(dt,{mode:targetMode===1?'walk':'idle',speed:.74,emote:signals[signal]})
+   if(d<14&&labels<(lite?3:5)){
+    if(!o.badge){
+     o.badge=nameplate();o.badge.sprite.userData.peer=o.id;group.add(o.badge.sprite)
+    }
+    const raw=readName(o.id)||''
+    if(o.displayName!==raw){o.displayName=raw;o.badge.set(nickname(raw))}
+    const badge=o.badge.sprite,width=min(3.45,1.42+d*.146)
+    badge.visible=true;badge.position.copy(g.position);badge.position.y+=2.68
+    badge.scale.set(width,width/4.8,1);labels++
+   }
    o.shadow.position.set(g.position.x,floor+.012,g.position.z)
    o.beacon.position.copy(g.position).y+=2.05+(a.reduced?0:.054*sin(t*3+o.turn))
    o.beacon.rotation.y=t*1.1;o.beacon.scale.setScalar(signal?1.63:o.friend?1.2:.74)

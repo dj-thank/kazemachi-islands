@@ -102,7 +102,7 @@ export function portPaths(){
 export function townPaths(d,city){
  const id=d.id,pads=[],paths=[],walls=[],points=[],stages=[],places=[],spirals=[],discs=[]
  const place=shortName[id]||d.name
- let monument=null
+ let market=null,monument=null
  const disc=(x,y,z,r,street)=>pads.push({x,y,z,r,street})
  const circle=(x,z,r,y,high=3)=>walls.push({x,z,r,y,high})
  const box=(x,z,w,l,a,y,h=3)=>walls.push({x,z,w,l,s:sin(a),c:cos(a),y,high:h})
@@ -110,7 +110,15 @@ export function townPaths(d,city){
  city.updateMatrixWorld(true)
  for(const m of city.children){
   const {x,y,z}=m.position,o=m.userData,n=m.name,a=m.rotation.y,k=m.scale.x
-  if(n==='atoll'){if(!o.outlying)disc(x,y,z,k,o.street);continue}
+  if(n==='atoll'){
+   if(!o.outlying)disc(x,y,z,k,o.street)
+   if(o.bazaar){
+    market=o.bazaar
+    for(const w of market.bounds)if(w.y<y+2)box(w.x,w.z,w.hw+.14,w.hd+.14,w.a,w.y,w.h)
+   }
+   if(o.street==='旅の工芸広場')circle(x,z,3.21,y,9.6)
+   continue
+  }
   if(n==='ground'||n==='cascade'||n==='ribbon')continue
   if(/^h_\d{3}$/.test(n)&&!o.motion&&o.sculpture!=null&&abs(x)<.01&&abs(z+9)<.01){
    monument=footprint(m.geometry);continue
@@ -327,7 +335,7 @@ export function townPaths(d,city){
   return best
  }
  const allPoints=[...points,...places]
- return {id,pads,paths,walls,points,places,ground,spawn,name:(x,z)=>pads.find(p=>p.street&&sq(p.x-x)+sq(p.z-z)<p.r**2)?.street||place,interact}
+ return {id,market,pads,paths,walls,points,places,ground,spawn,name:(x,z)=>pads.find(p=>p.street&&sq(p.x-x)+sq(p.z-z)<p.r**2)?.street||place,interact}
 }
 
 export function walker(level,key){

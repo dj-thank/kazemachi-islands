@@ -20,6 +20,20 @@ export function batchFolio(root){
   visit(town)
   for(const [material,list]of batches){
    const chunks=list.map(o=>o.geometry.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inverse,o.matrixWorld)))
+   // A page can mix tiny float ornaments with packed masonry on phones.
+   // Normalize its private clones to a common storage type before merging.
+   for(const key of ['color','normal']){
+    if(!chunks.some(g=>g.attributes[key]?.normalized))continue
+    for(const g of chunks){
+     const a=g.attributes[key]
+     if(!a||a.normalized)continue
+     const sign=key==='normal'
+     const data=sign?new Int8Array(a.array.length):new Uint8Array(a.array.length)
+     const scale=sign?127:255
+     for(let i=0;i<data.length;i++)data[i]=Math.round(Math.max(sign?-1:0,Math.min(1,a.array[i]))*scale)
+     g.setAttribute(key,new T.BufferAttribute(data,a.itemSize,true))
+    }
+   }
    const geometry=mergeGeometries(chunks,false)
    if(!geometry){for(const q of chunks)q.dispose();continue}
    const mesh=new T.Mesh(geometry,material);mesh.name='Batched folded masonry';mesh.castShadow=mesh.receiveShadow=true

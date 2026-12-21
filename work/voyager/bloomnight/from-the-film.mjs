@@ -30,8 +30,18 @@ export const reelStops=[
  return {first,id,plate,town,entry,ja,en,hint,help,timestamp,stop:String(town).padStart(3,'0'),n:i+1}
 })
 export const fromFilm=key=>reelStops.find(s=>s.id===key)||null
+import {circuit,districts,kindAt} from './sky-contours.mjs'
 export function invitation(){
  try{const u=new URL(location.href)
+ if(!u.hash&&u.searchParams.get('visit')==='lane'){
+  const v=Number(u.searchParams.get('town')),town=Number.isInteger(v)&&v>=1&&v<=500?v:53
+  return {entry:'avenue',town,timestamp:'№ '+String(town).padStart(3,'0'),ja:'五軒通りを歩こう',en:'Five Shops Lane',hint:'正面の店で街の仕事を体験。両脇の四軒にも立ち寄れます。',help:'Try the town trade at the far end, then visit the four shops along the lane.'}
+ }
+ if(!u.hash&&u.searchParams.get('visit')==='skyline'){
+  const v=Number(u.searchParams.get('town')),town=Number.isInteger(v)&&v>=1&&v<=500?v:circuit[0]
+  const [ja,en]=districts[kindAt(town-1)]||['はじまりの島々','Founding islands']
+  return {entry:'vista',town,timestamp:'№ '+String(town).padStart(3,'0'),ja:(circuit.includes(town)?'空の十景・':'旅の手帖・')+ja,en:'Sky tour · '+en,hint:'左右で巡り、気になる街へ降りてみよう。',help:'Use the arrows to travel. Walk into any town.'}
+ }
  if(!u.hash&&u.searchParams.get('visit')==='whale'){
   return {entry:'whale',timestamp:'✧',ja:'空の郵便船、星鯨号が寄港中。',en:'The Star Whale is in port.',hint:'六分ごとに次の街へ。鯨のボタンで灯りを贈ろう。',help:'A new port every six minutes. Tap the whale to send a light.'}
  }

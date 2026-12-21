@@ -63,6 +63,27 @@ export function orchestraBus(sound){
    if(!begin())return
    for(let i=0;i<song.length;i++)bell(song[i],.036+i*speed,amount,high,.38*sin(i*1.41))
  }
+ // The older festival score uses scale degrees 0–7. The workshops and
+ // the walking games instead pass semitones relative to middle C.
+ function chromatic(song,speed=.245,amount=.67){
+   if(!begin())return
+   for(let i=0;i<song.length;i++){
+    const n=song[i]
+    if(!Number.isFinite(n)||n< -36||n>48)continue
+    const frequency=440*2**((n-9)/12)
+    bell(0,.036+i*speed,amount,frequency/pitch[0],.38*sin(i*1.41))
+   }
+ }
+ function playCard(record){
+   if(!begin())return null
+   const c=bus.ctx,buffer=c.createBuffer(2,record.size,record.rate)
+   for(let ch=0;ch<2;ch++)buffer.copyToChannel(record.channels[ch],ch)
+   const source=c.createBufferSource(),gain=c.createGain()
+   source.buffer=buffer;source.connect(gain);gain.gain.value=.645;gain.connect(stream)
+   source.onended=()=>{source.disconnect();gain.disconnect()}
+   source.start(c.currentTime+.008)
+   return ()=>{gain.gain.setTargetAtTime(.00001,c.currentTime,.009);source.stop(c.currentTime+.058)}
+ }
  function foley(id,amt=1,p=0){
    if(!begin())return
    const t=time()+.009,v=amt
@@ -212,5 +233,5 @@ export function orchestraBus(sound){
      for(const o of waves)try{o.stop(now+.113)}catch{}
    }}
  }
- return {bell,phrase,hit,foley,flute,celesta,begin,enable:()=>sound.unlock(),get live(){return bus?.ctx.state},get events(){return tally}}
+ return {bell,phrase,chromatic,playCard,hit,foley,flute,celesta,begin,enable:()=>sound.unlock(),get live(){return bus?.ctx.state},get events(){return tally}}
 }

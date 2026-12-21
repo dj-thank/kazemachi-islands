@@ -41,12 +41,13 @@ export function sharedSky({api,book,postOffice,notes,notice,path,scene,special,l
  const walk=promenade(wardrobe,()=>{
   emote=3;expires=performance.now()+4700
   radio.changing();notes.hit('good')
- }),observe=airspace()
+ },id=>radio?.state.tags[id]),observe=airspace()
  function flare(n=1){
   flash=Math.max(flash,n%3===0?3:1)
   if(!env.state().reduced)notes.hit('good')
  }
  radio=createRadio({enabled:o.online,onPeers:walk.peers,onSpark:flare,onUpdate:()=>{}})
+ ctx.laneRadio=radio
  const play=createAlmanac({now:radio.now,language:lang,onComplete:async(receipt,event)=>{
   const t=receipt.townId
   const old=relay(radio.now(),t).awarded

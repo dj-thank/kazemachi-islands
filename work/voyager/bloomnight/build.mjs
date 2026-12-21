@@ -89,7 +89,7 @@ const joiner={name:'festival',setup(b){
  })
 }}
 function save(html){
- const css=['night.css','shops.css','wayfinding.css','little-band.css','star-chart.css','rack.css','one-reply.css','glass.css','sky-mail.css','ticket.css','island-album.css','star-platform.css','milk-run.css','air-post.css','tide/folio.css','handheld.css'].map(n=>read(resolve(here,n))).join('\n')
+ const css=['night.css','shops.css','wayfinding.css','little-band.css','star-chart.css','rack.css','one-reply.css','glass.css','sky-mail.css','ticket.css','island-album.css','star-platform.css','milk-run.css','air-post.css','tide/folio.css','handheld.css','craft-visit.css','street-visit.css'].map(n=>read(resolve(here,n))).join('\n')
  let newPage=departure(walk.finish(html,target)
  .replace('<title>風待ち群島　｜　おはよう、ご近所さん</title>','<title>風待ち群島　空に咲く夜 ｜ Kazemachi Islands</title>')
  .replace('width=device-width,initial-scale=1"','width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"')
@@ -127,7 +127,7 @@ const {binary}=await makeKohaku()
 write(resolve(target,'Kohaku.vrm'),Buffer.from(binary))
 definitions.KZ_KOHAKU=gzipSync(Buffer.from(binary),{level:9}).toString('base64')
 process.chdir(studio)
-const {outputFiles,metafile}=await bundle({absWorkingDir:studio,plugins:[joiner],define:Object.fromEntries(Object.entries(definitions).map(([k,v])=>[k,JSON.stringify(v)])),entryPoints:['viewer.mjs'],bundle:true,minify:true,format:'iife',write:false,target:'es2022',legalComments:'inline',metafile:true})
+const {outputFiles,metafile}=await bundle({absWorkingDir:studio,plugins:[joiner],define:Object.fromEntries(Object.entries(definitions).map(([k,v])=>[k,JSON.stringify(v)])),entryPoints:['viewer.mjs'],bundle:true,minify:true,charset:'utf8',format:'iife',write:false,target:'es2022',legalComments:'inline',metafile:true})
 const css=['panels','ports','fifty','voyage','pier','wind','plaza','on-foot','sky-hud','sky-life','metro'].map(n=>read(resolve(studio,n+'.css'))).join('\n')
 const panels=['panels','ports','fifty','pier','on-foot'].map(n=>read(resolve(studio,n+'.html'))).join('\n')
 const html=read(resolve(studio,'viewer.html')).replace('/*PANELS*/',css).replace('<!--PANELS-->',panels).replace('<!--BUNDLE-->',()=>'<script>'+outputFiles[0].text.replaceAll('</script','<\\/script')+'</script>')

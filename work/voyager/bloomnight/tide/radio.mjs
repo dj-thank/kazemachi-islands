@@ -1,3 +1,4 @@
+import {nickname} from './nickname.mjs'
 import {cleanStops,remaining} from './ribbon.mjs'
 import {voyageAt,validCargo} from './voyage.mjs'
 import {retryConnection} from './resilience.mjs'
@@ -65,11 +66,45 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
    return await r.json()
   }finally{clearTimeout(id)}
  }
+ const labelKey='kazemachi.traveller.name.v1'
+ state.nick='';state.me='';state.tags={}
+ try{state.nick=nickname(localStorage.getItem(labelKey))||''}catch{}
+ let reader=null
+ function rename(value){
+  const nick=nickname(value)
+  if(nick===null)return false
+  state.nick=nick
+  try{localStorage.setItem(labelKey,nick)}catch{}
+  pulseAt=0
+  redraw()
+  return true
+ }
+ async function visitors(){
+  if(!active||!cap?.aliases)throw Error('unavailable')
+  const epoch=seq
+  const r=await get('visitors',{ticket})
+  if(epoch!==seq||!Array.isArray(r.list))throw Error('offline')
+  return {me:r.id,list:r.list.filter(a=>Array.isArray(a)&&/^[a-f0-9]{12}$/.test(a[0])&&isTown(a[1])&&nickname(a[2])!==null)}
+ }
+ function subscribe(t,fn){
+  const watch={t,fn};reader=watch;pulseAt=0
+  return ()=>{if(reader===watch)reader=null}
+ }
+ async function sendNote(t,body){
+  if(!active||!cap?.chat||pose?.[0]!==t||reader?.t!==t)throw Error('offline')
+  const m=await get('note',{ticket,town:t,body})
+  return {sender:m.sender,text:m.text,at:m.now}
+ }
  function redraw(){onUpdate?.(state)}
  const set=x=>{if(state.status!==x){state.status=x;redraw()}}
  function accept(m,fast){
   if(!active||m.town!==pose?.[0]||!int(m.world,0,1e7)||!int(m.here,0,m.world))return
   state.world=m.world;state.here=m.here
+  if(!fast){
+   if(/^[a-f0-9]{12}$/.test(m.id))state.me=m.id
+   state.tags=m.tags||{}
+  }
+  if(!fast&&reader?.t===m.town&&Array.isArray(m.notes))reader.fn(m.notes,m.id)
   if(!fast&&ribbon)state.stops=cleanStops(m.stops)
   if(m.lights)shine(m)
   countLights(m.cargo)
@@ -106,7 +141,7 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
    syncClock(v.now,start)
    misses=0;infoAt=Date.now()+30000
    if(!cap){pulseAt=0;errorCount=0}
-   cap=v;state.supportsTickets=v.ribbons===1;state.hosting=!!v.hosted;state.signedIn=!!v.signedIn
+   cap=v;state.hasNotes=v.chat===1;state.supportsTickets=v.ribbons===1;state.hosting=!!v.hosted;state.signedIn=!!v.signedIn
    if(enabled)set(active?'linking':'ready')
   }catch(e){
    // Loading a busy 3D town may outlast the first handshake. Spread retries
@@ -158,7 +193,9 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
   const trace=connected||!samples.length?undefined:samples.filter(x=>x[0]<start&&x[0]>=start-11500).slice(-17).map(x=>[x[0]-start,...x.slice(1)])
   const trail=trace?.some(p=>p[5]!==0||p[1]!==pose[1]||p[3]!==pose[3]||p[4]!==pose[4])?trace:undefined
   const code=ribbon
-  const data={ticket,pose,live:connected,trail,ribbon:code||undefined}
+  const subscribed=reader?.t===here&&cap.chat===1
+  if(subscribed)pulseAt=start+3700+Math.random()*850
+  const data={ticket,pose,live:connected,trail,ribbon:code||undefined,notes:subscribed||undefined,tags:cap.aliases===1||undefined,nick:state.nick||undefined}
   busy=retryConnection(()=>get('pulse',data),()=>active&&own===seq&&pose?.[0]===here).then(m=>{
    if(own!==seq||here!==pose?.[0]||code!==ribbon)return false
    syncClock(m.now,start);errorCount=0;heartbeat=Date.now();samples=samples.filter(p=>p[0]>=start-150);accept(m,false)
@@ -188,7 +225,7 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
   active=false;seq++;busy=null;connected=false;lastTown=-1;pose=null;lastPose='';heartbeat=0;errorCount=0
   ticket=randomTicket()
   const ws=live;live=null;ws?.close()
-  state.town=-1;state.world=0;state.here=0;state.lights=0;state.lit=0;state.stops=[]
+  state.me='';state.tags={};state.town=-1;state.world=0;state.here=0;state.lights=0;state.lit=0;state.stops=[]
   onPeers([],false)
   set(enabled&&http?(cap?'ready':'offline'):'solo')
   if(http&&cap){
@@ -309,5 +346,5 @@ export function createRadio({onUpdate,onPeers,onSpark,enabled}){
  addEventListener('pagehide',leave)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else{pulseAt=0;connectAt=0}})
  addEventListener('online',()=>{if(enabled){cap=null;infoAt=0;void info()}})
- return {state,attend,get ribbon(){return ribbon},waiting:()=>Math.max(0,Math.ceil((fullUntil-Date.now())/1000)),now:sync,chart,update,leave,ring,send,toggle,changing,info,get enabled(){return enabled&&http},get available(){return http},journal:(body,method)=>get('journal',body,method)}
+ return {state,rename,visitors,subscribe,sendNote,attend,get ribbon(){return ribbon},waiting:()=>Math.max(0,Math.ceil((fullUntil-Date.now())/1000)),now:sync,chart,update,leave,ring,send,toggle,changing,info,get enabled(){return enabled&&http},get available(){return http},journal:(body,method)=>get('journal',body,method)}
 }

@@ -1,4 +1,4 @@
-// Only these small integers cross the water. Names, files, addresses and chat never do.
+// Only these small integers cross the water. Text is separate and requires an explicit send.
 export const apiRoot='/api/tide/', limit=16, presets=['courier','cloud','star','fumi','kohaku']
 export const motion={still:0,walk:1,jump:2,flight:3,rail:4}
 export const signals=['','wave','dance','light','bow']

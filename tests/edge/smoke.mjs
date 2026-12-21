@@ -23,8 +23,9 @@ async function validate(hosted){
   const {origin}=await local.ready
   assert(origin.startsWith('http://127.0.0.1:'))
   const db=await local.getD1Database('DB')
-  for(const line of read('drizzle/0000_tide.sql').toString('utf8').split('--> statement-breakpoint'))await db.prepare(line.trim()).run()
-  assert.equal(sha(read('client/index.html')),page.sha)
+  for(const f of ['0000_tide','0001_short_notes'])for(const line of read('drizzle/'+f+'.sql').toString('utf8').split('--> statement-breakpoint'))await db.prepare(line.trim()).run()
+  assert.equal(sha(readFileSync(resolve(root,'風待ち群島_空に咲く夜.html'))),page.sha)
+  assert(read('client/index.html').length<25*1024*1024)
   for(const f of ['index.html','audio/s000.mp3','audio/s500.mp3','Fumi.glb','THREE-LICENSE.txt']){
    const path=f==='index.html'?'?lang=ja&visit=whale':f
    const r=await fetch(origin+'/'+path,{redirect:'error'})
@@ -49,6 +50,15 @@ async function validate(hosted){
    assert.equal(p.here,i+1);assert.equal(p.peers.length,i)
   }
   assert.deepEqual((await send('map')).seats,[[23,2,0]])
+  assert(info.chat&&info.aliases)
+  const anna=await send('pulse',200,'POST',{ticket:guests[0],nick:'花の音',pose:[23,0,0,0,0,1,0,456,0]})
+  await send('note',200,'POST',{ticket:guests[0],town:23,body:'花が咲いたよ'})
+  const ben=await send('pulse',200,'POST',{ticket:guests[1],nick:'花の音',pose:[23,1,0,0,0,1,0,456,0],notes:true,tags:true})
+  assert.notEqual(anna.id,ben.id)
+  assert.equal(ben.tags[anna.id],'花の音')
+  assert.equal(ben.notes[0].nick,'花の音')
+  assert.equal(ben.notes[0].text,'花が咲いたよ')
+  assert.equal((await send('visitors',200,'POST',{ticket:guests[1]})).list.length,2)
   const ribbon=(Math.floor(Date.now()/1000)+1600)+'.'+randomTicket()
   const lead=await send('pulse',200,'POST',{ticket:guests[0],ribbon,pose:[23,0,0,0,0,1,0,456,0]})
   const meet=await send('pulse',200,'POST',{ticket:guests[1],ribbon,pose:[23,9,0,0,0,1,0,456,0]})

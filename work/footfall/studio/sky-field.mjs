@@ -115,6 +115,7 @@ export function skyField(port,lib,base,lookout){
  root.name='一つの空';root.visible=false
  port.scene.traverse(m=>{if(m.userData.districtRanges||m.userData.skyCity!=null||m===lookout.slot)original.push(m)})
  port.scene.add(root)
+ const maxCities=typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse), (max-width:760px)').matches?4:9
  const cache=new Map(),showing=new Map(),siteOf=id=>grid.site(id)
  const make=s=>{
   const local=localCity(lib,base,s.d)
@@ -147,10 +148,10 @@ export function skyField(port,lib,base,lookout){
   // LRU. Only the private accessory meshes are disposed. Street models
   // share the library's packed geometry and remain in the catalogue.
   cache.delete(id);cache.set(id,record)
-  if(cache.size>9)for(const [k,v] of cache){
+  if(cache.size>maxCities)for(const [k,v] of cache){
    if(k===home||k===id||showing.has(k))continue
    v.life?.dispose();v.square.dispose();v.deck?.geometry.dispose();cache.delete(k)
-   if(cache.size<=9)break
+   if(cache.size<=maxCities)break
   }
   return record
  }

@@ -1,6 +1,6 @@
 // The overview and the streets share the embedded score. Wind, footfalls and
 // short navigation cues are mixed independently of the recorded music.
-import {bytes} from './soundscape.mjs'
+import {decodeClip} from './soundscape.mjs'
 import {read} from './social.mjs'
 const music=typeof TOWN_SOUNDS==='undefined'?{}:TOWN_SOUNDS.music
 const notes=[0,7,12,14,16,19,21,24,26,28,31,33,36]
@@ -17,7 +17,7 @@ export function airScore(){
   const token=++serial
   waiting=key
   try{
-   if(!cache.has(key))cache.set(key,ctx.decodeAudioData(bytes(value.base)))
+   if(!cache.has(key))cache.set(key,decodeClip(ctx,value.base))
    const data=await cache.get(key)
    if(token!==serial||!audible())return
    const src=ctx.createBufferSource(),mix=ctx.createGain(),t=ctx.currentTime

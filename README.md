@@ -4,6 +4,14 @@
 
 [星鯨号の寄港地に行く](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=whale&lang=ja)　·　[アバターを選ぶ](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=wardrobe&lang=ja)　·　[遊び方とサーバーの設計](MULTIPLAYER.md)
 
+### 五軒通りで待ち合わせ
+
+[500街の案内と遊び方](docs/five-shops.md)　·　[名前、チャット、通信の仕組み](MULTIPLAYER.md)　·　[1,000人分のローカル試験](docs/LOAD-TESTS.md)
+
+053「雲間の花市場」で待ち合わせてみてください。通りの案内図から **名前・チャット → 名前をつける** で愛称を決められます。相手が別の街にいたら **旅人を探す** で名前や番号を検索して、その街へ。オンライン中の名前と街は名簿に載ります。連絡先や本名は書かないでください。
+
+Choose a nickname in **Lane map → Name & chat**. Use **Find travellers** to locate a friend by their name or session tag. Their town is a destination you can visit. Public notes are shared in one town for two minutes. [Hosting and privacy](MULTIPLAYER.md)
+
 ![雲海に浮かぶ大環港。画面右手に空の線路、中央に金色の風車と花火。](docs/islands.jpg)
 
 午前5時5分。星降りの花市場で、ホタルは世界一小さな夜を買った。市場が朝の色に染まる前に、あの子に届けたい。

@@ -1,6 +1,6 @@
 /* The game has two older HUDs, both tied to their own camera. Keep their
    layout and focus out of the way until the normal camera is restored. */
-body.onFoot:not(.inChat)>:not(#view):not(#walking):not(#boot),body.onFoot.inChat>:not(#view):not(#walking):not(#boot):not(#social):not(#notice){display:none!important}
+body.onFoot:not(.inChat)>:not(#kz-lane):not(#kz-maker):not(#view):not(#walking):not(#boot),body.onFoot.inChat>:not(#kz-lane):not(#kz-maker):not(#view):not(#walking):not(#boot):not(#social):not(#notice){display:none!important}
 body.onFoot.inChat #walking{visibility:hidden}
 body.onFoot.inChat #view{cursor:default!important}
 body.onFoot.inChat #social:not([hidden]){position:fixed;display:flex;flex-direction:column;right:max(13px,env(safe-area-inset-right));top:max(13px,env(safe-area-inset-top));bottom:max(13px,env(safe-area-inset-bottom));overflow:auto;width:min(416px,100vw - 26px);padding:16px;max-height:none;margin:0;z-index:14;border-radius:22px;box-shadow:0 8px 38px #00233c33}

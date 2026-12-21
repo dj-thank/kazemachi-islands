@@ -51,7 +51,7 @@
 
 ## つながり方と保存期間
 
-タイトル画面の接続切替か「旅じたく」の「ほかの旅人と出会う」で、ひとり旅に切り替えられます。ウェブ版は初期設定でオンラインです。参加すると街の番号、位置と向き、動作、基本の姿と色、定型の合図を共有します。自由記述のチャットはありません。表示するのは同じ街の近くの旅人から最大16人です。通信断中もひとりで歩けます。混雑で満員になると時計に再接続までの秒数が表示され、そのまま遊びながら24〜32秒後にもう一度入場を試みます。
+タイトル画面の接続切替か「旅じたく」の「ほかの旅人と出会う」で、ひとり旅に切り替えられます。ウェブ版は初期設定でオンラインです。参加すると街の番号、位置と向き、動作、基本の姿と色、定型の合図を共有します。五軒通りの案内図から「名前・チャット」を開くと、同じ街でひとことを交換できます。愛称は16文字以内で、このブラウザに保存します。空欄で匿名に戻ります。オンライン中の愛称、滞在する街、接続番号は全体の名簿に載ります。愛称は本人確認には使えません。同じ名前の旅人は # の後の8桁で見分けられます。「旅人を探す」で名前・番号・街を検索し、訪ねる街を選んでください。表示するのは同じ街の近くの旅人から最大16人です。発言は72文字以内、1人1件、直近12人分を2分間表示します。「隠す」は今のページ内で有効です。期限切れの発言は新しい投稿時に順次削除します。連絡先や個人情報は書かないでください。通信断中もひとりで歩けます。混雑で満員になると時計に再接続までの秒数が表示され、そのまま遊びながら24〜32秒後にもう一度入場を試みます。
 
 | 項目 | サーバーに残す内容 |
 | --- | --- |
@@ -81,7 +81,7 @@
 
 Node で在席や灯りを再起動後も保存するときは、書き込み可能な専用 SQLite ファイルを `KAZEMACHI_DB` に指定します。既定はメモリ内です。`PORT` と `KAZEMACHI_HOST` で待ち受け先を変更できます。`KAZEMACHI_HTTP_ONLY=1` は HTTP のみで確認する設定です。音声工房は常にループバックです。
 
-外部配信には HTTPS と同一オリジンを使い、API をキャッシュ対象から外します。Node では WebSocket の転送と Host の保持が必要です。一般向け Worker では `wrangler.json` のサンプル ID を自分の D1 に差し替え、`DB` のバインドと [初期 SQL](drizzle/0000_tide.sql) を適用します。通常ビルドは転送されたユーザー識別ヘッダーを信用しません。署名済みアカウントの入口を備えた Sites 用ビルドを一般のサーバーへ転用しないでください。
+外部配信には HTTPS と同一オリジンを使い、API をキャッシュ対象から外します。Node では WebSocket の転送と Host の保持が必要です。一般向け Worker では `wrangler.json` のサンプル ID を自分の D1 に差し替え、`DB` のバインドと [初期 SQL](drizzle/0000_tide.sql) を適用します。通常ビルドは転送されたユーザー識別ヘッダーを信用しません。続けて [街のチャット用 SQL](drizzle/0001_short_notes.sql) も適用してください。署名済みアカウントの入口を備えた Sites 用ビルドを一般のサーバーへ転用しないでください。
 
 ## 同時接続を再現する
 
@@ -112,7 +112,9 @@ Open the [wardrobe](https://kazemachi-islands.aicatchup.chatgpt.site/?visit=ward
 
 In **Now → Meet up**, create a 30-minute ticket. Share it privately. Everyone who joins with that link can see the current towns of other participants and a count for each town. Choose **Join this trip** to participate or **Not now** to keep walking. Your companions have a gold star. In **Towns → Party**, choose **Join party** to meet in another town. Press **F** in the plaza, pick the same destination and fly together. Tap **Send birds** when your wings are close. **Leave party** ends your own participation. The original link stays valid until it expires.
 
-Online mode shares your position, direction, movements, costume, colour and preset gestures. Up to 16 travellers from the same town appear nearby. Select Solo to opt out. Presence drops out of the live count after 39 seconds without an update. Expired entries are swept in batches as other players visit.
+On the lane map, open **Name & chat**. Use up to 16 characters for your public nickname. Leave it empty to go back to a guest name. This browser remembers the nickname. Online travellers can use **Find travellers** to search the directory by name, session tag or town. The tag next to a name can change on reconnection. Names are not verified. Share no personal information. Each visitor can show one note of up to 72 characters for two minutes in the same town. The latest twelve are visible. You can mute a sender for the current page. Expired rows are removed in batches as new notes arrive.
+
+Online mode shares your nickname, town, session tag, position, direction, movements, costume, colour and preset gestures. Up to 16 travellers from the same town appear nearby. Select Solo to opt out. Presence drops out of the live count after 39 seconds without an update. Expired entries are swept in batches as other players visit.
 
 Your latest safe stop and progress stay on your device. Export the pass from Journal before changing devices. On the hosted Site you can sign in and explicitly back up a private copy, merge it on another device or delete it. Local models stay out of the pass. The single-file edition works entirely offline.
 

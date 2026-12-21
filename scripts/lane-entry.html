@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f5e8">
+<title>風待ち群島 ︱ 五軒通りの旅</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#113e47;--green:#036763;--coral:#c24426;--paper:#fffcf3;--hair:#c9d1bd;--mincho:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+body{margin:0;color:var(--ink);background:#f8f5e8;font:550 15px/1.65 system-ui,"Yu Gothic",sans-serif;letter-spacing:.018em}
+main{max-width:1510px;margin:0 auto;padding:0 clamp(20px,4vw,62px) 28px}
+header,nav,header a,.signature,.switch,.routebar,.shelf-head,footer,.meta,.actions,dialog header,.pager,.go,.quick{display:flex;align-items:center}
+header,footer,.shelf-head,.pager{justify-content:space-between}
+button,a,input,select{appearance:none;cursor:pointer;text-decoration:none;border:0;padding:0;background:none;font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #ef7738;outline-offset:4px}
+header{min-height:84px;gap:20px}
+.signature{gap:12px}.signature strong{display:block;font:900 24px/1.18 var(--mincho);letter-spacing:.11em}.signature small{font-size:9px;font-weight:780;letter-spacing:.19em;display:block;margin-top:3px}
+.signature svg{width:47px;height:47px}
+nav{gap:32px}nav button,nav a{font-size:14px;font-weight:750}nav button:hover,nav a:hover,footer a:hover{color:var(--coral)}
+.pill{padding:9px 18px;border:1px solid #789392;border-radius:50px}#lang{font-size:12px}
+.cover{position:relative;display:grid;grid-template-columns:minmax(0,1.72fr) minmax(364px,1fr);background:var(--paper);border-radius:25px;box-shadow:0 8px 25px #2847330d,0 2px 0 #102d3910;overflow:hidden;isolation:isolate}
+.photo{position:relative;background:#a4dbe4;min-height:455px}
+#view{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%}
+#view.fade{animation:lift .48s ease-out}
+@keyframes lift{from{opacity:.7;transform:scale(1.008)}to{opacity:1;transform:none}}
+.switch{position:absolute;top:20px;left:20px;background:#092f3fe8;padding:4px;border-radius:50px;box-shadow:0 4px 12px #28281224}
+.switch button{padding:9px 16px;font-size:13px;line-height:20px;color:white;font-weight:750;border-radius:42px}
+.switch button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.routebar{position:absolute;bottom:21px;left:22px;right:22px;justify-content:space-between;gap:9px}
+.routebar button{border-radius:50%;background:#fffdf3f8;width:44px;height:44px;display:grid;place-items:center;box-shadow:0 3px 15px #10374b26}
+.routebar button:hover{background:#ffdb94}
+.routebar span{background:#0c2935ce;color:white;border:1px solid #ffffff41;border-radius:60px;padding:6px 15px;font:700 13px/1.35 Georgia,serif;letter-spacing:.15em}
+.copy{padding:clamp(24px,2.7vw,44px);display:flex;flex-direction:column;justify-content:center;border-left:1px dashed #a3b7b6;z-index:1;position:relative}
+.meta{justify-content:space-between;gap:10px;color:#a33c24;font-weight:800;font-size:13px;letter-spacing:.09em}
+#seal{width:75px;height:83px;transform:rotate(8deg);background:#fff;box-shadow:0 1px 7px #3b505130;border:2px dashed #d8d5c3;padding:5px}
+#seal canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+h1,h2,p{margin:0}
+h1{font:900 clamp(31px,2.65vw,43px)/1.35 var(--mincho);letter-spacing:.02em;text-wrap:balance;margin:4px 0}
+#subtitle{font-family:Georgia,serif;font-weight:550;font-size:16px;color:#516662;letter-spacing:.022em}
+#words{font-size:clamp(15px,1.18vw,18px);line-height:1.8;text-wrap:pretty;font-weight:660;margin:19px 0 10px;min-height:3.6em}
+#owner{font-size:13px;color:#477171;letter-spacing:.025em}
+.actions{margin-top:23px;gap:10px}
+.go{justify-content:space-between;background:var(--green);color:white;font-weight:800;line-height:1.4;gap:14px;min-height:57px;flex:1;border-radius:14px;padding:13px 21px;font-size:17px}
+.go:hover{background:#0e504f}#post{border-radius:14px;border:1px solid #d6c9b5;padding:14px 18px;font-weight:740}
+#post:hover{background:#ffeece}
+.ins{font-size:12px;color:#4f6969;margin-top:14px;text-wrap:pretty}
+.shelf-head{margin:25px 0 15px;gap:12px}
+h2{font:850 23px/1.4 var(--mincho);letter-spacing:.06em}
+.shelf-head p{font-size:12px;color:#4a6762;margin-top:5px}
+.quick{gap:8px;font-size:14px;font-weight:780;letter-spacing:.04em;border-bottom:2px solid var(--green);padding:6px 1px 3px}
+#rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.stop{background:#fffdf5;border-radius:14px;overflow:hidden;text-align:left;border:1px solid #d6d7c8;position:relative;min-width:0;display:flex;flex-direction:column}
+.stop img{width:100%;aspect-ratio:1.97;object-fit:cover;display:block}
+.stop:hover{border-color:var(--green);transform:translateY(-2px)}
+.stop[aria-pressed=true]{box-shadow:0 0 0 2px var(--green);border-color:var(--green)}
+.stop b{font-size:16px;line-height:1.5;margin:10px 13px 0}
+.stop small{font-size:12px;color:#4a6b6d;margin:2px 13px 12px}
+.stop span{position:absolute;left:9px;top:9px;background:#123b44da;color:white;border-radius:6px;padding:3px 8px;font-size:11px;letter-spacing:.05em;font-weight:700}
+footer{border-top:1px solid var(--hair);margin-top:28px;padding-top:18px;gap:20px;font-size:13px;color:#385f61}
+footer a{font-weight:700}
+dialog{width:min(780px,94vw);max-height:93dvh;border:0;background:var(--paper);border-radius:24px;padding:0;color:inherit}
+dialog::backdrop{background:#0732449c;backdrop-filter:blur(4px)}
+.wrap{max-height:92dvh;padding:0 24px 16px;display:flex;flex-direction:column;gap:14px}
+dialog header{min-height:51px;padding-top:13px}
+dialog header button{width:43px;height:43px;line-height:1;font-size:28px;border-radius:50%;background:#e2eee5}
+.filters{display:flex;gap:9px}
+input,select{background:white;min-width:0;padding:12px 14px;border:1px solid #b4ccc6;border-radius:12px;font-size:16px}select{flex:1;appearance:auto}input{flex:2;cursor:text}
+#list{display:grid;grid-template-columns:1fr 1fr;overflow:auto;gap:9px;overscroll-behavior:contain;padding:3px 4px}
+#list a{background:#f1eddc;display:flex;align-items:center;gap:11px;border-radius:13px;padding:13px}
+#list a:hover{background:#dcece1}
+#list b,#list small{display:block}#list small{font-size:12px;color:#3d6a69}
+#list canvas{background:#fff8e2;width:48px;height:48px;flex:none;image-rendering:pixelated}
+.pager{gap:10px}.pager button{padding:8px 18px;border-radius:12px;background:#d7e8db;font-weight:800}.pager button:disabled{opacity:.43}
+@media(max-width:1030px){#rail{grid-template-columns:repeat(4,minmax(0,1fr))}.copy{padding:24px}.cover{grid-template-columns:minmax(0,1.55fr) minmax(326px,1fr)}nav{gap:19px}.actions{flex-wrap:wrap}.go{font-size:16px}.go,#post{padding-inline:15px}}
+@media(max-width:800px){.cover{display:flex;flex-direction:column}.photo{min-height:0;aspect-ratio:1.6}.copy{padding:20px 24px 21px;border-left:0;border-top:1px dashed #99b0a4}.meta{min-height:26px}#seal{position:absolute;right:20px;top:-21px;width:57px;height:65px}#subtitle{font-size:14px}h1{font-size:30px;max-width:86%}#words{font-size:16px;min-height:auto;margin:14px 0 6px}.actions{margin-top:15px}.ins{margin-top:12px}#rail{grid-template-columns:repeat(3,minmax(0,1fr))}.routebar{left:11px;right:11px;bottom:12px}.routebar button{height:40px;width:40px}.switch{left:10px;top:10px}.switch button{padding:7px 11px;font-size:12px}header{min-height:69px}.signature strong{font-size:20px}.signature small{font-size:8px}.signature svg{width:37px;height:37px}nav a{display:none}}
+@media(max-width:560px){main{padding:0 13px 24px}.signature{gap:7px}.signature strong{font-size:17px}.signature small{font-size:7px;letter-spacing:.1em}nav button{font-size:12px}nav{gap:13px}.pill{border:0;padding:8px 0}#lang{font-size:11px}header{gap:9px}.cover{border-radius:18px}#rail{gap:11px;grid-template-columns:repeat(2,minmax(0,1fr))}.shelf-head{align-items:start;margin:21px 3px 13px}h2{font-size:20px}.shelf-head p{font-size:12px}.quick{font-size:13px;white-space:nowrap}.copy{padding:17px 16px 19px}.actions{gap:8px}.go{min-height:49px;font-size:15px}#post{padding:12px 14px;font-size:14px}.photo{aspect-ratio:1.32}.routebar span{font-size:11px}#list{grid-template-columns:1fr}.filters{flex-wrap:wrap}.filters input,.filters select{flex:1 1 100%;font-size:16px;padding:9px 12px}.wrap{padding:0 12px 14px;gap:9px}.pager span{font-size:12px}footer{align-items:start;flex-direction:column;gap:11px}.stop img{aspect-ratio:1.44}.stop b{font-size:14px}.stop small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#view.fade{animation:none}.stop:hover{transform:none}}
+#how{color:#0b6560;border-bottom:1px solid #a9bbbb;font-size:13px;display:inline-flex;align-items:center;min-height:38px;line-height:1.46;margin-top:1px;font-weight:700}
+#how:hover{color:#a84625}
+@media(max-width:570px){#how{font-size:12px;min-height:40px}.shelf-head{gap:8px}}
+</style></head>
+<body><main>
+<header><div class="signature"><svg aria-hidden="true" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" fill="#036763"/><path d="M10 29c9 4 20-4 34-18L29 41l-4-10-15-2Z" fill="#fff5d5"/><path d="m25 31 17-18-13 21-7 4 3-7Z" fill="#e99852"/><circle cx="15" cy="16" r="3.8" fill="#ffb955"/></svg><div><strong id="logo">風待ち群島</strong><small>KAZEMACHI ISLANDS</small></div></div>
+<nav><a id="home"></a><button id="all"></button><button id="lang" class="pill"></button></nav></header>
+<section class="cover" aria-label="街の紹介">
+<div class="photo"><img id="view" alt=""><div class="switch"><button id="lane"></button><button id="sky"></button></div>
+<div class="routebar"><button id="prev" aria-label="Previous"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button><span id="counter"></span><button id="next" aria-label="Next"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+<div class="copy"><div class="meta"><span id="area"></span><div id="seal"></div></div>
+<div aria-live="polite"><h1 id="name"></h1><p id="subtitle"></p></div><p id="words"></p><p id="owner"></p>
+<div class="actions"><a class="go" id="go"></a><a id="post"></a></div><p class="ins" id="keys"></p></div></section>
+<div class="shelf-head"><div><h2 id="collection"></h2><a id="how"></a></div><button class="quick" id="find"></button></div>
+<section id="rail"></section>
+<footer><span id="footer"></span><a id="normal"></a><a id="tonight"></a></footer>
+</main>
+<dialog id="guide"><div class="wrap"><header><h2 id="choose"></h2><button id="close" aria-label="Close">×</button></header>
+<div class="filters"><input id="q" type="search" autocomplete="off"><select id="district" aria-label="Area"></select></div>
+<div id="list"></div><div class="pager"><button id="less">←</button><span id="count"></span><button id="more">→</button></div></div></dialog>
+<script>
+/*DATA*/
+const $=id=>document.getElementById(id),el=(tag,v='')=>{let n=document.createElement(tag);n.textContent=v;return n}
+const num=n=>String(n).padStart(3,'0'),places=[53,52,58,54,55,56,57,59,60,51]
+let index=0,sky=false,en=new URL(location.href).searchParams.get('lang')==='en',start=0,list=[]
+const text=(a,b)=>en?b:a,lang=()=>en?'en':'ja'
+const link=(t,mode)=>'World.html?visit='+mode+'&town='+num(t)+'&lang='+lang()
+const pic=(n,v)=>'views/'+(v?'sky':'lane')+num(n)+'.jpg'
+function stamp(t){
+ const [pattern,tint]=postage[t]
+ const c=el('canvas');c.width=56;c.height=56
+ const g=c.getContext('2d'),cols=['#fff4de','#12415b',tint,'#e75945','#069083','#ffffff']
+ g.fillStyle=cols[0];g.fillRect(0,0,56,56)
+ for(let j=0;j<10;j++)for(let i=0;i<10;i++){g.fillStyle=cols[pattern[j][i]];g.fillRect(3+i*5,3+j*5,5,5)}
+ return c
+}
+function select(i,v){
+ index=(i+10)%10;sky=v
+ const t=places[index],r=towns[t][+en]
+ $('view').src=pic(t,v);$('view').alt=r[0];$('view').className='';void $('view').offsetWidth;$('view').className='fade'
+ $('seal').replaceChildren(stamp(t))
+ $('name').textContent=r[0];$('subtitle').textContent=towns[t][+!en][0]
+ $('area').textContent=text('雲間の十景','CLOUDBREAK')+'　/　№ '+num(t)
+ $('keys').textContent=v?text('上空から着いたら「商店街」を選ぶと、五軒通りに降りられます。','Select the street in the aerial view to land by the five shops.'):text(innerWidth<520?'着いたら画面下の「五軒通りの地図」をタップ。':'到着したら、画面下の「五軒通りの地図」をタップ。PCでは E キー。','Tap Lane map after arrival. On a keyboard, press E.')
+ $('counter').textContent=String(index+1).padStart(2,'0')+'　/　10'
+ $('words').textContent=text('「'+r[1]+'」','“'+r[1]+'”')
+ $('owner').textContent='— '+r[2]+'　/　'+r[3]
+ $('go').href=link(t,v?'skyline':'lane');$('go').textContent=v?text('空から眺める','See from above'):text('この通りを歩く','Walk this street');$('go').append(el('span','→'))
+ $('post').textContent=text('音の便り','Listen');$('post').href=link(t,'radio')
+ $('lane').setAttribute('aria-pressed',!sky);$('sky').setAttribute('aria-pressed',sky)
+ Array.from($('rail').children).forEach((b,k)=>{b.setAttribute('aria-pressed',index===k);b.querySelector('img').src=pic(places[k],sky)})
+}
+const rail=$('rail')
+function init(){
+ document.documentElement.lang=lang()
+ $('logo').textContent=text('風待ち群島','Kazemachi');$('lang').textContent=text('EN','日本語')
+ $('home').textContent=text('いつもの入口','Main entrance');$('home').href='World.html?lang='+lang()
+ $('all').textContent=text('500の街から探す','All 500 towns')
+ $('lane').textContent=text('街を歩く','Street');$('sky').textContent=text('空から','Sky')
+ $('collection').textContent=text('五軒通りの旅','Five Shops Lane')
+ $('find').textContent=text('ほかの街を探す　↗','Find a town　↗')
+ $('how').textContent=text('旅のしおり　遊び方と音さんぽの試聴　→','Pocket guide and sound walk preview　→')
+ $('how').href='guide.html?lang='+lang()
+ $('keys').textContent=text('到着したら、画面下の「五軒通りの地図」をタップ。PCでは E キー。','Tap Lane map after arrival. On a keyboard, press E.')
+ if(!en&&matchMedia('(max-width: 450px)').matches)$('keys').textContent='着いたら画面下の「五軒通りの地図」をタップ。'
+ $('footer').textContent=text('50地区　・　500の街　・　2,500軒の店','50 districts　·　500 towns　·　2,500 shops')
+ $('normal').href=$('home').href;$('normal').textContent=text('夜市や列車を楽しむ　→','Markets and trains　→')
+ const day=new Date(),pick=(day.getDate()+day.getMonth()*43+day.getFullYear()*9)*137%500+1
+ $('tonight').textContent=text('今日の寄り道　','Daily detour　')+num(pick)+' '+towns[pick][+en][0]+' →';$('tonight').href=link(pick,'lane')
+ $('choose').textContent=text('旅先を探す','Choose a town')
+ $('q').placeholder=text('街の番号、街名、店、品物、案内人','Town number, name, shop, item or guide')
+ $('q').setAttribute('aria-label',$('q').placeholder)
+ $('district').replaceChildren(new Option(text('すべての地区','All districts'),'0'))
+ for(let i=1;i<=50;i++)$('district').add(new Option(num(i)+'　'+regions[i][+en],String(i)))
+ rail.replaceChildren()
+ for(const [i,t]of places.entries()){
+  const b=el('button'),r=towns[t][+en],p=new Image()
+  p.alt='';p.width=276;p.height=151;p.removeAttribute('height');p.decoding='async'
+  b.className='stop';b.append(p,el('span','№ '+num(t)),el('b',r[0].replace(/^雲間の/,'').replace(/^Cloudbreak /,'')),el('small',r[4]))
+  b.onclick=()=>{select(i,sky);if(innerWidth<841||scrollY>95)document.querySelector('.cover').scrollIntoView({block:'start'})}
+  rail.append(b)
+ }
+ select(index,sky)
+}
+$('next').onclick=()=>select(index+1,sky);$('prev').onclick=()=>select(index-1,sky)
+$('lane').onclick=()=>select(index,false);$('sky').onclick=()=>select(index,true)
+$('lang').onclick=()=>{en=!en;init()}
+function draw(){
+ const out=$('list'),end=Math.min(start+12,list.length)
+ out.replaceChildren();out.scrollTop=0
+ for(const t of list.slice(start,end)){
+  let a=el('a'),r=towns[t][+en],v=el('div')
+  a.href=link(t,'lane');a.dataset.t=t
+  v.append(el('b',num(t)+'　'+r[0]),el('small',r[4]+'　/　'+r[3]))
+  a.append(stamp(t),v);out.append(a)
+ }
+ if(!list.length)out.append(el('p',text('見つかりません。街の番号でも探せます。','No matches. Try a town number.')))
+ $('less').disabled=!start;$('more').disabled=end===list.length
+ $('count').textContent=(list.length?start+1:0)+' – '+end+' / '+list.length
+}
+const norm=s=>s.normalize('NFKC').replace(/\s/g,'').toLowerCase()
+function find(){
+ const q=norm($('q').value),n=+$('district').value
+ list=towns.map((v,i)=>i).slice(1).filter(t=>(!n||n===Math.ceil(t/10))&&(!q||(/^\d+$/.test(q)?t===Number(q):norm(towns[t].flat().join(' ')).includes(q))))
+ start=0;draw()
+}
+$('q').oninput=$('district').onchange=find
+$('all').onclick=$('find').onclick=()=>{find();$('guide').showModal()}
+$('close').onclick=()=>$('guide').close()
+$('less').onclick=()=>{start=Math.max(0,start-12);draw()};$('more').onclick=()=>{start+=12;draw()}
+$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close()}
+init()
+</script></body></html>

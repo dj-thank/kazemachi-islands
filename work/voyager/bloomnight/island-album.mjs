@@ -7,8 +7,12 @@ import {returnsAt} from './the-return-bloom.mjs'
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x))
 const mix=(a,b,t)=>a+(b-a)*t
 const hero=[24,23,467,44,43,26,12,50,28,19,6,1,7,3,38,500,0,4,10,2,21,32,18,36,22,27,41,16,46,15,8,5,49,29,40,13,34,25,42]
+import {circuit,kindAt,districts} from './sky-contours.mjs'
+hero.splice(3,0,...circuit)
+import {meet} from './craft-visit.mjs'
 const seen=new Set(hero)
 const run=hero.concat(Array.from({length:501},(_,i)=>(i*229+467)%501).filter(t=>!seen.has(t)))
+export const nextPort=t=>run[(run.indexOf(t)+1)%run.length]||run[(run.indexOf(t)+2)%run.length]
 const fmt=t=>String(t).padStart(3,'0')
 const ic=(name)=>({
  play:'<path fill="currentColor" d="M7 4l13 8-13 8Z"/>',
@@ -84,6 +88,8 @@ export function album(ctx,player,notes,switchTo,portSignal=()=>{},throughGlass=(
   let sub=p?say('手回し映写機','Hand projector'):moon?say('夜間郵便 418','Night Post 418'):orchard?say('リリベルのふるさと','Lily’s home town'):say('風待ち群島','Kazemachi Islands')
   let primary=p?say('一コマ送る','Next frame'):moon?say('屋根をひらく','Open the dome'):orchard?say('収穫の鐘','Harvest bells'):town===0?say('港の花火','Port fireworks'):say('街に合図する','Signal this town')
   const panel=p?'<div class="sky-spool" role="group" aria-label="'+say('映写機の十二コマ','The twelve plates')+'">'+Array.from({length:12},(_,i)=>'<button data-yo="frame-'+i+'" aria-label="'+say('第'+(i+1)+'コマ','Frame '+(i+1))+'"><b></b></button>').join('')+'</div>':''
+  const stop=circuit.indexOf(town),kind=kindAt(town-1)
+  if(kind>=0&&!orchard)sub=(stop>=0?(stop+1)+'/10　':'')+say(...districts[kind].slice(0,2))
   const choose=[24,23,467].map((id,i)=>{
    const l=[[ '天文台','Observatory'],['花の映写機','Flower reel'],['果樹園','Orchard']][i]
    const full=say(...l),compact=say(l[0],['Dome','Reel','Pears'][i])
@@ -92,7 +98,10 @@ export function album(ctx,player,notes,switchTo,portSignal=()=>{},throughGlass=(
   const left=btn('view-previous','left',say('前の街','Previous town'),'',true)
   const right=btn('view-next','right',say('次の街','Next town'),'',true)
   player.innerHTML='<section class="island-window" aria-label="'+say('空の名所を巡る','Island viewpoints')+'"><nav>'+left+choose+right+
-  btn('view-mix','shuffle',say('まだ見ぬ街','Surprise me'),'',true)+'</nav><div class="sky-actions">'+btn('view-day','day',say('時刻を変える','Time of day'),'',true)+
+  btn('view-mix','shuffle',say('まだ見ぬ街','Surprise me'),'',true)+'</nav><div class="sky-actions">'+
+  (town?'<button type="button" class="kz-meet kz-lane" data-yo="view-avenue">'+say('商店街','Shops')+'</button>':'')+
+  (town?'<button type="button" class="kz-meet" data-yo="view-story">'+say('街の手しごと','Meet a maker')+'</button>':'')+
+  btn('view-day','day',say('時刻を変える','Time of day'),'',true)+
   btn('camera','snap',say('写真を保存','Take a photo'),'',true)+btn('close','leave',say('戻る','Close'),'',true)+'</div>'+
   '<div class="sky-feature"><div><small>№ '+fmt(town)+'　／　'+sub+'</small><h3>'+title+'</h3></div>'+
   '<div class="sky-focus">'+panel+'<div>'+
@@ -142,6 +151,7 @@ export function album(ctx,player,notes,switchTo,portSignal=()=>{},throughGlass=(
   signal=at;when=at;notes.phrase([0,4,7,11,14,16],.127,.711)
  }
  function click(k){
+  if(k==='view-story'&&town){meet(W,town,notes,switchTo,nextPort(town));return true}
   if(k==='view-previous'||k==='view-next'){advance(k==='view-previous'?-1:1);return true}
   if(k==='view-mix'){advance(1+Math.floor(Math.random()*500));return true}
   if(/^view-\d{1,3}$/.test(k)){let n=Number(k.slice(5));if(n<=500){if(n===town){reset(town);chrome()}else switchTo(n)}return true}
@@ -266,6 +276,15 @@ export function album(ctx,player,notes,switchTo,portSignal=()=>{},throughGlass=(
   if(!town){
     const a=.187+.583*lens+.282*S(t*.181),b=[828,624,1440][lens]
     return show(p(S(a)*b,C(a)*b,[271,126,811][lens]+63*wait),p(0,0,lens===2?42:129),[46,45,50][lens])
+  }
+  if(town>50){
+    const k=kindAt(town-1)
+    // Keep the lower lens between the station viaduct and the craft plaza.
+    const a=lens===1?[1.18,-1.24,1.15,-1.28,-1.22,.97,-1.08,1.24,-.59,1.31][k]+.136*S(t*.18):
+     [.81,-.81,.42,-.33,-.82,.62,-.59,.27,-.66,.73][k]+.46*S(t*.157)
+    const d=[149,129,83][lens]
+    const from=p(d*S(a),-12+d*C(a),[46,-17,148][lens]+6*wait)
+    return show(from,p(0,-12,[-6,-13,-2][lens]),[53,55,55][lens])
   }
   const pivot=r.level.pads[0],hub=town===3?-38:town===6?-17:pivot.z
   const d=[64,37,103][lens],a=.414+.868*S(.192*t+.228*lens)

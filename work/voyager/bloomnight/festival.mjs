@@ -15,7 +15,12 @@ import {suite} from './little-wishes.mjs'
 import {readRibbon} from './tide/ribbon.mjs'
 import {skyCourier} from './return-flight.mjs'
 import {replyBox} from './one-reply.mjs'
-import {album} from './island-album.mjs'
+import {album,nextPort} from './island-album.mjs'
+import {streetClock} from './street-life.mjs'
+import {startDuet,startTrail,stopTrail,trail,remaining,stepTrail} from './footlights.mjs'
+import {openStreet,shopLabel,inStreet} from './street-visit.mjs'
+import {meet,makerOpen} from './craft-visit.mjs'
+import {courtSite} from './town-toy.mjs'
 import {starPlatform} from './star-platform.mjs'
 import {nightTrain} from './night-express.mjs'
 import {starChart} from './star-chart.mjs'
@@ -84,7 +89,7 @@ export function celebration(api){
  const carriage=nightTrain(api,notice)
  const service=counterService({api,book,notes,player,exit:()=>{stage();path.settle()},snap:()=>{snapshot=true;notes.hit('tap')},reopen:deliver})
  const showcase=platformCabinet(ctx)
- let inTransit=null,fromPoster=false
+ let inTransit=null,streetDelivery=0,lastLane=53,fromPoster=false
  const radio=postOffice({api,player,open:listen,
    refresh(){path.labels();notice.refresh()},
    home(){dismiss();if(fromPoster){port(23);ctx.setTime(1,1204,1);stage('entry');routeLink(22,'street')}else path.settle()},
@@ -236,6 +241,17 @@ export function celebration(api){
   draw?.dispose();draw=null
  }
  const aim=p=>{
+  if(state.t&&!scene&&!path.follow){
+    const m=actual().level.market
+    const j=m?.active(p)??-2
+    const started=trail(state.t)
+    if(j>=-1&&started?.n)return {label:started.index===4?say('二人の曲を聴く','Hear your duet'):'♫ '+remaining(m,p),night:'market-stop'}
+    if(j>=-1&&started)return {label:started.index===3?say('三つの灯がともった！','All three lit!'):say('灯を踏む ','Follow ')+remaining(m,p),night:'market-stop'}
+    if(j>=-1)return {label:shopLabel(state.t,j),night:'market-stop'}
+    const c=courtSite(actual().level.pads)
+    if(c&&Math.abs(c.y-p.floor)<1&&Math.hypot(c.x-p.x,c.z-p.z)<9.3)
+     return {label:say('街の手しごと','Meet a maker'),night:'court-story'}
+  }
   if(path.follow&&path.at())return {label:say(path.at().verb,verbs[path.at().i]),night:'act-'+path.at().id}
   if(tide.near(p))return {label:say('街の催しに参加する','Join the town event'),night:'tide-event'}
   const station=showcase.aim(actual().level.q,p)
@@ -385,17 +401,49 @@ export function celebration(api){
  }
  // Take a normal public game action. A visit too short to earn a stamp
  // still leaves the same ticket in the book. No story flags are injected.
+ function shipLetter(t,via,arrival=4){
+   if(!Number.isInteger(t)||t<1||t>500||t===state.t||actual().journey||actual().air)return
+   dismiss();people.cancel();stopTrail();api.stepAside()
+   // Join the existing railway and the real flight controller. A cancelled
+   // journey keeps the letter and never counts as delivering it.
+   if(via==='rail'){
+     pose('gate')
+     env.train(t-1,false)
+   }else env.fly(t-1,'street')
+   if(actual().journey||actual().air)streetDelivery={t,arrival}
+   else if(arrival===-1)notice.indicate(say('出発できませんでした。通りの地図からもう一度どうぞ。','Try departing again from the lane map.'),4100)
+   else notice.indicate(say('手紙は預かったままです。通りの地図から再出発できます。','You still have the letter. Try again from the lane map.'),4800)
+ }
+ function enterLane(t=state.t||lastLane,j=-1,companion=0){
+   streetDelivery=0
+   stopTrail()
+   dismiss()
+   if(t!==state.t||actual().air||actual().journey||actual().hunt||actual().trial)port(t,'gate')
+   const {runner,level}=actual(),m=level.market
+   if(!m)return
+   lastLane=t
+   const pt=j<0||j===5||j===6?m.spawn(.16,10.27,.012,.113):m.facing(j)
+   if(j===5)startTrail(t)
+   if(j===6&&companion)startDuet(t,companion)
+   if(level.ground(pt.x,pt.z,pt.floor)==null)return
+   people.cancel();api.stepAside();runner.reset(pt)
+   path.settle();routeLink(t-1,'street');env.wake()
+ }
  function goToScene(stop){
    const {entry:action,town}=stop
    notice.acceptInvitation()
    ticket.revoke()
    if(action==='whale'||action==='wardrobe'){tide.folio.click(action);return}
+   if(action==='avenue'){
+     enterLane(town)
+     ctx.setTime(1,868+(town%5)*18,1);return
+   }
    if(action==='radio'){listen(town);return}
    if(action==='locals'){deliver(town,stop.who||0);return}
    if(action.startsWith('ft-')){ticket.depart(+action.slice(-1));return}
    dismiss()
    port(town,action==='vista'?'gate':'light')
-   ctx.setTime(1,action==='vista'?town===467?558:308:action==='atlas'?1107:1204,1)
+   ctx.setTime(1,action==='vista'?town===467?558:town>50?1012:308:action==='atlas'?1107:1204,1)
    if(action.startsWith('walk-')){
      const k=action.slice(5)
      showAt(k)
@@ -451,6 +499,26 @@ export function celebration(api){
     }
    }
   }
+  if(k==='avenue'||k==='view-avenue'){notes.enable();enterLane();return}
+  if(k==='market-stop'){
+    const t=state.t,{runner,level}=actual()
+    const j=level.market?.active(runner.p)??-2
+    if(j< -1||!t)return
+    notes.enable();people.cancel()
+    if(document.pointerLockElement)document.exitPointerLock()
+    streetClock(ctx,t,runner.p)
+    openStreet({W,ctx,people,notes,t,j:trail(t)?5:j,minute:ctx.minute(),wake:()=>env.wake(),travel:enterLane,shipLetter,
+     harbor:()=>{lastLane=t;dismiss();stopTrail();people.cancel();api.stepAside();port(0,'gate')},
+     skyline:()=>{dismiss();stage('vista')},
+     story:()=>meet(W,t,notes,q=>{dismiss();port(q,'gate');stage('vista')},nextPort(t)),
+     celebrate:()=>{notes.chromatic([0,4,7,11,12,16,19],.096,.72);light?.shoot(time,5,data.fish||3)}
+    })
+    return
+  }
+  if(k==='court-story'){
+    meet(ctx.W,state.t,notes,t=>{dismiss();port(t,'gate');stage('vista')},nextPort(state.t))
+    return
+  }
   if(k==='tide-event'){tide.openGame();return}
   if(scene==='radio'&&radio.click(k))return
   if(k==='radio'){
@@ -493,7 +561,14 @@ export function celebration(api){
   if(scene==='scope'&&telescope.click(k))return
   if(scene==='vista'){
    if(viewer.click(k))return
-   if(k==='view-walk'){stage();pose('gate');path.settle();env.wake();return}
+   if(k==='view-walk'){
+     stage()
+     const {runner,level}=actual(),court=state.t>50?courtSite(level.pads):null
+     if(court&&level.ground(court.entry.x,court.entry.z,court.entry.floor)!=null){
+       people.cancel();api.stepAside();runner.reset(court.entry)
+     }else pose('gate')
+     path.settle();env.wake();return
+   }
   }
   if(scene==='choir'){
    if(k==='sky-snap'||k==='sky-save'){snapshot=true;notes.hit('tap');return}
@@ -590,6 +665,7 @@ export function celebration(api){
  }
  function key(e){
   if(!active)return false
+  if(makerOpen()||inStreet())return true
   if(tide.key(e))return true
   const k=e.code
   if(ticket.visible){e.stopImmediatePropagation();return true}
@@ -653,6 +729,10 @@ export function celebration(api){
   showcase.refresh(actual(),!!scene||ticket.visible||stalls.busy(),time)
   env.sound.neighbourhood=!scene&&!path.follow&&!ticket.visible&&!stalls.busy()
   if(ticket.visible){hand.leave();ticket.update(scene,dt);return}
+  if(streetDelivery&&!actual().journey&&!actual().air&&!scene&&!panel.open&&!inStreet()){
+   const {t:town,arrival}=streetDelivery;streetDelivery=0
+   if(town===state.t){enterLane(town,arrival);return}
+  }
   if(inTransit&&!actual().journey&&!actual().air&&!panel.open&&!scene){
    const q=inTransit;inTransit=null
    if(state.t===q.to){listen(q.from,true);return}
@@ -675,13 +755,24 @@ export function celebration(api){
     }
   }
   const {air,journey,hunt,trial}=actual()
+  if(state.t&&!scene&&!air&&!journey&&actual().level?.market){
+    const {runner,level}=actual(),pad=level.market.pad
+    if(Math.hypot(pad.x-runner.p.x,pad.z-runner.p.z)<24)streetClock(ctx,state.t,runner.p)
+  }
+  if(!scene&&!panel.open&&!inStreet()&&!air&&!journey&&!hunt&&!trial&&trail(state.t)){
+   const {runner,level}=actual(),hit=stepTrail(state.t,level.market,runner.p)
+   const walking=trail(state.t)
+   if(hit&&walking?.n)notes.chromatic(walking.music.slice(-2).map(v=>v-60),.194,.797)
+   else if(hit)notes.chromatic(hit===3?[7,12,16,19,24]:[0,4,7].map(n=>n+hit*3),.106,.65)
+   if(hit&&hit===walking.route.length)light?.shoot(time,4,data.fish||3)
+  }
   path.update(scene||panel.open||api.busy()?0:dt,!!(scene||panel.open||api.busy()))
   ticket.update(scene,dt)
   stalls.refresh(!!(scene||panel.open||ticket.visible||api.busy()||air||journey||hunt||trial||hud.hasAttribute('data-clean')))
   notice.update(!!scene,panel.open||api.busy(),hud.hasAttribute('data-clean'))
   hand.update()
  }
- function move(...args){return ticket.visible||stalls.move(...args)||path.move(...args)}
+ function move(...args){return inStreet()||makerOpen()||ticket.visible||stalls.move(...args)||path.move(...args)}
  function lens(delta){
   improvePace(delta)
   const {camera,reduced}=actual()
@@ -797,5 +888,5 @@ export function celebration(api){
    fire:(kind,hue)=>light?.shoot(time,kind,hue)})
  const hand=mountHandheld({api,path,notice})
  const signage={get english(){return english},label:n=>place(W,n)}
- return {tide,optics,viewer,telescope,service,radio,ticket,path,pieces,band,worktable,atlas,chorus,carriage,reply,signage,get observation(){return {minute:ctx.minute(),night:env.light(false)===2?1:env.light(false)===1?.55:.13,time,t:state.t,signal:scene==='vista'?viewer.signal:null,feature:scene==='vista'?(editCam?viewer.cinemaFeature:viewer.feature):null,frame:scene==='vista'?viewer.frame:null,reel:scene==='vista'?viewer.reel:null}},get draw(){return draw},notice,book,notes,guide,still,get fireworks(){return light},routeLink,parse,arrive,leave,key,aim,touch,before,move,lens,paint,get block(){return tide.blocked||ticket.visible||panel.open||!!scene},get wide(){return !!(scene||editCam)},get stage(){return scene},get time(){return time},get data(){return {active,scene,at,time,ui:guide.current,t:state.t}},set lensPose(v){editCam=v;if(!v)api.resize()}}
+ return {tide,optics,viewer,telescope,service,radio,ticket,path,pieces,band,worktable,atlas,chorus,carriage,reply,signage,get observation(){return {minute:ctx.minute(),night:env.light(false)===2?1:env.light(false)===1?.55:.13,time,t:state.t,signal:scene==='vista'?viewer.signal:null,feature:scene==='vista'?(editCam?viewer.cinemaFeature:viewer.feature):null,frame:scene==='vista'?viewer.frame:null,reel:scene==='vista'?viewer.reel:null}},get draw(){return draw},notice,book,notes,guide,still,get fireworks(){return light},routeLink,parse,arrive,leave,key,aim,touch,before,move,lens,paint,get block(){return inStreet()||makerOpen()||tide.blocked||ticket.visible||panel.open||!!scene},get wide(){return !!(scene||editCam)},get stage(){return scene},get time(){return time},get data(){return {active,scene,at,time,ui:guide.current,t:state.t}},set lensPose(v){editCam=v;if(!v)api.resize()}}
 }

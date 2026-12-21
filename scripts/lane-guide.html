@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<title>旅のしおり · 風待ち群島</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e7;color:#113b45;font-family:system-ui,"Yu Gothic UI",sans-serif;line-height:1.82;font-weight:540}main{max-width:1120px;margin:auto;padding:0 32px 48px}a{color:#045d5b;text-decoration-thickness:1px;text-underline-offset:4px}a:focus-visible{outline:3px solid #dc6d32;outline-offset:4px}header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 0 14px;font-size:14px;font-weight:750}header a{display:inline-flex;min-height:46px;align-items:center;text-decoration:none}header span{font:700 14px/1.4 Georgia,serif;letter-spacing:2px}.hero{background:#124952;color:#fff6d8;border-radius:25px;overflow:hidden;position:relative;padding:42px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:52px}.eyebrow{color:#fbd391;letter-spacing:.17em;font-size:14px;font-weight:820}.hero h1,h2,h3,.hero .en{font-family:"Yu Mincho","Hiragino Mincho ProN",Georgia,serif}h1{white-space:pre-line;text-wrap:balance;font-size:clamp(30px,3.12vw,45px);letter-spacing:.035em;line-height:1.52;margin:18px 0}h2{font-size:26px;letter-spacing:.04em;line-height:1.48;margin:38px 0 20px}h3{font-size:21px;margin:10px 0 6px;letter-spacing:.025em;line-height:1.45}p{margin:8px 0 16px}.hero p{color:#f7f3df;max-width:32em}.start{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;border-radius:13px;min-height:55px;font-weight:800;background:#ffdd94;color:#153b40;padding:11px 22px;text-decoration:none}.start:hover{background:#fff2b3}.souvenir{padding:8px 5px;text-align:center}.souvenir img{display:block;width:100%;transform:rotate(2.3deg);box-shadow:0 9px 23px #06212980}.souvenir small{font-weight:660;display:block;margin:19px auto 7px;line-height:1.47}.souvenir audio{width:100%;height:43px}.step{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}.trip{display:flex;flex-direction:column;overflow:hidden;background:#fffcf3;border-radius:17px;border:1px solid #dfdccd}.trip img{width:100%;aspect-ratio:5/3;object-fit:cover}.trip div{display:flex;flex-direction:column;flex:1;padding:19px 20px}.trip b{font-size:12px;letter-spacing:.12em;color:#a4472f}.trip p{line-height:1.79;font-size:15px}.trip a{margin-top:auto;font-weight:740;min-height:44px;display:inline-flex;align-items:center}.hints{margin-top:34px;border-top:1px solid #c9cec0;display:grid;gap:26px;grid-template-columns:1fr 1fr}.hints p{margin:0;font-size:15px}.hints b{color:#086661}.hints h3{margin:23px 0 11px}footer{border-top:1px solid #c9cec0;padding:16px 0;margin-top:26px;display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between;font-weight:650;font-size:14px}
+@media(max-width:830px){main{padding:0 18px 28px}.hero{grid-template-columns:1fr;gap:16px;padding:27px}.souvenir{width:min(100%,490px);margin:auto}.step{grid-template-columns:1fr}.trip{display:grid;grid-template-columns:35% 1fr}.trip img{height:100%}.hints{grid-template-columns:1fr;gap:0}.hints h3{margin-top:20px}}
+@media(max-width:535px){main{padding:0 12px 26px}.hero{padding:24px 20px;border-radius:19px}header{padding:7px 3px}header span{font-size:11px;letter-spacing:1px}.trip{display:flex}.trip img{height:auto}.start{width:100%}h1{font-size:29px}h2{font-size:23px;margin:29px 0 16px}.hero p{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><a id="back"></a><span>KAZEMACHI ISLANDS</span></header>
+<section class="hero">
+<div><div class="eyebrow" id="tag"></div><h1 id="title"></h1><p id="intro"></p><a class="start" id="begin"></a></div>
+<div class="souvenir"><img src="views/sound-walk.png" width="1120" style="height:auto" alt="雲間の花市場 · 青島カホリと音さんぽ"><small id="caption"></small>
+<audio controls preload="metadata" src="views/sound-walk.wav" aria-label="Sound walk, town 053"></audio></div>
+</section>
+<h2 id="heading"></h2>
+<section class="step" id="routes"></section>
+<section class="hints" id="tips"></section>
+<footer><a id="all"></a><a id="classic"></a><a id="toggle"></a></footer>
+</main>
+<script>
+const isEn=new URL(location.href).searchParams.get('lang')==='en',lang=isEn?'en':'ja',choose=(ja,en)=>isEn?en:ja
+const $=id=>document.getElementById(id),set=(id,...pair)=>$(id).textContent=choose(...pair)
+const link=(el,url,ja,en)=>{el.textContent=choose(ja,en);el.href=url}
+const entry='index.html?lang='+lang,to=n=>'World.html?visit=lane&town='+n+'&lang='+lang
+const node=(type,body='')=>{let el=document.createElement(type);el.textContent=body;return el}
+document.documentElement.lang=lang
+document.title=choose('旅のしおり · 風待ち群島','Pocket guide · Kazemachi Islands')
+link($('back'),entry,'←　街を選ぶ','←　Choose a town')
+set('tag','風待ち群島　／　旅のしおり','YOUR POCKET GUIDE')
+set('title','二人の足音を、\n旅のおみやげに。','Bring home a song made with your footsteps.')
+set('intro','雲間の花市場に着いたら「五軒通りの地図」で「♫ 音さんぽ」を選びます。通りの人を誘って、緑と朱色の音符のどちらかを4回踏んでみて。相手の返事と合わせて、二人だけの8音になります。','Start in Cloudbreak Flower Market. Open Lane map, choose ♫ Duet and invite a local. Step on a green or red note four times. Your companion answers each step. Save the eight notes and your postcard at the finish.')
+link($('begin'),to('053'),'花市場に降りる　→','Walk to the market　→')
+set('caption','青島カホリと歩いて作った一曲　／　試聴 約4秒','Recorded in town 053 with a local · 4 sec')
+set('heading','次の角で、何をしよう。','Three turns to try')
+const routes=[
+ ['052','手紙を運ぶ','Take the mail train','列車の窓から、送り先を探す','Find the next town from a carriage','花市場の「風の荷札」で手紙に一品添えて、環状駅へ。返事を預かったら、帰りは空を飛んでみよう。添える品を変えてもう一度運ぶと、違う返事を受け取れます。','Choose Sky post at the flower market, enclose a gift and ride to Loop Station. Collect the reply, fly back and claim your stamp. Try a different gift for a second ending.','053','花市場で手紙を運ぶ','Start at the market'],
+ ['055','手で直す','Repair a treasure','からくりの継ぎ目をそろえる','Line up the moving parts','工房・食堂・染物屋には店の品をかたどった立体が並びます。「からくり直し」で三段を回し、元の姿を探してみて。直した品は「作品の手帖」から、また眺められます。','The first three shops each have a miniature. Turn the three parts of a model until they fit. Revisit your finished collection in Miniatures.','055','水晶街を歩く','Visit the crystal quarter'],
+ ['054','十の街をつなぐ','Gather ten towns','お祭りの続きを歩く','Finish the festival','地図の「晴れ間のかに繰り祭」を開き、好きな街からお手伝い。十人の声がそろうと、記念の立体と十の街の合奏が開きます。別の地区には別の物語が待っています。','Open the festival at the top of Lane map. Help all ten towns in any order for a keepsake and a medley. Every district has a different story.','054','天文台から始める','Begin at the observatory']
+]
+for(const [pic,a,b,c,d,e,f,t,g,h]of routes){
+ const item=node('article'),image=node('img'),copy=node('div'),jump=node('a')
+ item.className='trip';image.src='views/lane'+pic+'.jpg';image.alt=''
+ link(jump,to(t),g+'　→',h+'　→')
+ copy.append(node('b',choose(a,b)),node('h3',choose(c,d)),node('p',choose(e,f)),jump)
+ item.append(image,copy);$('routes').append(item)
+}
+for(const [title,body]of [
+ [choose('歩く、空を飛ぶ','Walk and fly'),choose('スマホは左の円で移動、右側をなぞって見回します。右上の「FPS」で一人称に。飛ぶときは「飛ぶ」をタップ。PCはWASDで歩き、Eで地図や店を開きます。','Use the left stick to move and swipe on the right to look around. Tap FPS for first person or Fly to take off. On a keyboard use WASD to move and E to interact.')],
+ [choose('住民に会う','Meet your neighbors'),choose('地図の「今日の回覧板」は当番が日替わり。休日18時半の寄り合いに参加したり、当番の友だちの街へ出かけたりできます。','The local noticeboard and resident conversations are in Japanese. To visit a guide’s hometown, open Find a town and choose Local ties.')],
+ [choose('旅人の名前とチャット','Traveller names and chat'),choose('五軒通りの案内図で「名前・チャット」を開きます。愛称は16文字まで。「旅人を探す」で名前や番号、街を検索できます。オンライン中は名前と街が公開され、同じ街のひとことは2分間見えます。個人情報は書かないでね。','Open Name & chat on the lane map. Choose a nickname of up to 16 characters. Find travellers by nickname, tag or town. Your nickname and town are public when online. Notes are visible in town for two minutes. Keep personal details private.')],
+ [choose('次の街に行く','Move between towns'),choose('「別の街へ」で、番号や名前から選べます。列車・自動飛行・ワープのどれでも移動できます。道中で配達を中断しても、預かった手紙は地図から再開できます。','Choose Find a town. Enter a number or name and travel by rail, flight or warp. A letter you carry stays with you if you change your route.')],
+ [choose('旅を続ける','Take your diary along'),choose('同じブラウザでは自動で記録します。別の端末に移す前に「旅の記録」から「記録を持ち運ぶ」を選んでください。五軒通りの作品や切手、直近90日分の記録が対象です。アバターや他の遊びの記録は別です。','Progress saves in your browser. Use Diary → Transfer my diary before moving to a new device. The file includes lane creations, stamps and the last 90 days played. Avatars and progress outside the lane are separate.')]
+]){
+ const o=node('div');o.append(node('h3',title),node('p',body));$('tips').append(o)
+}
+link($('all'),entry,'500街から選ぶ　→','Browse 500 towns　→')
+link($('classic'),'World.html?lang='+lang,'夜市と花火を見に行く　→','Go to the night market　→')
+link($('toggle'),'guide.html?lang='+(isEn?'ja':'en'),'English','日本語')
+</script>
+</body>
+</html>

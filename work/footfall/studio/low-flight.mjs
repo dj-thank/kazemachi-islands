@@ -32,7 +32,7 @@ export function pilotSpace(q,houses,city){
    const slope=(1-bottom)*r/height,w=1/hypot(1,slope)
    planes.push([cos(a)*w,-slope*w,-sin(a)*w,r*bottom*w])
   }
-  const radius=(segments===4?hypot(halfWidth,halfDepth):halfWidth*1.03)+margin+.04
+  const radius=(segments===4?hypot(halfWidth,halfDepth):halfWidth*max(1,bottom)/cos(PI/segments))+margin+.04
   all.push({x,y,z,height,planes,radius})
  }
  function box(u,v,y,w,d,h){

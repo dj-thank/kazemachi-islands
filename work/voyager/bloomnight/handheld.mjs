@@ -40,9 +40,11 @@ export function playPage(t){
   plate('fish','fish',say('星魚すくい','Star fishing'),say('水面の星をすくう','Scoop up a star'))+
   plate('cruise','post',say('金魚の飛行船','Flying koi'),say('空の郵便局に乗る','Board the sky post'))+
   plate('scenery-24','observatory',say('星降りの天文台','Observatory'),say('ドームを開いて星を探す','Slide the dome open'))+'</div>'+
+  group(row('avenue','globe',say('五軒通りへ','Five Shops Lane'),say('この街の仕事・食堂・染物・楽器・郵便局','Local trades, food, dyes, music and letters')))+
   group(row('hand-join','sun',say('今の催しに参加','Play the live event'),say('街と時間で変わる遊び','A new game as the day turns')),
         row('tracks','walk',say('散歩の場面を選ぶ','Choose a scene'),isMain(t)?say('夜市の入口から見晴らし桟橋まで、全15景','All 15 stops along the pier'):say('好きな場面から歩き始める','Join the walk anywhere')))+
   (isMain(t)?'':group(row('grand','star',say('全15景を歩く','Take the full walk'),say('星降りの花市場から出発','Start at Starfall Flower Market'))))+
+  group(row('scenery-53','globe',say('空の十景','Ten sky towns'),say('左右で街を巡って、好きな場所に降りよう','Browse the skyline and walk into a town')))+
   label('もっと寄り道','More to do')+
   '<div class="hm-gallery">'+
   plate('ride','flute',say('宵の観覧車','Sky wheel'),say('ゴンドラで笛を聴く','Listen to the flautist'))+

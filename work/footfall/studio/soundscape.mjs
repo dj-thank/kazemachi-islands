@@ -23,6 +23,12 @@ function choose(at){
  if([3,8,9].includes(zone))return 'water'
  return 'port'
 }
+export async function decodeClip(ctx,payload){
+ if(!payload.startsWith('/art/'))return ctx.decodeAudioData(bytes(payload))
+ const res=await fetch(payload,{mode:'same-origin',redirect:'error',signal:AbortSignal.timeout?.(15000)})
+ if(!res.ok)throw Error('Clip unavailable')
+ return ctx.decodeAudioData(await res.arrayBuffer())
+}
 export function bytes(b64){
  const data=atob(b64)
  const out=new Uint8Array(data.length)
@@ -118,7 +124,7 @@ export function townSound({active,caption,externalMute,footstep}){
  function buffer(k,base){
   if(!ctx||!base)return Promise.resolve(null)
   if(!memory.has(k)){
-   const promise=ctx.decodeAudioData(bytes(base)).catch(()=>{memory.delete(k);state('この音声を読み込めませんでした');return null})
+   const promise=decodeClip(ctx,base).catch(()=>{memory.delete(k);state('この音声を読み込めませんでした');return null})
    memory.set(k,promise)
    const major=[...memory.keys()].filter(k=>k.startsWith('score:'))
    if(major.length>3)memory.delete(major[0])

@@ -1,3 +1,4 @@
+import {makeMarket} from './market-plan.mjs'
 import {landing} from './landing.mjs'
 const {hypot,abs,PI:pi,sin,cos,atan2,max,min,ceil}=Math
 const clamp=(x,l,h)=>min(h,max(l,x))
@@ -50,6 +51,7 @@ export function outerWalk(city,lib,d){
   }
  }
  const n=5+(v%3)
+ const branch=Math.floor(n/2)
  const arch=1.216+.152*cos(v*.486)
  for(let i=0;i<n;i++){
   const mix=i/(n-1)
@@ -69,7 +71,8 @@ export function outerWalk(city,lib,d){
   const j=(i+v)%5
   const type=j===0?'office':j===1?'terrazzo':j===2||j===4?'house':businesses[(d.kind+i)%5]
   mat.userData.street=type==='office'?'仕事場の丘':type==='house'?'風見住宅地':type==='terrazzo'?'丘の展望台':'丘の商店'
-  build(type,0,-1.953,type==='office'?.601:type==='terrazzo'?1.01:type==='house'?1.021:.862)
+  if(i!==branch)build(type,0,-1.953,type==='office'?.601:type==='terrazzo'?1.01:type==='house'?1.021:.862)
+  else mat.userData.street='工芸通り'
   const other=i%2===1?1:-1
   build(j===1?'palm':'p_bed'+((v+i)%3),other*4.02,-2.26,.767,.64*other)
   build(i%2?'m_bench':'fanlight',-other*4.16,-1.95,i%2?.81:.872,-.47*other)
@@ -96,6 +99,45 @@ export function outerWalk(city,lib,d){
    if(score<cheapest){cheapest=score;choice=[a,b]}
   }
   if(choice)link(...choice)
+ }
+ if(branch>=0){
+  // The craft court starts at the row's landward crossroads. Its atolls
+  // and rails participate in the same walk mesh as all other landings.
+  const start=blocks[branch],k=d.kind
+  // Give each harbour its own angle of departure and asymmetry.
+  const wind=sin(d.id*2.39996322973),tide=cos(d.id*1.337)
+  const a=start.a,cs=cos(a),sn=sin(a)
+  const pier=(from,u,v,h,r,name)=>{
+   const p={x:start.x+u*cs+v*sn,z:start.z+u*sn-v*cs,y:start.y+h,r}
+   const m=add('atoll',p.x,p.y,p.z,[r,.76*r,r])
+   m.userData.street=name
+   link(from,p)
+   p.mesh=m;return p
+  }
+  const h=[2,1.2,-1,-1.7,1,2.6,2.2,.1,-.5,.4][k]+.42*tide
+  const length=[30,28,27,31,29,32,31,29,27,32][k]+2.18*cos(d.id*1.914)
+  const court=pier(start,3.24*wind,length,h,10.2+.38*wind,'旅の工芸広場')
+  const market=pier(court,2.64*wind,length+33.68,h+.49*tide,16.61,'五軒通り')
+  const {mesh,...lot}=market
+  mesh.userData.bazaar=makeMarket(lot,court,d.id)
+  const nSide=[2,1,2,1,2,2,1,2,1,2][k]
+  // Keep return paths only if both sides have a clear landing. The historic
+  // quarters have denser building footprints and slightly different edge angles.
+  const loop=[-1,1].every(sign=>blocks.every(b=>
+   hypot(b.x-start.x-sign*23*cs-6*sn,b.z-start.z-sign*23*sn+6*cs)>b.r+5.91))
+  for(let i=0;i<nSide;i++){
+   const sign=nSide===1?(k%3?1:-1):(i?1:-1)
+   const z=length+[0,8,7,-5,8,-6,4,0,10,-7][k]+sign*3.24*wind
+   const p=pier(court,sign*(23+(k%3)+1.25*tide),z,h+[1,1,-1,0,1,1,1,0,2,1][k],6.6,'風見の端')
+   const prop=['fanlight','palm','p_bed1','p_bed2','p_bed0','m_harp','m_bench','fanlight','p_bed1','m_bench'][k]
+   const model=lib[prop],size=.92
+   add(prop,p.x+sign*cs*2.95,p.y-model.geometry.boundingBox.min.y*size,p.z+sign*sn*2.95,size,-a)
+   if(k===7||k===2||k===4||k===9){
+    if(!loop)continue
+    const q=pier(p,sign*23,6,.32,5.3,'工房の小径')
+    link(start,q)
+   }
+  }
  }
  return city
 }

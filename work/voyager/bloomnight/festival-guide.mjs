@@ -36,6 +36,8 @@ export function fairGuide({api,path,book,notes,notice,show,call,guests}){
   const other=main?lift('tour',say('大環港をひとめぐり','Orbit Grand Ring Harbor'),'globe',say('空へ上がって全体を見る','A view of the islands')):
     lift('grand',say('15場面の大散歩へ','The full walk'),'star',say('星降りの花市場に移動','Visit Starfall Market'))
   page.innerHTML='<div class="yo-features">'+landing+other+'</div>'+
+    '<button type="button" data-yo="avenue" class="yo-regatta yo-vista-cta">'+icon('globe',25)+'<b>'+say('五軒通り','Five Shops Lane')+'</b><span>'+say('街の仕事を体験する','Try the town trade')+'</span>'+icon('wing',20)+'</button>'+
+    '<button type="button" data-yo="scenery-53" class="yo-regatta yo-vista-cta">'+icon('globe',25)+'<b>'+say('空の十景','Ten sky towns')+'</b><span>'+say('広場に降りて工芸家に会う','Meet local makers')+'</span>'+icon('wing',20)+'</button>'+
     '<button type="button" data-yo="vista" class="yo-regatta yo-vista-cta">'+icon('globe',25)+'<b>'+say('空の名所めぐり','Island viewpoints')+'</b><span>'+say('天文台、花の映写機、果樹園','Observatory, flower reel & orchard')+'</span>'+icon('wing',20)+'</button>'+
     '<button type="button" data-yo="glass" class="yo-regatta yo-glass-cta">'+icon('star',23)+'<b>'+say('星の温室','Star Glasshouse')+'</b><span>'+say('小さな街を作る','Build a miniature')+'</span>'+icon(Number.isInteger(data.glass[t])?'check':'play',16)+'</button>'+
     '<button type="button" data-yo="morning" class="yo-regatta mi-counter">'+icon('heart',23)+'<b>'+say('好きな一皿','A favourite dish')+'</b><span>'+say('この街で働く人に届ける','Bring a treat to a local')+'</span>'+icon('wing',19)+'</button>'+

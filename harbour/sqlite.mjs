@@ -16,6 +16,10 @@ export function openBook(file=':memory:'){
    store.exec('PRAGMA user_version=2; COMMIT;')
   }catch(e){store.exec('ROLLBACK');store.close();throw e}
  }
+ if(revision<3){
+  const migration=readFileSync(new URL('../drizzle/0001_short_notes.sql',import.meta.url),'utf8')
+  store.exec('BEGIN IMMEDIATE;'+migration+'PRAGMA user_version=3; COMMIT;')
+ }
  const cache=new Map()
  function prepare(sql){
   let s=cache.get(sql);if(!s){s=store.prepare(sql);cache.set(sql,s)}

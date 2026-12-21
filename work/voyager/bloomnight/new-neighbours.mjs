@@ -1,3 +1,5 @@
+import {shoppingStreet,protectMarket} from './street-rooms.mjs'
+import {localRoof} from './skyline-houses.mjs'
 import {T,Yard,rng,tau,S,C,PI,grp,draw,mat,glow,tint} from './primitives.mjs'
 import {crafts} from './landmark-craft.mjs'
 import {gardenBlocks} from './high-site.mjs'
@@ -5,6 +7,9 @@ import {highGarden} from './upper-town.mjs'
 import {spans} from './terrace-tree.mjs'
 import {links,moorings} from './borough-data.mjs'
 import {lots} from './borough-layout.mjs'
+import {foundations,guardFoundations} from './sky-contours.mjs'
+import {installCourt} from './town-toy.mjs'
+import {editions} from './town-editions.mjs'
 // A single building surface carries the actual little rooms behind its glazing.
 // Columns, floors, a lamp colour and a different curtain time are encoded in
 // a second UV. The sills, canopies, cornices and rooftop machinery are geometry.
@@ -102,58 +107,9 @@ function panels(g,homes,scheme,r,rank){
 const truss=(b,c,x,h,y,z=0)=>{
  b.rod(c,[x,h,z],[x,y,z],.054,5)
 }
-function peak(b,base,y,c,accent,h,x,z){
- b.cyl(c,x,y+h*.5,z,.035,base,h,8)
- b.cyl(accent,x,y+h-.051,z,.159,.164,.166,9)
- b.cyl(gold,x,y+h+.181,z,.023,.046,.461,6)
-}
-function roof(b,house,style,col,shade,top,detail){
- const {tower}=house,H=1.384*house.stories+.283
- // The shallow eave ties the cut roof to the wall for all ten trade families.
- b.box(shade,0,H+.017,0,3.732,.218,3.27)
- const main=style%6
- if(tower){
-  if(main===2||main===4||main===5){
-   b.cyl(col,0,H+.518,0,1.53,1.79,.949,10)
-   b.cyl(foam,0,H+.993,0,1.728,1.652,.21,10)
-   if(main===4){
-    b.ball(top,0,H+1.291,0,1.611,1.308,1.611,12)
-    peak(b,.614,H+2.273,shade,gold,1.416,0,0)
-   }else peak(b,1.871,H+1.098,shade,gold,3.273,0,0)
-   if(detail)b.tor(gold,0,H+1.12,0,1.693,.045,false,16,4)
-  }else{
-   b.box(col,0,H+.592,0,2.681,1.008,2.477)
-   b.cyl(shade,0,H+2.414,0,.316,2.316,2.873,4,PI/4)
-   b.cyl(gold,0,H+4.266,0,.0,.138,1.106,7)
-   if(detail)b.box(top,0,H+1.135,0,3.277,.229,3.021)
-  }
- }else if(main===0||main===3){
-   for(const s of [-1,1])b.box(col,s*.899,H+.601,0,2.254,.192,3.331,0,-s*.557)
-   b.cyl(shade,0,H+.32,0,.029,1.355,.999,4,PI/4)
-   for(const d of [-1,1])b.box(top,0,H+.46,d*1.51,1.616,.838,.056)
-   if(detail){
-     b.rod(top,[0,H+1.172,-1.692],[0,H+1.172,1.692],.089,7)
-     b.box(pepper,-.793,H+.794,.161,.418,.973,.487)
-   }
- }else if(main===1||main===5){
-   b.cyl(col,0,H+.804,0,.197,2.391,1.534,4,PI/4)
-   b.cyl(shade,0,H+1.576,0,.324,.373,.14,8)
-   if(detail)peak(b,.381,H+1.599,top,gold,.638,0,0)
- }else if(main===4){
-   b.cyl(col,0,H+.424,0,1.23,1.813,.724,11)
-   b.ball(shade,0,H+.703,0,1.226,.855,1.226,10)
-   if(detail)b.cyl(top,0,H+1.528,0,.06,.18,.528,9)
- }else{
-   b.box(col,0,H+.341,0,3.42,.439,2.987)
-   for(let i=0;i<2;i++)b.box(i?shade:col,i*.968-.797,H+.726,i*.241,.781,.661,1.16)
-   if(detail)b.rod(foam,[.64,H+.66,.13],[.64,H+2.38,.13],.048,5)
- }
-}
-
-
 const skin=mat({roughness:.663,metalness:.061}),lamp=glow(),accessory=mat({roughness:.594,metalness:.139})
 const flags=mat({roughness:.433,metalness:.081})
-function house(b,d,l,palette,m,cnt,theme){
+function house(b,d,l,palette,m,cnt,theme,town){
  const {x,y,z,k,ry,style,block,stories}=m
  const h=stories*1.384+.283,s=(style+theme+Math.floor(cnt/4))%6
  const paint=palette[style%3?0:1],shade=palette[s===5?0:1],accent=palette[2]
@@ -164,16 +120,11 @@ function house(b,d,l,palette,m,cnt,theme){
    b.cyl(ink,0,-5.186,0,.507,.08,1.543,7,PI/8)
    b.box(foam,0,-.053,0,3.966,.473,3.39)
    b.box(shade,0,.22,0,3.731,.179,3.18)
-   roof(b,m,s,paint,shade,accent,stories>4)
-   if(s%3===0&&!m.tower){
-    for(let sign of [1,-1])b.sheet(shade,1,1,(u,v)=>[(u*2-1)*(1-v)*1.762,Hd(v),sign*1.543])
-    function Hd(v){return h+.079+v*1.065}
-   }
+   localRoof(b,m,s,paint,shade,accent,stories>4,town,cnt)
    if((block+style)%3===0)b.box(paint,0,h-1.397,0,3.792,.117,3.248)
  },0,0,k)
  l.in(x,y,z,ry,()=>{
     l.cyl(style%4?0xffc36b:0x62cfde,0,-1.181,0,2.283,2.304,.087,8,PI/8)
-    if(m.tower)l.cyl(0xffcf6c,0,h+1.027,0,1.739,1.708,.119,8,PI/8)
  },0,0,k)
  d.in(x,y,z,ry,()=>{
    for(let sign of [1,-1]){
@@ -182,16 +133,11 @@ function house(b,d,l,palette,m,cnt,theme){
     }
     d.box(ink,0,.871,sign*1.537,.722,1.226,.058)
     d.box(accent,.028,1.181,sign*1.576,.496,.324,.026)
-    d.box(style%2?paint:shade,0,1.538,1.687*sign,2.24,.084,.469,0,0,sign*.366)
     if((style+block)%3){
      d.box(foam,0,h-1.36,1.657*sign,2.85,.163,.406)
      d.box(shade,0,h-1.16,1.844*sign,2.741,.368,.056)
      d.box(accent,0,h-1,1.851*sign,2.749,.053,.087)
     }
-   }
-   if(m.tower&&s!==4)for(let a of [-1,1]){
-     d.box(ink,a*.407,h+.557,1.383,.316,.67,.264)
-     d.box(0xffcf82,a*.407,h+.557,1.531,.206,.57,.051)
    }
    for(let j=0;j<4;j++){
     const a=(j+.5)*PI/2
@@ -279,11 +225,16 @@ export function borough(root,site,level,city){
  const land=level.pads[0],town=site.id+1
  const plot=lots(site,land),origin=grp(root),middle=grp(origin)
  const seed=rng(town*4813+7)
- const theme=site.d.kind,colors=palette(theme)
+ const theme=site.d.kind,colors=palette(theme).slice()
+ const paints=editions[town]?.[2]
+ if(paints&&site.id>=50)colors.splice(0,3,paints[1],paints[0],paints[2])
  const b=new Yard(),d=new Yard(),l=new Yard(),members=[]
  origin.name='千の窓・'+site.title;origin.userData.dwellings=plot.length
- plot.forEach((p,i)=>house(b,d,l,colors,p,i,theme))
+ plot.forEach((p,i)=>house(b,d,l,colors,p,i,theme,town))
  const access=streets(b,l,d,plot,level,site.id,colors)
+ foundations(b,site.id,2)
+ const court=installCourt(b,l,level,town)
+ const market=shoppingStreet(origin,level.market,b,l)
  members.push(panels(origin,plot,colors,seed,seed()))
  members.push(draw(origin,b,skin,'屋根と土台'))
  members.push(draw(origin,l,lamp,'窓の外のガス灯'))
@@ -292,17 +243,18 @@ export function borough(root,site,level,city){
  const fins=vanes(middle,plot,colors,theme)
  tint(origin,.135)
  let disposed=false
- return {plot:{homes:plot,access},origin,update(now,detailed,options,view){
+ return {plot:{homes:plot,access,court,market:level.market},origin,update(now,detailed,options,view){
    const dist=site.centre.distanceTo(view.position)/site.s
    middle.visible=detailed||(dist<158&&!options.lite)
    if(middle.visible&&fins)fins.update(now)
    high?.update(now,view,options);showcase.update(now,view,options)
+   market?.update(now,view,detailed)
    loadTime.value=now
  },dispose(){
    if(disposed)return
    disposed=true;origin.removeFromParent()
    for(const a of members)a.geometry.dispose()
-   fins?.dispose();high?.dispose();showcase.dispose()
+   fins?.dispose();high?.dispose();showcase.dispose();market?.dispose()
  }}
 }
 export function boroughHours(v){litState.value=Math.min(1,Math.max(0,v))}
@@ -315,5 +267,8 @@ export function secureRoofs(solid,plan,key){
   const [x,y,z,w,l,h,a]=span
   solid(x,y-.5*h+.59,z,w,l,h,a)
  }
+ if(plan.court){const {x,y,z,height}=plan.court;solid(x,y,z,3,3,height,0,16)}
+ protectMarket(solid,plan.market)
+ guardFoundations(solid,key-1)
  gardenBlocks(solid,key)
 }

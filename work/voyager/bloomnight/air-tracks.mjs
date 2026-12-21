@@ -8,16 +8,39 @@ export const enhanced=()=>!!document.getElementById('air-e000')
 const local=()=>!!document.getElementById('air-s000')
 const cache=new Map(),misses=new Map()
 let owner=null
+const tileMode=()=>document.querySelector('meta[name="kazemachi-media"]')?.content==='tiles'
+function unpack(data){
+ if(Uint8Array.fromBase64)return Uint8Array.fromBase64(data).buffer
+ const raw=atob(data),v=new Uint8Array(raw.length)
+ for(let i=0;i<raw.length;i++)v[i]=raw.charCodeAt(i)
+ return v.buffer
+}
+// Classic sibling scripts also work in an offline file: tab. The packer emits
+// only validated audio data attached to the transient element, never a global.
+function clipTile(key){
+ return new Promise((resolve,reject)=>{
+  const node=document.createElement('script')
+  const idle=setTimeout(()=>finish(false),15000)
+  let ended=false
+  function finish(ok){
+   if(ended)return
+   ended=true;clearTimeout(idle)
+   const data=node.kazemachiClip
+   node.onload=node.onerror=node.kazemachiClip=null;node.remove()
+   if(!ok||!data||data.length>3200000){reject(Error('Missing recording: '+key));return}
+   try{resolve(unpack(data))}catch(e){reject(e)}
+  }
+  node.onload=()=>finish(true)
+  node.onerror=()=>finish(false)
+  node.src=new URL('./media/'+key+'.js',location.href).href
+  document.head.append(node)
+ })
+}
 export function audioBytes(key){
  if(!/^(?:[sabcq]\d{3}|[def]0[01]\d)$/.test(key))return Promise.reject(Error('Invalid recording'))
  const node=document.getElementById('air-'+key)
- if(node){
-  const data=node.textContent.trim()
-  if(Uint8Array.fromBase64)return Promise.resolve(Uint8Array.fromBase64(data).buffer)
-  const raw=atob(data),v=new Uint8Array(raw.length)
-  for(let i=0;i<raw.length;i++)v[i]=raw.charCodeAt(i)
-  return Promise.resolve(v.buffer)
- }
+ if(node)return Promise.resolve(unpack(node.textContent.trim()))
+ if(tileMode())return clipTile(key)
  if(local()||location.protocol==='file:')return Promise.reject(Error('Missing recording: '+key))
  const addr=new URL('./audio/'+key+'.mp3',location.href)
  const timer=AbortSignal.timeout?.(12000)

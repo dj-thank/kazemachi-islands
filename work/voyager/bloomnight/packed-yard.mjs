@@ -6,14 +6,33 @@ export function streamGeometry(key,patch){
   thin.idx.offset(b.idx.data,b.idx.length,offset)
   b.recycle()`)
  if(key!=='dockyard')return
+ // These templates are copied into a batch immediately. Limit the number
+ // of unusual radii and shop tints held across repeated island visits.
+ patch('function cached(key,make){if(!unitMap.has(key))unitMap.set(key,make());return unitMap.get(key)}',`
+ function cached(key,make){
+   const old=unitMap.get(key)
+   if(old)return old
+   if(unitMap.size>=(pocket?800:2200))unitMap.delete(unitMap.keys().next().value)
+   const g=make();unitMap.set(key,g);return g
+ }`)
+ patch('function pigment(c){if(!colors.has(c))colors.set(c,new T.Color(c));return colors.get(c)}',`
+ function pigment(c){
+   const old=colors.get(c)
+   if(old)return old
+   if(colors.size>=(pocket?3072:8192))colors.delete(colors.keys().next().value)
+   const value=new T.Color(c);colors.set(c,value);return value
+ }`)
  patch('export class Yard{',`
  // A strip of exactly-sized geometry is handed to Three. Reuse scratch
  // capacity only. A previous mesh can be animated or released at any time.
+ // Narrow displays and touch devices keep full floating point support positions.
+ // Only large batches are packed. Tiny editable characters keep writable float channels.
+ const pocket=typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse), (max-width:760px)').matches
  const banks=[new Map(),new Map(),new Map()]
  const cap=[0,0,0]
  const arrays=[Float64Array,Float32Array,Uint32Array]
  function stash(kind,a){
-   if(!a||a.length<384||a.length>3145728||cap[kind]+a.byteLength>15*1024*1024)return
+   if(!a||a.length<384||a.length>3145728||cap[kind]+a.byteLength>(pocket?4:15)*1024*1024)return
    const b=banks[kind]
    let list=b.get(a.length)
    if(!list){list=[];b.set(a.length,list)}
@@ -63,6 +82,19 @@ export function streamGeometry(key,patch){
      if(n===9){dest[start+6]=g;dest[start+7]=h;dest[start+8]=j}
      else if(n!==6&&n!==3&&n!==1)for(let i=0;i<n;i++)dest[start+i]=arguments[i]
      return this.length
+   }
+   normalized(signed){
+     const n=this.length,src=this.data
+     const dest=signed?new Int8Array(n):new Uint8Array(n)
+     if(signed){
+      for(let i=0;i<n;i++)dest[i]=Math.round(Math.min(1,Math.max(-1,src[i]))*127)
+     }else{
+      for(let i=0;i<n;i++){
+       if(src[i]>1.000001||src[i]<0)return new T.BufferAttribute(this.finish(Float32Array),3)
+       dest[i]=Math.round(src[i]*255)
+      }
+     }
+     return new T.BufferAttribute(dest,3,true)
    }
    finish(type){
      const out=new type(this.length)
@@ -136,7 +168,10 @@ export function streamGeometry(key,patch){
  }
  mesh(material,name=''){
  const g=new T.BufferGeometry()
- for(const [key,a] of [['position',this.xyz],['normal',this.norm],['color',this.rgb]])g.setAttribute(key,new T.BufferAttribute(a.finish(Float32Array),3))
+ const slim=pocket&&this.xyz.length>=30000
+ g.setAttribute('position',new T.BufferAttribute(this.xyz.finish(Float32Array),3))
+ g.setAttribute('normal',slim?this.norm.normalized(true):new T.BufferAttribute(this.norm.finish(Float32Array),3))
+ g.setAttribute('color',slim?this.rgb.normalized(false):new T.BufferAttribute(this.rgb.finish(Float32Array),3))
  let index=Uint16Array
  if(this.xyz.length>=65535*3){
    const a=this.idx.data
